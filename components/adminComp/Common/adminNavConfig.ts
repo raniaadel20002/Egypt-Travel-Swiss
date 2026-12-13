@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { FaCar, FaHotel, FaLifeRing } from "react-icons/fa";
+import { FaHotel, FaLifeRing } from "react-icons/fa";
 import {
   FiGrid,
   FiCalendar,
@@ -17,7 +17,6 @@ import {
   FiShield,
   FiUsers,
   FiLayers,
-  FiNavigation,
   FiGlobe,
   FiLink,
 } from "react-icons/fi";
@@ -74,12 +73,6 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           active: pathname.startsWith("/admin/flight-bookings"),
         },
         {
-          label: "Transfer Bookings",
-          href: "/admin/transfer-bookings",
-          icon: FiNavigation,
-          active: pathname.startsWith("/admin/transfer-bookings"),
-        },
-        {
           label: "Diving Course Bookings",
           href: "/admin/diving-course-bookings",
           icon: FaLifeRing,
@@ -101,12 +94,6 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           href: "/admin/services",
           icon: FiLayers,
           active: pathname.startsWith("/admin/services"),
-        },
-        {
-          label: "Private Trip Pricing",
-          href: "/admin/private-vehicles",
-          icon: FaCar,
-          active: pathname.startsWith("/admin/private-vehicles"),
         },
         {
           label: "Trip Types",
@@ -149,14 +136,6 @@ export function getAdminNavGroups(pathname: string): NavGroupConfig[] {
           href: "/admin/diving-courses",
           icon: FaLifeRing,
           active: pathname.startsWith("/admin/diving-courses"),
-        },
-        {
-          label: "Transfer Service",
-          href: "/admin/transfer-service",
-          icon: FiNavigation,
-          active:
-            pathname.startsWith("/admin/transfer-service") ||
-            pathname.startsWith("/admin/transfer-locations"),
         },
         {
           label: "Flight Locations",

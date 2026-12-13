@@ -1,54 +1,13 @@
-"use client";
-
-import Image from "next/image";
+import { FaCamera, FaUmbrellaBeach } from "react-icons/fa";
 
 export default function CategoriesDecorations() {
   return (
-    <>
-      {/* Top-Left Camel & Desert Illustration (touching far left edge) */}
-      <div
-        aria-hidden="true"
-        className="block absolute top-2 left-0 z-0 pointer-events-none select-none"
-      >
-        <Image
-          src="/triptypes/dod.svg"
-          alt=""
-          width={189}
-          height={147}
-          draggable={false}
-          className="w-28 sm:w-40 lg:w-[200px] h-auto"
-        />
-      </div>
-
-      {/* Top-Right Diving Fins Illustration */}
-      <div
-        aria-hidden="true"
-        className="block absolute top-2 right-2 sm:top-3 sm:right-3 lg:top-5 lg:right-8 z-0 pointer-events-none select-none"
-      >
-        <Image
-          src="/triptypes/image-removebg-preview (11) 1.svg"
-          alt=""
-          width={120}
-          height={120}
-          draggable={false}
-          className="w-20 sm:w-32 lg:w-[150px] h-auto"
-        />
-      </div>
-
-      {/* Bottom Dashed Airplane Trail (shifted right, larger, slightly clipped at bottom) */}
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-12 lg:-bottom-14 left-12 sm:left-48 lg:left-80 xl:left-96 2xl:left-[440px] z-0 pointer-events-none select-none"
-      >
-        <Image
-          src="/triptypes/icon.svg"
-          alt=""
-          width={308}
-          height={174}
-          draggable={false}
-          className="w-64 sm:w-80 lg:w-[380px] h-auto"
-        />
-      </div>
-    </>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden text-[#B78332]/10"
+    >
+      <FaUmbrellaBeach className="absolute right-5 top-6 h-20 w-20 sm:right-12 sm:top-8 sm:h-28 sm:w-28" />
+      <FaCamera className="absolute bottom-5 left-5 h-16 w-16 sm:bottom-8 sm:left-12 sm:h-24 sm:w-24" />
+    </div>
   );
 }

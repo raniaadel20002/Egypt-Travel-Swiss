@@ -60,6 +60,7 @@ export default function FlightBookingsTable({
             <tr>
               <th className="py-3.5 px-4">Booking</th>
               <th className="py-3.5 px-4">Type & Trip</th>
+              <th className="py-3.5 px-4">Transfer</th>
               <th className="py-3.5 px-4">Route (Origin / Destination)</th>
               <th className="py-3.5 px-4">Airports</th>
               <th className="py-3.5 px-4">Schedule</th>
@@ -110,6 +111,19 @@ export default function FlightBookingsTable({
                         </span>
                       </div>
                     </div>
+                  </td>
+
+                  {/* Transfer Service */}
+                  <td className="py-3.5 px-4">
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                        booking.isIncludedTransferService
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-gray-100 text-gray-500"
+                      }`}
+                    >
+                      {booking.isIncludedTransferService ? "Included" : "No"}
+                    </span>
                   </td>
 
                   {/* Route Summary */}

@@ -20,6 +20,7 @@ import {
   buildFlightSuccessUrl,
   buildPublicFlightPayload,
   makeDefaultPassenger,
+  parseFlightSearchParams,
   validateFlightForm,
 } from "./flightInquiryHelpers";
 
@@ -32,12 +33,10 @@ export function useFlightsInquiryForm() {
 
   const [bookingType, setBookingType] = useState(FlightBookingTypeEnum.CountryToEgypt);
   const [tripType, setTripType] = useState(FlightTripTypeEnum.RoundTrip);
-
   const [fromCountryId, setFromCountryId] = useState<number | null>(null);
   const [fromCustomCountry, setFromCustomCountry] = useState("");
   const [fromCityId, setFromCityId] = useState<number | null>(null);
   const [fromCustomCity, setFromCustomCity] = useState("");
-
   const [toCountryId, setToCountryId] = useState<number | null>(null);
   const [toCustomCountry, setToCustomCountry] = useState("");
   const [toCityId, setToCityId] = useState<number | null>(null);
@@ -47,15 +46,15 @@ export function useFlightsInquiryForm() {
   const [arrivalAirport, setArrivalAirport] = useState("");
   const [departureDate, setDepartureDate] = useState("");
   const [departureTime, setDepartureTime] = useState("");
-
   const [returnDepartureAirport, setReturnDepartureAirport] = useState("");
   const [returnArrivalAirport, setReturnArrivalAirport] = useState("");
   const [returnDate, setReturnDate] = useState("");
   const [returnTime, setReturnTime] = useState("");
-
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [specialRequests, setSpecialRequests] = useState("");
+  const [transferService, setTransferService] = useState(false);
+  const [hotelDropoff, setHotelDropoff] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(true);
 
   const [passengers, setPassengers] = useState<CreateFlightPassengerPayload[]>([
@@ -63,32 +62,29 @@ export function useFlightsInquiryForm() {
   ]);
 
   useEffect(() => {
-    const qFrom = searchParams.get("from");
-    const qTo = searchParams.get("to");
-    const qDep = searchParams.get("dep");
-    const qRet = searchParams.get("ret");
-    const qPax = searchParams.get("pax");
+    const query = parseFlightSearchParams(searchParams);
 
-    if (qFrom) {
-      setDepartureAirport(qFrom);
-      setReturnArrivalAirport(qFrom);
+    if (query.from) {
+      setDepartureAirport(query.from);
+      setReturnArrivalAirport(query.from);
       setBookingType(FlightBookingTypeEnum.CountryToEgypt);
     }
-    if (qTo) {
-      setArrivalAirport(qTo);
-      setReturnDepartureAirport(qTo);
+    if (query.to) {
+      setArrivalAirport(query.to);
+      setReturnDepartureAirport(query.to);
     }
-    if (qDep) setDepartureDate(qDep);
-    if (qRet) {
-      setReturnDate(qRet);
+    if (query.departureDate) setDepartureDate(query.departureDate);
+    if (query.returnDate) {
+      setReturnDate(query.returnDate);
       setTripType(FlightTripTypeEnum.RoundTrip);
     }
-    if (qPax) {
-      const count = parseInt(qPax, 10);
-      if (!isNaN(count) && count >= 1 && count <= 9) {
-        setPassengers(Array.from({ length: count }, () => makeDefaultPassenger()));
-      }
+    if (query.passengerCount) {
+      setPassengers(
+        Array.from({ length: query.passengerCount }, () => makeDefaultPassenger())
+      );
     }
+    setTransferService(query.transferService);
+    setHotelDropoff(query.hotelDropoff);
   }, [searchParams]);
 
   const handleBookingTypeChange = (type: FlightBookingTypeEnum) => {
@@ -161,6 +157,8 @@ export function useFlightsInquiryForm() {
     setEmail("");
     setPhone("");
     setSpecialRequests("");
+    setTransferService(false);
+    setHotelDropoff("");
     setPassengers([makeDefaultPassenger()]);
   };
 
@@ -185,6 +183,8 @@ export function useFlightsInquiryForm() {
       passengers,
       email,
       phone,
+      transferService,
+      hotelDropoff,
       agreeTerms,
       t,
     });
@@ -209,6 +209,7 @@ export function useFlightsInquiryForm() {
       returnArrivalAirport,
       returnDate,
       returnTime,
+      transferService,
       passengers,
     });
 
@@ -280,6 +281,10 @@ export function useFlightsInquiryForm() {
     setPhone,
     specialRequests,
     setSpecialRequests,
+    transferService,
+    setTransferService,
+    hotelDropoff,
+    setHotelDropoff,
     agreeTerms,
     setAgreeTerms,
     countries: countriesRes?.data || [],

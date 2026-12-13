@@ -97,12 +97,12 @@ export default function FlightBookingInquirySection() {
           {/* Mobile/Tablet Top Airplane Banner */}
           <div className="lg:hidden relative w-full aspect-[16/9] sm:aspect-[2.2/1] max-h-[260px] overflow-hidden pointer-events-none">
             <Image
-              src="/home/FlightBookingInquiry/flight-airplane.png"
-              alt="Airplane flying over clouds"
+              src="/home/FlightBookingInquiry/image 4.png"
+              alt="Swiss airplane flying above the clouds"
               fill
               priority
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 520px"
-              className="object-cover object-center"
+              className="object-cover object-left"
             />
             <div
               aria-hidden="true"
@@ -111,7 +111,7 @@ export default function FlightBookingInquirySection() {
           </div>
 
           {/* Desktop Airplane Background on Left - Clearly Visible */}
-          <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-[28%] xl:w-[25%] 2xl:w-[23%] overflow-hidden pointer-events-none z-0">
+          <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-[36%] xl:w-[34%] 2xl:w-[30%] overflow-hidden pointer-events-none z-0">
             <Image
               src="/home/FlightBookingInquiry/image 4.png"
               alt="Airplane flying over clouds"
@@ -122,12 +122,12 @@ export default function FlightBookingInquirySection() {
             {/* Soft right fade into card cream background */}
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 right-0 w-20 sm:w-28 bg-gradient-to-r from-transparent via-[#F7EDE1]/60 to-[#F7EDE1]"
+              className="absolute inset-y-0 right-0 w-14 lg:w-16 bg-gradient-to-r from-transparent via-[#F7EDE1]/60 to-[#F7EDE1]"
             />
           </div>
 
           {/* Banner Inner Content */}
-          <div className="relative z-10 p-5 sm:p-6 md:p-7 lg:p-7 xl:p-8 lg:pl-[26%] xl:pl-[23%] 2xl:pl-[21%] lg:pr-4 xl:pr-6">
+          <div className="relative z-10 p-5 sm:p-6 md:p-7 lg:p-7 xl:p-8 lg:pl-[35%] xl:pl-[32%] 2xl:pl-[28%] lg:pr-4 xl:pr-6">
             {/* Header: Title and Subtitle */}
             <div className="mb-4 sm:mb-5">
               <div className="inline-flex items-center gap-2.5 sm:gap-3 mb-1.5">

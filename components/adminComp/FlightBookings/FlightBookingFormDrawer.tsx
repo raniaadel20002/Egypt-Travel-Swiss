@@ -27,6 +27,7 @@ import {
 import FlightBookingRouteSection from "./FlightBookingRouteSection";
 import FlightBookingScheduleSection from "./FlightBookingScheduleSection";
 import FlightBookingPassengerCard from "./FlightBookingPassengerCard";
+import FlightBookingTransferOption from "./FlightBookingTransferOption";
 
 interface FlightBookingFormDrawerProps {
   isOpen: boolean;
@@ -51,6 +52,7 @@ export default function FlightBookingFormDrawer({
   const [returnDepartureAirport, setReturnDepartureAirport] = useState("");
   const [returnArrivalAirport, setReturnArrivalAirport] = useState("");
   const [returnDate, setReturnDate] = useState("");
+  const [isIncludedTransferService, setIsIncludedTransferService] = useState(false);
   const [passengers, setPassengers] = useState<CreateFlightPassengerPayload[]>([
     { ...DEFAULT_PASSENGER },
   ]);
@@ -90,6 +92,7 @@ export default function FlightBookingFormDrawer({
       setReturnDepartureAirport(editingBooking.returnDepartureAirport || "");
       setReturnArrivalAirport(editingBooking.returnArrivalAirport || "");
       setReturnDate(toDateInputString(editingBooking.returnDate));
+      setIsIncludedTransferService(editingBooking.isIncludedTransferService ?? false);
       setPassengers(mapApiPassengersToPayload(editingBooking));
     } else {
       setBookingType(FlightBookingTypeEnum.EgyptToCountry);
@@ -104,6 +107,7 @@ export default function FlightBookingFormDrawer({
       setReturnDepartureAirport("");
       setReturnArrivalAirport("");
       setReturnDate("");
+      setIsIncludedTransferService(false);
       setPassengers([{ ...DEFAULT_PASSENGER }]);
     }
   }, [isOpen, editingBooking]);
@@ -145,6 +149,7 @@ export default function FlightBookingFormDrawer({
       returnDepartureAirport,
       returnArrivalAirport,
       returnDate,
+      isIncludedTransferService,
       passengers,
     });
 
@@ -222,6 +227,8 @@ export default function FlightBookingFormDrawer({
               returnDate={returnDate}
               setReturnDate={setReturnDate}
             />
+
+            <FlightBookingTransferOption isIncludedTransferService={isIncludedTransferService} onChange={setIsIncludedTransferService} />
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">

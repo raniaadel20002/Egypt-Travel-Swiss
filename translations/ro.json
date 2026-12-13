@@ -129,13 +129,27 @@
   },
   "destinations": {
     "header": {
-      "title": "Explorati Destinatiile Noastre",
-      "subtitle": "De la minuni antice la paradisuri naturale"
+      "eyebrow": "DESCOPERĂ EGIPTUL",
+      "title": "Descoperă cele mai frumoase destinații din Egipt",
+      "subtitle": "De la piramidele atemporale din Giza până la apele turcoaz ale Mării Roșii, explorează peisajele, cultura și comorile antice care fac fiecare călătorie în Egipt de neuitat."
     },
-    "banner": {
-      "eyebrow": "PLANIFICA-TI CALATORIA",
-      "heading": "Urmatoarea Ta Aventura Te Asteapta",
-      "cta": "Exploreaza Mai Mult"
+    "inquiry": {
+      "eyebrow": "PLANIFICARE PERSONALIZATĂ",
+      "heading": "Planifică-ți călătoria",
+      "description": "Spune-ne câteva detalii despre călătorie, iar echipa noastră te va ajuta să creezi o experiență de neuitat în Egipt.",
+      "messageTitle": "Solicitare pentru destinație",
+      "fullName": "Nume complet",
+      "namePlaceholder": "Numele tău complet",
+      "phone": "Numărul tău WhatsApp",
+      "phonePlaceholder": "+20 100 000 0000",
+      "destination": "Destinația preferată",
+      "anyDestination": "Sunt deschis la sugestii",
+      "travelMonth": "Luna preferată pentru călătorie",
+      "message": "Mai dorești să ne transmiți ceva? (opțional)",
+      "messagePlaceholder": "Spune-ne pe scurt cum arată călătoria ideală...",
+      "submit": "Continuă pe WhatsApp",
+      "readyMessage": "Solicitarea este pregătită. Verific-o și apasă Trimite în WhatsApp.",
+      "whatsappUnavailable": "Contactul WhatsApp nu este configurat momentan."
     },
     "card": {
       "trip": "Calatorie",
@@ -156,6 +170,24 @@
       "eyebrow": "Stai cu Noi",
       "heading": "Cazare in Egipt",
       "description": "Hoteluri selectate si resorturi de lux, de la Marea Rosie la Nil."
+    },
+    "filters": {
+      "filterTitle": "Filtre",
+      "showFilters": "Afișează filtrele",
+      "applyFilters": "Aplică filtrele",
+      "closeFilters": "Închide filtrele",
+      "selected": "selectate",
+      "searchLabel": "Cauta cazare",
+      "searchPlaceholder": "Cauta hoteluri, destinatii sau facilitati...",
+      "locationLabel": "Destinatie",
+      "ratingLabel": "Clasificare cu stele",
+      "facilitiesLabel": "Facilitati",
+      "sortLabel": "Sorteaza dupa",
+      "recommended": "Recomandate",
+      "topRated": "Cele mai apreciate",
+      "nameAscending": "Nume A-Z",
+      "noResults": "Nicio cazare nu corespunde acestor filtre.",
+      "clearFilters": "Sterge filtrele"
     },
     "card": {
       "verifiedStay": "Cazare Verificata",
@@ -383,17 +415,17 @@
       "submit": "Solicită Ofertă de Zbor"
     },
     "transfers": {
-      "eyebrow": "TRANSFERURI",
-      "heading": "Transferuri Private și de la Aeroport Confortabile",
-      "description": "Călătorește fără griji. Șoferi autorizați, vehicule moderne cu aer condiționat și tarife fixe – de la preluări de la aeroport până la curse interurbane.",
-      "bookTransfer": "Rezervă un Transfer",
-      "vehicles": {
-        "car": "Mașină",
-        "carCapacity": "1–3 pasageri",
-        "minibus": "Microbuz",
-        "minibusCapacity": "4–7 pasageri",
-        "bus": "Autobuz",
-        "busCapacity": "8–18 pasageri"
+      "eyebrow": "ZBORURI + TRANSFERURI",
+      "heading": "Adaugă un transfer de la aeroport la zborul tău spre Egipt",
+      "description": "Rezervă zborul și solicită preluare privată de la aeroport sau transport direct la hotel. Selectează serviciul de transfer în cererea de zbor și adaugă destinația.",
+      "bookFlight": "Planifică zborul",
+      "features": {
+        "airportPickup": "Preluare de la aeroport",
+        "airportPickupDescription": "Șoferul te întâmpină la sosire.",
+        "hotelDropoff": "Destinație hotel",
+        "hotelDropoffDescription": "Adaugă hotelul ca destinație pentru transfer.",
+        "oneFlightRequest": "O singură cerere de zbor",
+        "oneFlightRequestDescription": "Include detaliile transferului în cererea de zbor."
       }
     },
     "faq": {
@@ -1016,6 +1048,10 @@
     "timeLabel": "ORA",
     "returnLegTitle": "ZBOR DE INTOARCERE (DUS-INTORS)",
     "returnLegHint": "Sincronizat automat cu aeroporturile (editabil)",
+    "transferServiceLabel": "Adaugă transfer de la aeroport",
+    "transferServiceDescription": "Solicită transfer privat de la aeroport la hotel.",
+    "hotelDropoffLabel": "Adresa hotelului de destinație",
+    "hotelDropoffPlaceholder": "Introduceți numele sau adresa hotelului",
     "returnFrom": "INTOARCERE DIN",
     "returnTo": "INTOARCERE CATRE",
     "returnDateTime": "DATA & ORA INTOARCERII",
@@ -1081,6 +1117,7 @@
     "validationRoute": "Va rugam sa selectati tarile, orasele si aeroporturile necesare.",
     "validationDates": "Va rugam sa selectati date valide de plecare si intoarcere.",
     "validationPassengers": "Completati numele si numarul de pasaport pentru toti pasagerii.",
+    "validationHotelDropoff": "Introdu destinația hotelului pentru a solicita transferul.",
     "successToast": "Cererea de zbor a fost trimisa cu succes!",
     "errorToast": "Nu s-a putut trimite cererea. Verificati datele."
   },

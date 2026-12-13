@@ -12,7 +12,6 @@ import {
 } from "react-icons/fi";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-import { getTomorrowIsoDate } from "@/shared/utils/cartPricing";
 
 const FROM_AIRPORTS = [
   "Zurich (ZRH)",

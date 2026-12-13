@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiPlus, FiMinus } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
@@ -48,7 +48,7 @@ export default function FaqSection() {
   const showItems = !isLoading && !isError && questions.length > 0;
 
   return (
-    <section id="faq" className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#F7EDE1] overflow-hidden">
+    <section id="faq" className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#F0E3D3] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.85fr] gap-10 lg:gap-14 xl:gap-20 items-start">
           {/* Left Column: Heading, Subtitle & CTA */}
@@ -88,10 +88,11 @@ export default function FaqSection() {
               whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: 0.2, ease: BRAND_EASE }}
+              className="flex justify-center"
             >
               <Link
                 href={`/${locale}/contact`}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 sm:px-9 sm:py-4 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-colors text-center"
+                className="inline-flex items-center justify-center px-12 py-4 sm:px-14 sm:py-5 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-base sm:text-lg hover:bg-[#024f68] transition-colors text-center"
               >
                 {dict.homePage.faq.contactUs}
               </Link>
@@ -105,17 +106,17 @@ export default function FaqSection() {
               Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E510D] animate-pulse"
+                  className="bg-[#EAD7B8] rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E5112] animate-pulse"
                 >
                   <div className="p-5 sm:p-6 lg:px-7">
-                    <div className="h-5 bg-gray-200 rounded-lg w-3/4" />
+                    <div className="h-5 bg-[#D8C09D] rounded-lg w-3/4" />
                   </div>
                 </div>
               ))}
 
             {/* Error State */}
             {isError && !isLoading && (
-              <div className="bg-white rounded-[20px] sm:rounded-[24px] p-6 shadow-[0px_4px_14px_0px_#013E510D] text-center">
+              <div className="bg-[#EAD7B8] rounded-[20px] sm:rounded-[24px] p-6 shadow-[0px_4px_14px_0px_#013E5112] text-center">
                 <p className="font-[family-name:var(--font-lato)] text-sm text-[#888888]">
                   Unable to load questions at this time.
                 </p>
@@ -124,7 +125,7 @@ export default function FaqSection() {
 
             {/* Empty State */}
             {showEmpty && (
-              <div className="bg-white rounded-[20px] sm:rounded-[24px] p-8 sm:p-10 shadow-[0px_4px_14px_0px_#013E510D] text-center">
+              <div className="bg-[#EAD7B8] rounded-[20px] sm:rounded-[24px] p-8 sm:p-10 shadow-[0px_4px_14px_0px_#013E5112] text-center">
                 <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] mb-2">
                   No questions have been added yet.
                 </p>
@@ -149,40 +150,49 @@ export default function FaqSection() {
                       delay: shouldReduce ? 0 : index * 0.08,
                       ease: BRAND_EASE,
                     }}
-                    className="bg-white rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E510D] transition-all duration-300"
+                    className="bg-[#EAD7B8] rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0px_4px_14px_0px_#013E5112] transition-all duration-300"
                   >
                     <button
                       type="button"
                       onClick={() => toggleAccordion(index)}
                       aria-expanded={isOpen}
+                      aria-controls={isOpen ? `faq-answer-${item.id}` : undefined}
                       className="w-full text-left p-5 sm:p-6 lg:px-7 flex items-center justify-between gap-4 cursor-pointer group"
                     >
-                      <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#E8B34A] transition-colors">
+                      <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-[#013E51] leading-snug group-hover:text-[#8B5E34] transition-colors">
                         {item.text}
                       </span>
 
                       <span className="shrink-0 flex items-center justify-center w-7 h-7">
                         {isOpen ? (
-                          <FiMinus className="text-[#E07A5F] text-xl" />
+                          <FiMinus className="text-[#8B5E34] text-xl" />
                         ) : (
-                          <FiPlus className="text-gray-400 group-hover:text-[#013E51] transition-colors text-xl" />
+                          <FiPlus className="text-[#9A6B37] group-hover:text-[#013E51] transition-colors text-xl" />
                         )}
                       </span>
                     </button>
 
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: BRAND_EASE }}
-                        className="px-5 pb-5 sm:px-7 sm:pb-6 pt-0"
-                      >
-                        <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={`faq-answer-${item.id}`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            height: { duration: 0.4, ease: [0.4, 0, 0.2, 1] },
+                            opacity: { duration: 0.25, ease: "easeOut" },
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 pb-5 sm:px-7 sm:pb-6 pt-0">
+                            <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#013E51]/75 leading-relaxed">
+                              {item.answer}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </motion.div>
                 );
               })}

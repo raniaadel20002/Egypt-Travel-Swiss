@@ -48,7 +48,7 @@ export default function AccommodationCard({
     viewport: { once: true, margin: "-80px" },
     transition: {
       duration: reduced ? 0.1 : 0.5,
-      delay: reduced ? 0 : index * 0.08,
+      delay: reduced ? 0 : Math.min(index * 0.06, 0.3),
       ease: EASE,
     },
   };
@@ -60,6 +60,17 @@ export default function AccommodationCard({
   return (
     <motion.article
       {...cardVariant}
+      layout="position"
+      exit={
+        reduced
+          ? { opacity: 0 }
+          : {
+              opacity: 0,
+              y: -8,
+              scale: 0.98,
+              transition: { duration: 0.2, ease: EASE },
+            }
+      }
       onClick={handleCardClick}
       whileHover={
         reduced

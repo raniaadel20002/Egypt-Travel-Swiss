@@ -3,6 +3,7 @@
 import React from "react";
 import { FiArrowRight, FiLoader } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import FlightTransferOption from "./FlightTransferOption";
 
 interface FlightContactStepProps {
   email: string;
@@ -11,6 +12,10 @@ interface FlightContactStepProps {
   onPhoneChange: (val: string) => void;
   specialRequests: string;
   onSpecialRequestsChange: (val: string) => void;
+  transferService: boolean;
+  onTransferServiceChange: (enabled: boolean) => void;
+  hotelDropoff: string;
+  onHotelDropoffChange: (value: string) => void;
   agreeTerms: boolean;
   onAgreeTermsChange: (val: boolean) => void;
   onClear: () => void;
@@ -24,6 +29,10 @@ export default function FlightContactStep({
   onPhoneChange,
   specialRequests,
   onSpecialRequestsChange,
+  transferService,
+  onTransferServiceChange,
+  hotelDropoff,
+  onHotelDropoffChange,
   agreeTerms,
   onAgreeTermsChange,
   onClear,
@@ -79,6 +88,13 @@ export default function FlightContactStep({
           />
         </div>
       </div>
+
+      <FlightTransferOption
+        transferService={transferService}
+        onTransferServiceChange={onTransferServiceChange}
+        hotelDropoff={hotelDropoff}
+        onHotelDropoffChange={onHotelDropoffChange}
+      />
 
       {/* Special Requests */}
       <div>

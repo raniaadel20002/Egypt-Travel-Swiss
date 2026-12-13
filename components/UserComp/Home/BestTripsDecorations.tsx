@@ -1,39 +1,13 @@
-"use client";
-
-import Image from "next/image";
+import { FaPlane, FaShip } from "react-icons/fa";
 
 export default function BestTripsDecorations() {
   return (
-    <>
-      {/* Bottom-Left Coral & Fish */}
-      <div
-        aria-hidden="true"
-        className="block absolute bottom-0 left-0 z-0 pointer-events-none select-none"
-      >
-        <Image
-          src="/Trips/Gemini_Generated_Image_3wpg3d3wpg3d3wpg 1.svg"
-          alt=""
-          width={383}
-          height={182}
-          draggable={false}
-          className="w-44 sm:w-72 lg:w-[360px] h-auto"
-        />
-      </div>
-
-      {/* Bottom-Right Palm Trees Island */}
-      <div
-        aria-hidden="true"
-        className="block absolute bottom-0 right-0 z-0 pointer-events-none select-none"
-      >
-        <Image
-          src="/Trips/Gemini_Generated_Image_s41r28s41r28s41r 1.svg"
-          alt=""
-          width={253}
-          height={157}
-          draggable={false}
-          className="w-36 sm:w-52 lg:w-[250px] h-auto"
-        />
-      </div>
-    </>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden text-[#E8B34A]/10"
+    >
+      <FaPlane className="absolute bottom-6 right-6 h-20 w-20 sm:bottom-9 sm:right-12 sm:h-28 sm:w-28" />
+      <FaShip className="absolute bottom-7 left-6 h-16 w-16 sm:bottom-10 sm:left-12 sm:h-24 sm:w-24" />
+    </div>
   );
 }

@@ -71,7 +71,6 @@ export default function Navbar() {
     { key: "destinations", label: dict.nav.destinations, href: `/${locale}/destinations` },
     { key: "divingCourses", label: dict.nav.divingCourses, href: `/${locale}/diving-courses` },
     { key: "accommodation", label: dict.nav.accommodation, href: `/${locale}/accommodation` },
-    { key: "transfers", label: dict.nav.transfers, href: `/${locale}/transfers` },
     { key: "flights", label: dict.nav.flights, href: `/${locale}/flights` },
   ];
 
@@ -98,7 +97,7 @@ export default function Navbar() {
               width={74}
               height={68}
               priority
-              className="h-14 sm:h-[68px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-[68px] sm:h-[82px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </Link>
         </motion.div>
@@ -186,7 +185,9 @@ export default function Navbar() {
 
         {/* Right CTA Actions */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
-          <LanguageSwitcher />
+          <div className="hidden xl:block">
+            <LanguageSwitcher />
+          </div>
 
           <Link
             href={`/${locale}/cart`}

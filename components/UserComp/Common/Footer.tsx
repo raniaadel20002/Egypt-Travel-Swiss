@@ -55,7 +55,6 @@ export default function Footer() {
 
   const serviceLinks = [
     { label: dict.footer.links.accommodation, href: `/${locale}/accommodation` },
-    { label: dict.footer.links.transfers, href: `/${locale}/transfers` },
     { label: dict.footer.links.flighting, href: `/${locale}/flights` },
   ];
 

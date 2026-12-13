@@ -52,6 +52,7 @@ export function buildFlightBookingPayload(params: {
   returnDepartureAirport: string;
   returnArrivalAirport: string;
   returnDate: string;
+  isIncludedTransferService: boolean;
   passengers: CreateFlightPassengerPayload[];
 }): CreateFlightBookingPayload {
   const isOneWay = params.tripType === FlightTripTypeEnum.OneWay;
@@ -83,6 +84,7 @@ export function buildFlightBookingPayload(params: {
     returnArrivalAirport: isOneWay ? null : params.returnArrivalAirport.trim(),
     returnDate: isOneWay ? null : new Date(params.returnDate).toISOString(),
     numberOfPeople: params.passengers.length,
+    isIncludedTransferService: params.isIncludedTransferService,
     passengers: params.passengers.map((p) => ({
       fullName: p.fullName.trim(),
       passportNumber: p.passportNumber.trim(),

@@ -22,6 +22,8 @@ interface FlightInquirySidebarProps {
   returnDate: string;
   returnTime: string;
   passengers: CreateFlightPassengerPayload[];
+  transferService: boolean;
+  hotelDropoff: string;
   isSubmitting: boolean;
 }
 
@@ -45,6 +47,8 @@ export default function FlightInquirySidebar({
   returnDate,
   returnTime,
   passengers,
+  transferService,
+  hotelDropoff,
   isSubmitting,
 }: FlightInquirySidebarProps) {
   const { locale, dictionary } = useLocale();
@@ -210,6 +214,17 @@ export default function FlightInquirySidebar({
           {totalPieces} {t.piecesAcrossManifest}
         </p>
       </div>
+
+      {transferService && (
+        <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0]">
+          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#013E51]/60 mb-1">
+            {t.transferServiceLabel}
+          </span>
+          <p className="text-xs font-semibold text-[#013E51] break-words">
+            {hotelDropoff || "--"}
+          </p>
+        </div>
+      )}
 
       {/* Submit Action */}
       <button

@@ -105,6 +105,15 @@ export default function FlightBookingDetailsDrawer({
                 <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${tTypeInfo.badgeClass}`}>
                   {tTypeInfo.label}
                 </span>
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${
+                  activeBooking.isIncludedTransferService
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-gray-50 text-gray-500 border-gray-200"
+                }`}>
+                  {activeBooking.isIncludedTransferService
+                    ? "Transfer included"
+                    : "No transfer"}
+                </span>
               </div>
               <div className="text-xs text-gray-500 font-semibold">
                 Total People:{" "}

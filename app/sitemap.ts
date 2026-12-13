@@ -17,7 +17,6 @@ const STATIC_PATHS = [
   { path: "/destinations", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/accommodation", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/diving-courses", changeFrequency: "weekly" as const, priority: 0.85 },
-  { path: "/transfers", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/flights", changeFrequency: "weekly" as const, priority: 0.75 },
   { path: "/categories", changeFrequency: "weekly" as const, priority: 0.75 },
   { path: "/trip-types", changeFrequency: "weekly" as const, priority: 0.75 },

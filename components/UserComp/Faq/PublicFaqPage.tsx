@@ -53,7 +53,7 @@ export default function PublicFaqPage() {
   }, [debouncedQuery, validQuestions]);
 
   return (
-    <div className="w-full bg-[#FAF7F2] min-h-screen">
+    <div className="w-full bg-[#F0E3D3] min-h-screen">
       <FaqHero
         dict={dict.faq.hero}
         searchQuery={searchQuery}

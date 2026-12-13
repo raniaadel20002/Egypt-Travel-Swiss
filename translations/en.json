@@ -129,13 +129,27 @@
   },
   "destinations": {
     "header": {
-      "title": "Explore Our Destinations",
-      "subtitle": "From ancient wonders to natural paradises"
+      "eyebrow": "DISCOVER EGYPT",
+      "title": "Discover Egypt's Most Remarkable Destinations",
+      "subtitle": "From the timeless pyramids of Giza to the turquoise shores of the Red Sea, explore the landscapes, culture, and ancient treasures that make every journey through Egypt unforgettable."
     },
-    "banner": {
-      "eyebrow": "PLAN YOUR JOURNEY",
-      "heading": "Your Next Adventure Awaits",
-      "cta": "Explore More"
+    "inquiry": {
+      "eyebrow": "PERSONAL TRAVEL PLANNING",
+      "heading": "Plan Your Journey",
+      "description": "Share a few details about your trip and our team will help you shape an unforgettable journey through Egypt.",
+      "messageTitle": "Destination inquiry",
+      "fullName": "Full name",
+      "namePlaceholder": "Your full name",
+      "phone": "Your WhatsApp number",
+      "phonePlaceholder": "+20 100 000 0000",
+      "destination": "Preferred destination",
+      "anyDestination": "I'm open to suggestions",
+      "travelMonth": "Preferred travel month",
+      "message": "Anything else we should know? (optional)",
+      "messagePlaceholder": "Tell us a little about your ideal trip...",
+      "submit": "Continue on WhatsApp",
+      "readyMessage": "Your inquiry is ready. Review it and tap Send in WhatsApp.",
+      "whatsappUnavailable": "WhatsApp contact is not configured right now."
     },
     "card": {
       "trip": "Trip",
@@ -156,6 +170,24 @@
       "eyebrow": "Stay With Us",
       "heading": "Accommodation in Egypt",
       "description": "Handpicked hotels & luxury resorts, from the Red Sea to the Nile."
+    },
+    "filters": {
+      "filterTitle": "Filters",
+      "showFilters": "Show filters",
+      "applyFilters": "Apply filters",
+      "closeFilters": "Close filters",
+      "selected": "selected",
+      "searchLabel": "Search stays",
+      "searchPlaceholder": "Search hotels, destinations or facilities...",
+      "locationLabel": "Destination",
+      "ratingLabel": "Star rating",
+      "facilitiesLabel": "Facilities",
+      "sortLabel": "Sort by",
+      "recommended": "Recommended",
+      "topRated": "Highest rated",
+      "nameAscending": "Name A–Z",
+      "noResults": "No stays match these filters.",
+      "clearFilters": "Clear filters"
     },
     "card": {
       "verifiedStay": "Verified Stay",
@@ -383,17 +415,17 @@
       "submit": "Request Flight Offer"
     },
     "transfers": {
-      "eyebrow": "TRANSFERS",
-      "heading": "Comfortable Airport & Private Transfers",
-      "description": "Arrive relaxed. Licensed drivers, modern air-conditioned vehicles and fixed prices – from airport pickups to inter-city rides.",
-      "bookTransfer": "Book a Transfer",
-      "vehicles": {
-        "car": "Car",
-        "carCapacity": "1–3 passengers",
-        "minibus": "Minibus",
-        "minibusCapacity": "4–7 passengers",
-        "bus": "Bus",
-        "busCapacity": "8–18 passengers"
+      "eyebrow": "FLIGHTS + TRANSFERS",
+      "heading": "Add an Airport Transfer to Your Egypt Flight",
+      "description": "Book your flight and request a private airport pickup or a ride straight to your hotel. Select transfer service in the flight inquiry and add your hotel drop-off.",
+      "bookFlight": "Plan Your Flight",
+      "features": {
+        "airportPickup": "Airport pickup",
+        "airportPickupDescription": "Meet your driver after you land.",
+        "hotelDropoff": "Hotel drop-off",
+        "hotelDropoffDescription": "Add your hotel as the transfer destination.",
+        "oneFlightRequest": "One flight request",
+        "oneFlightRequestDescription": "Include transfer details with your flight inquiry."
       }
     },
     "faq": {
@@ -1016,6 +1048,10 @@
     "timeLabel": "TIME",
     "returnLegTitle": "RETURN FLIGHT LEG (ROUND TRIP)",
     "returnLegHint": "Auto-synced with arrival & departure airports (editable)",
+    "transferServiceLabel": "Add airport transfer",
+    "transferServiceDescription": "Request a private transfer from the airport to your hotel.",
+    "hotelDropoffLabel": "Hotel drop-off address",
+    "hotelDropoffPlaceholder": "Enter your hotel name or address",
     "returnFrom": "RETURN FROM",
     "returnTo": "RETURN TO",
     "returnDateTime": "RETURN DATE & TIME",
@@ -1081,6 +1117,7 @@
     "validationRoute": "Please select required countries, cities, and airports.",
     "validationDates": "Please select departure date and return date (after departure).",
     "validationPassengers": "Please enter full name and passport number for all passengers.",
+    "validationHotelDropoff": "Enter the hotel drop-off destination to request a transfer.",
     "successToast": "Your flight inquiry has been submitted successfully!",
     "errorToast": "Unable to submit flight request. Please check your details."
   },

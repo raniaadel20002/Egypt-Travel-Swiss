@@ -129,13 +129,27 @@
   },
   "destinations": {
     "header": {
-      "title": "Explorez Nos Destinations",
-      "subtitle": "Des merveilles antiques aux paradis naturels"
+      "eyebrow": "DÉCOUVREZ L’ÉGYPTE",
+      "title": "Découvrez les plus belles destinations d’Égypte",
+      "subtitle": "Des pyramides intemporelles de Gizeh aux eaux turquoise de la mer Rouge, explorez les paysages, la culture et les trésors antiques qui rendent chaque voyage en Égypte inoubliable."
     },
-    "banner": {
-      "eyebrow": "PLANIFIEZ VOTRE VOYAGE",
-      "heading": "Votre Prochaine Aventure Vous Attend",
-      "cta": "Explorer Plus"
+    "inquiry": {
+      "eyebrow": "VOYAGE SUR MESURE",
+      "heading": "Planifiez votre voyage",
+      "description": "Indiquez-nous quelques détails sur votre séjour et notre équipe vous aidera à imaginer un voyage inoubliable en Égypte.",
+      "messageTitle": "Demande de voyage",
+      "fullName": "Nom complet",
+      "namePlaceholder": "Votre nom complet",
+      "phone": "Votre numéro WhatsApp",
+      "phonePlaceholder": "+20 100 000 0000",
+      "destination": "Destination souhaitée",
+      "anyDestination": "Je suis ouvert aux suggestions",
+      "travelMonth": "Mois de voyage souhaité",
+      "message": "Une précision à ajouter ? (facultatif)",
+      "messagePlaceholder": "Décrivez brièvement le voyage de vos rêves...",
+      "submit": "Continuer sur WhatsApp",
+      "readyMessage": "Votre demande est prête. Vérifiez-la puis appuyez sur Envoyer dans WhatsApp.",
+      "whatsappUnavailable": "Le contact WhatsApp n’est pas configuré pour le moment."
     },
     "card": {
       "trip": "Voyage",
@@ -156,6 +170,24 @@
       "eyebrow": "Sejournez avec Nous",
       "heading": "Hebergement en Egypte",
       "description": "Hotels selectionnes et resorts de luxe, de la mer Rouge au Nil."
+    },
+    "filters": {
+      "filterTitle": "Filtres",
+      "showFilters": "Afficher les filtres",
+      "applyFilters": "Appliquer les filtres",
+      "closeFilters": "Fermer les filtres",
+      "selected": "choix sélectionnés",
+      "searchLabel": "Rechercher un sejour",
+      "searchPlaceholder": "Rechercher un hotel, une destination ou un equipement...",
+      "locationLabel": "Destination",
+      "ratingLabel": "Classement par etoiles",
+      "facilitiesLabel": "Equipements",
+      "sortLabel": "Trier par",
+      "recommended": "Recommandes",
+      "topRated": "Les mieux notes",
+      "nameAscending": "Nom A-Z",
+      "noResults": "Aucun hebergement ne correspond a ces filtres.",
+      "clearFilters": "Effacer les filtres"
     },
     "card": {
       "verifiedStay": "Sejour Verifie",
@@ -383,17 +415,17 @@
       "submit": "Demander une Offre de Vol"
     },
     "transfers": {
-      "eyebrow": "TRANSFERTS",
-      "heading": "Transferts Privés & Aéroport Confortables",
-      "description": "Voyagez en toute sérénité. Chauffeurs agréés, véhicules modernes climatisés et prix fixes – des navettes aéroport aux trajets interurbains.",
-      "bookTransfer": "Réserver un Transfert",
-      "vehicles": {
-        "car": "Voiture",
-        "carCapacity": "1–3 passagers",
-        "minibus": "Minibus",
-        "minibusCapacity": "4–7 passagers",
-        "bus": "Bus",
-        "busCapacity": "8–18 passagers"
+      "eyebrow": "VOLS + TRANSFERTS",
+      "heading": "Ajoutez un transfert aéroport à votre vol pour l'Égypte",
+      "description": "Réservez votre vol et demandez une prise en charge privée à l'aéroport ou un trajet jusqu'à votre hôtel. Sélectionnez le transfert dans le formulaire de vol et indiquez votre destination.",
+      "bookFlight": "Préparer votre vol",
+      "features": {
+        "airportPickup": "Prise en charge à l'aéroport",
+        "airportPickupDescription": "Votre chauffeur vous attend à l'arrivée.",
+        "hotelDropoff": "Dépose à l'hôtel",
+        "hotelDropoffDescription": "Indiquez votre hôtel comme destination du transfert.",
+        "oneFlightRequest": "Une seule demande de vol",
+        "oneFlightRequestDescription": "Ajoutez les détails du transfert à votre demande de vol."
       }
     },
     "faq": {
@@ -1016,6 +1048,10 @@
     "timeLabel": "HEURE",
     "returnLegTitle": "VOL RETOUR (ALLER-RETOUR)",
     "returnLegHint": "Synchronise automatiquement avec les aeroports (modifiable)",
+    "transferServiceLabel": "Ajouter un transfert aéroport",
+    "transferServiceDescription": "Demandez un transfert privé de l'aéroport à votre hôtel.",
+    "hotelDropoffLabel": "Adresse de dépôt à l'hôtel",
+    "hotelDropoffPlaceholder": "Saisissez le nom ou l'adresse de l'hôtel",
     "returnFrom": "RETOUR DEPUIS",
     "returnTo": "RETOUR VERS",
     "returnDateTime": "DATE & HEURE DE RETOUR",
@@ -1081,6 +1117,7 @@
     "validationRoute": "Veuillez selectionner les pays, villes et aeroports requis.",
     "validationDates": "Veuillez choisir des dates de depart et de retour valides.",
     "validationPassengers": "Veuillez renseigner le nom et le passeport de chaque passager.",
+    "validationHotelDropoff": "Indiquez l'hôtel de destination pour demander un transfert.",
     "successToast": "Votre demande de vol a ete envoyee avec succes!",
     "errorToast": "Impossible d'envoyer la demande. Verifiez vos informations."
   },

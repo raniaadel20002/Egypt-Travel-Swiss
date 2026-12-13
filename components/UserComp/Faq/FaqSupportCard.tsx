@@ -28,7 +28,7 @@ export default function FaqSupportCard({ dict, locale }: FaqSupportCardProps) {
   return (
     <motion.div
       {...supportCardVariant}
-      className="mt-14 sm:mt-16 bg-white rounded-[28px] p-8 sm:p-10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.05)] border border-[#013E51]/10 flex flex-col md:flex-row items-center justify-between gap-6"
+      className="mt-14 sm:mt-16 bg-[#EAD7B8] rounded-[28px] p-8 sm:p-10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.07)] border border-[#8B5E34]/10 flex flex-col items-center text-center gap-6"
     >
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-[#E8B34A] font-[family-name:var(--font-lato)]">
@@ -42,12 +42,12 @@ export default function FaqSupportCard({ dict, locale }: FaqSupportCardProps) {
         </p>
       </div>
 
-      <div className="flex items-center gap-3 shrink-0">
+      <div className="flex w-full sm:w-auto items-center justify-center gap-3 shrink-0">
         <Link
           href={`/${locale}/contact`}
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#013E51] hover:bg-[#025670] text-white font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-12 py-4 sm:px-14 sm:py-5 rounded-full bg-[#013E51] hover:bg-[#025670] text-white font-[family-name:var(--font-lato)] text-base sm:text-lg font-bold transition shadow-sm"
         >
-          <FiMail className="w-4 h-4 text-[#E8B34A]" />
+          <FiMail className="w-5 h-5 text-[#E8B34A]" />
           <span>{dict.contactButton}</span>
         </Link>
       </div>

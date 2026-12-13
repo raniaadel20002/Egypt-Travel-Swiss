@@ -43,14 +43,14 @@ export function LoadingState({ count = 6 }: LoadingStateProps) {
         <motion.div
           key={i}
           {...skeletonVariant(i)}
-          className="bg-white rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 shadow-[0px_4px_16px_0px_rgba(1,62,81,0.06)] border border-[#013E51]/6"
+          className="bg-[#EAD7B8] rounded-[22px] sm:rounded-[26px] p-6 sm:p-7 shadow-[0px_4px_16px_0px_rgba(1,62,81,0.07)] border border-[#8B5E34]/10"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 space-y-3">
-              <div className="h-6 bg-gray-200 rounded-lg animate-pulse w-3/4" />
-              <div className="h-4 bg-gray-100 rounded-lg animate-pulse w-1/2" />
+              <div className="h-6 bg-[#D8C09D] rounded-lg animate-pulse w-3/4" />
+              <div className="h-4 bg-[#E2CCA9] rounded-lg animate-pulse w-1/2" />
             </div>
-            <div className="w-8 h-8 rounded-full bg-gray-100 animate-pulse shrink-0" />
+            <div className="w-8 h-8 rounded-full bg-[#D8C09D] animate-pulse shrink-0" />
           </div>
         </motion.div>
       ))}
@@ -73,7 +73,7 @@ export function ErrorState({ dict }: ErrorStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 text-center border border-red-100 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)]"
+      className="bg-[#EAD7B8] rounded-[24px] sm:rounded-[28px] p-10 sm:p-14 text-center border border-[#8B5E34]/10 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.05)]"
     >
       <div className="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
         <FiAlertCircle className="w-8 h-8" />
@@ -103,7 +103,7 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[28px] p-12 sm:p-16 text-center border border-[#013E51]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)]"
+      className="bg-[#EAD7B8] rounded-[28px] p-12 sm:p-16 text-center border border-[#8B5E34]/10 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.05)]"
     >
       <div className="w-16 h-16 rounded-2xl bg-[#013E51]/5 text-[#013E51] flex items-center justify-center mx-auto mb-4">
         <FiHelpCircle className="w-8 h-8" />
@@ -116,7 +116,7 @@ export function EmptyState({ dict, locale }: EmptyStateProps) {
       </p>
       <Link
         href={`/${locale}/contact`}
-        className="inline-flex items-center justify-center px-7 py-3 rounded-xl bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider hover:bg-[#025670] transition"
+        className="inline-flex items-center justify-center px-12 py-4 sm:px-14 sm:py-5 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] text-base sm:text-lg font-bold hover:bg-[#025670] transition"
       >
         {dict.contactSupport}
       </Link>
@@ -139,7 +139,7 @@ export function NoResultsState({ dict }: NoResultsStateProps) {
   return (
     <motion.div
       {...containerVariant}
-      className="bg-white rounded-[24px] p-10 sm:p-12 text-center border border-[#E8B34A]/20 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.04)]"
+      className="bg-[#EAD7B8] rounded-[24px] p-10 sm:p-12 text-center border border-[#8B5E34]/10 shadow-[0px_4px_16px_0px_rgba(0,0,0,0.05)]"
     >
       <div className="w-14 h-14 rounded-xl bg-[#E8B34A]/10 text-[#E8B34A] flex items-center justify-center mx-auto mb-4">
         <FiSearch className="w-7 h-7" />

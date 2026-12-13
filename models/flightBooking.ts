@@ -71,6 +71,7 @@ export interface FlightBookingApiItem {
   returnArrivalAirport?: string | null;
   returnDate?: string | null;
   numberOfPeople: number;
+  isIncludedTransferService?: boolean | null;
   passengers: FlightPassengerApiItem[];
   createdAt: string;
   updatedAt?: string | null;
@@ -90,6 +91,7 @@ export interface CreateFlightBookingPayload {
   returnArrivalAirport?: string | null;
   returnDate?: string | null;
   numberOfPeople: number;
+  isIncludedTransferService: boolean;
   passengers: CreateFlightPassengerPayload[];
 }
 

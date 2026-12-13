@@ -32,6 +32,27 @@ export const INTERNATIONAL_AIRPORTS = [
   "Moscow (SVO)",
 ];
 
+export function parseFlightSearchParams(params: {
+  get: (name: string) => string | null;
+}) {
+  const passengerValue = params.get("pax");
+  const passengerCount = passengerValue ? parseInt(passengerValue, 10) : null;
+  const transferService = params.get("transferService") === "true";
+
+  return {
+    from: params.get("from"),
+    to: params.get("to"),
+    departureDate: params.get("dep"),
+    returnDate: params.get("ret"),
+    passengerCount:
+      passengerCount !== null && passengerCount >= 1 && passengerCount <= 9
+        ? passengerCount
+        : null,
+    transferService,
+    hotelDropoff: transferService ? params.get("hotelDropoff") || "" : "",
+  };
+}
+
 export const makeDefaultPassenger = (): CreateFlightPassengerPayload => ({
   fullName: "",
   passportNumber: "",
@@ -59,6 +80,7 @@ export interface BuildPublicFlightPayloadParams {
   returnArrivalAirport: string;
   returnDate: string;
   returnTime: string;
+  transferService: boolean;
   passengers: CreateFlightPassengerPayload[];
   fallbackFromCountryId?: number | null;
   fallbackFromCityId?: number | null;
@@ -107,6 +129,7 @@ export function buildPublicFlightPayload(
       ? null
       : combineIsoDateTime(params.returnDate, params.returnTime),
     numberOfPeople: params.passengers.length,
+    isIncludedTransferService: params.transferService,
     passengers: params.passengers.map((p) => ({
       fullName: p.fullName.trim(),
       passportNumber: p.passportNumber.trim(),
@@ -134,6 +157,8 @@ export interface ValidateFlightFormParams {
   passengers: CreateFlightPassengerPayload[];
   email: string;
   phone: string;
+  transferService: boolean;
+  hotelDropoff: string;
   agreeTerms: boolean;
   t: Record<string, string>;
 }
@@ -165,6 +190,10 @@ export function validateFlightForm(params: ValidateFlightFormParams): string | n
 
   if (params.passengers.some((p) => !p.fullName.trim() || !p.passportNumber.trim())) {
     return params.t.validationPassengers;
+  }
+
+  if (params.transferService && !params.hotelDropoff.trim()) {
+    return params.t.validationHotelDropoff;
   }
 
   if (!params.email.trim() || !params.phone.trim() || !params.agreeTerms) {

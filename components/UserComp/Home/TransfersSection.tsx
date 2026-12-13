@@ -4,48 +4,47 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaCar, FaVanShuttle, FaBusSimple } from "react-icons/fa6";
+import { FiCheckCircle, FiHome, FiMapPin } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-interface VehicleOption {
+interface TransferFeature {
   id: string;
-  nameKey: "car" | "minibus" | "bus";
-  capacityKey: "carCapacity" | "minibusCapacity" | "busCapacity";
-  defaultName: string;
-  defaultCapacity: string;
+  titleKey: "airportPickup" | "hotelDropoff" | "oneFlightRequest";
+  descriptionKey:
+    | "airportPickupDescription"
+    | "hotelDropoffDescription"
+    | "oneFlightRequestDescription";
+  defaultTitle: string;
+  defaultDescription: string;
   icon: React.ComponentType<{ className?: string }>;
-  href: string;
 }
 
-const VEHICLE_OPTIONS: VehicleOption[] = [
+const TRANSFER_FEATURES: TransferFeature[] = [
   {
-    id: "car",
-    nameKey: "car",
-    capacityKey: "carCapacity",
-    defaultName: "Car",
-    defaultCapacity: "1–3 passengers",
-    icon: FaCar,
-    href: "/transfers",
+    id: "airport-pickup",
+    titleKey: "airportPickup",
+    descriptionKey: "airportPickupDescription",
+    defaultTitle: "Airport pickup",
+    defaultDescription: "Meet your driver after you land.",
+    icon: FiMapPin,
   },
   {
-    id: "minibus",
-    nameKey: "minibus",
-    capacityKey: "minibusCapacity",
-    defaultName: "Minibus",
-    defaultCapacity: "4–7 passengers",
-    icon: FaVanShuttle,
-    href: "/transfers",
+    id: "hotel-dropoff",
+    titleKey: "hotelDropoff",
+    descriptionKey: "hotelDropoffDescription",
+    defaultTitle: "Hotel drop-off",
+    defaultDescription: "Add your hotel as the transfer destination.",
+    icon: FiHome,
   },
   {
-    id: "bus",
-    nameKey: "bus",
-    capacityKey: "busCapacity",
-    defaultName: "Bus",
-    defaultCapacity: "8–18 passengers",
-    icon: FaBusSimple,
-    href: "/transfers",
+    id: "flight-request",
+    titleKey: "oneFlightRequest",
+    descriptionKey: "oneFlightRequestDescription",
+    defaultTitle: "One flight request",
+    defaultDescription: "Include transfer details with your flight inquiry.",
+    icon: FiCheckCircle,
   },
 ];
 
@@ -54,17 +53,19 @@ export default function TransfersSection() {
   const shouldReduce = useReducedMotion();
 
   const t = dictionary.homePage?.transfers || {
-    eyebrow: "TRANSFERS",
-    heading: "Comfortable Airport & Private Transfers",
-    description: "Arrive relaxed. Licensed drivers, modern air-conditioned vehicles and fixed prices – from airport pickups to inter-city rides.",
-    bookTransfer: "Book a Transfer",
-    vehicles: {
-      car: "Car",
-      carCapacity: "1–3 passengers",
-      minibus: "Minibus",
-      minibusCapacity: "4–7 passengers",
-      bus: "Bus",
-      busCapacity: "8–18 passengers",
+    eyebrow: "FLIGHTS + TRANSFERS",
+    heading: "Add an Airport Transfer to Your Egypt Flight",
+    description:
+      "Book your flight and request a private airport pickup or a ride straight to your hotel. Select transfer service in the flight inquiry and add your hotel drop-off.",
+    bookFlight: "Plan Your Flight",
+    features: {
+      airportPickup: "Airport pickup",
+      airportPickupDescription: "Meet your driver after you land.",
+      hotelDropoff: "Hotel drop-off",
+      hotelDropoffDescription: "Add your hotel as the transfer destination.",
+      oneFlightRequest: "One flight request",
+      oneFlightRequestDescription:
+        "Include transfer details with your flight inquiry.",
     },
   };
 
@@ -127,28 +128,31 @@ export default function TransfersSection() {
               {t.description}
             </p>
 
-            {/* 3 Clean Vehicle Cards */}
+            {/* Flight and transfer features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-7 sm:mb-8 max-w-[700px]">
-              {VEHICLE_OPTIONS.map((vehicle) => {
-                const IconComponent = vehicle.icon;
-                const vehicleName = t.vehicles?.[vehicle.nameKey] || vehicle.defaultName;
-                const vehicleCapacity = t.vehicles?.[vehicle.capacityKey] || vehicle.defaultCapacity;
+              {TRANSFER_FEATURES.map((feature) => {
+                const IconComponent = feature.icon;
+                const title =
+                  t.features?.[feature.titleKey] || feature.defaultTitle;
+                const description =
+                  t.features?.[feature.descriptionKey] ||
+                  feature.defaultDescription;
 
                 return (
                   <Link
-                    key={vehicle.id}
-                    href={`/${locale}${vehicle.href}`}
+                    key={feature.id}
+                    href={`/${locale}/flights`}
                     className="group bg-white rounded-[20px] sm:rounded-[22px] p-4 sm:p-5 flex flex-row sm:flex-col items-center sm:items-start sm:justify-between gap-3 sm:gap-0 sm:min-h-[135px] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <div className="w-8 h-8 sm:mb-3 flex items-center justify-center text-[#013E51] group-hover:text-[#E8B34A] transition-colors shrink-0">
                       <IconComponent className="w-6 h-6 text-current" />
                     </div>
-                    <div className="flex sm:block items-baseline sm:items-start gap-2 sm:gap-0">
+                    <div className="sm:block">
                       <h3 className="font-[family-name:var(--font-lato)] text-base sm:text-lg font-bold text-[#013E51] leading-tight group-hover:text-[#E8B34A] transition-colors">
-                        {vehicleName}
+                        {title}
                       </h3>
-                      <p className="font-[family-name:var(--font-lato)] text-[11px] sm:text-xs text-[#013E51]/60 font-medium sm:mt-1">
-                        {vehicleCapacity}
+                      <p className="font-[family-name:var(--font-lato)] text-[11px] sm:text-xs text-[#013E51]/60 font-medium mt-1">
+                        {description}
                       </p>
                     </div>
                   </Link>
@@ -156,17 +160,17 @@ export default function TransfersSection() {
               })}
             </div>
 
-            {/* Centered CTA: Book a Transfer */}
+            {/* Centered CTA: plan a flight */}
             <div className="w-full max-w-[700px] flex justify-center mt-1">
               <motion.div
                 whileHover={shouldReduce ? undefined : { scale: 1.04 }}
                 whileTap={shouldReduce ? undefined : { scale: 0.98 }}
               >
                 <Link
-                  href={`/${locale}/transfers`}
+                  href={`/${locale}/flights`}
                   className="inline-flex items-center justify-center h-[48px] sm:h-[50px] px-10 rounded-full bg-[#E8B34A] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#d8a33a] transition-all shadow-md hover:shadow-lg text-center cursor-pointer"
                 >
-                  {t.bookTransfer}
+                  {t.bookFlight}
                 </Link>
               </motion.div>
             </div>

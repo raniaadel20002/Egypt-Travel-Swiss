@@ -84,6 +84,10 @@ export default function FlightsPage() {
               onPhoneChange={form.setPhone}
               specialRequests={form.specialRequests}
               onSpecialRequestsChange={form.setSpecialRequests}
+              transferService={form.transferService}
+              onTransferServiceChange={form.setTransferService}
+              hotelDropoff={form.hotelDropoff}
+              onHotelDropoffChange={form.setHotelDropoff}
               agreeTerms={form.agreeTerms}
               onAgreeTermsChange={form.setAgreeTerms}
               onClear={form.handleClear}
@@ -105,6 +109,8 @@ export default function FlightsPage() {
               returnDate={form.returnDate}
               returnTime={form.returnTime}
               passengers={form.passengers}
+              transferService={form.transferService}
+              hotelDropoff={form.hotelDropoff}
               isSubmitting={form.isSubmitting}
             />
           </div>
