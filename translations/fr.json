@@ -428,6 +428,12 @@
         "oneFlightRequestDescription": "Ajoutez les détails du transfert à votre demande de vol."
       }
     },
+    "contactCta": {
+      "eyebrow": "PARLONS-EN",
+      "heading": "Prêt à planifier votre voyage en Égypte ?",
+      "subtitle": "Parlez-nous de votre projet et notre équipe vous aidera à organiser votre séjour.",
+      "button": "Contactez-nous"
+    },
     "faq": {
       "eyebrow": "FAQ",
       "heading": "Questions Fréquemment Posées",

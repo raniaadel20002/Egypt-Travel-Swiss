@@ -13,6 +13,7 @@ import WhyChooseUsSection from "./WhyChooseUsSection";
 import BlogSection from "./BlogSection";
 import FaqSection from "./FaqSection";
 import ReviewsSection from "./ReviewsSection";
+import HomeContactCtaSection from "./HomeContactCtaSection";
 
 interface HomePageProps {
   initialHeroImages?: HeroImageItem[];
@@ -33,6 +34,7 @@ export default function HomePage({ initialHeroImages }: HomePageProps) {
       <BlogSection />
       <FaqSection />
       <ReviewsSection />
+      <HomeContactCtaSection />
     </div>
   );
 }

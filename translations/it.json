@@ -428,6 +428,12 @@
         "oneFlightRequestDescription": "Aggiungi i dettagli del trasferimento alla richiesta del volo."
       }
     },
+    "contactCta": {
+      "eyebrow": "PARLIAMONE",
+      "heading": "Pronto a pianificare il tuo viaggio in Egitto?",
+      "subtitle": "Raccontaci cosa hai in mente: il nostro team ti aiuterà a organizzare il viaggio.",
+      "button": "Contattaci"
+    },
     "faq": {
       "eyebrow": "FAQ",
       "heading": "Domande Frequenti",

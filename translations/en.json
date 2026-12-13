@@ -428,6 +428,12 @@
         "oneFlightRequestDescription": "Include transfer details with your flight inquiry."
       }
     },
+    "contactCta": {
+      "eyebrow": "LET'S TALK",
+      "heading": "Ready to plan your Egypt journey?",
+      "subtitle": "Tell us what you have in mind and our team will help shape your trip.",
+      "button": "Contact Us"
+    },
     "faq": {
       "eyebrow": "FAQ",
       "heading": "Frequently Asked Questions",

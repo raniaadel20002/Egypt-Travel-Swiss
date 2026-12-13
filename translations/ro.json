@@ -428,6 +428,12 @@
         "oneFlightRequestDescription": "Include detaliile transferului în cererea de zbor."
       }
     },
+    "contactCta": {
+      "eyebrow": "HAIDEȚI SĂ VORBIM",
+      "heading": "Gata să-ți planifici călătoria în Egipt?",
+      "subtitle": "Spune-ne ce ai în minte, iar echipa noastră te va ajuta să-ți organizezi călătoria.",
+      "button": "Contactează-ne"
+    },
     "faq": {
       "eyebrow": "FAQ",
       "heading": "Întrebări Frecvente",
