@@ -191,6 +191,7 @@ export async function getHotelAllLanguages(
     facilities: facilitiesMultiLang,
     images: baseItem?.images || [],
     ratePlans: baseItem?.ratePlans || [],
+    hotelViews: baseItem?.hotelViews || [],
   };
 }
 

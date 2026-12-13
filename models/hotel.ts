@@ -1,5 +1,8 @@
 import { BackendLanguageCode } from "./tripType";
 import { APP_ICON_CATALOG } from "@/shared/utils/iconRegistry";
+import { HotelViewSimpleApiItem } from "./hotelRoomConfig";
+
+export * from "./hotelRoomConfig";
 
 export interface HotelTranslationInput {
   en: string;
@@ -131,6 +134,7 @@ export interface HotelApiItem {
   facilities: HotelFacilityApiItem[];
   images: HotelImageApiItem[];
   ratePlans: HotelRatePlanApiItem[];
+  hotelViews?: HotelViewSimpleApiItem[];
 }
 
 export interface HotelMultiLangDetails {
@@ -144,6 +148,7 @@ export interface HotelMultiLangDetails {
   facilities: HotelFacilityMultiLangItem[];
   images: HotelImageApiItem[];
   ratePlans: HotelRatePlanApiItem[];
+  hotelViews?: HotelViewSimpleApiItem[];
 }
 
 export interface HotelsQueryParams {

@@ -739,7 +739,11 @@
     },
     "actions": {
       "chatWhatsApp": "Chatta con il Concierge su WhatsApp",
-      "defaultInquiry": "Ciao Egypt Travel Swiss, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?"
+      "defaultInquiry": "Ciao Egypt Travel Swiss, ho appena completato una prenotazione per \"{title}\". Potete confermare i miei dettagli di arrivo?",
+      "downloadReceipt": "Scarica ricevuta (PDF)",
+      "generatingReceipt": "Generazione PDF...",
+      "receiptDownloaded": "Ricevuta di prenotazione PDF scaricata.",
+      "receiptDownloadError": "Impossibile generare la ricevuta PDF. Riprova."
     }
   },
   "transfers": {

@@ -3,18 +3,19 @@ import { FiX, FiPlus } from "react-icons/fi";
 import { toast } from "sonner";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
 import { useHotelsQuery } from "@/features/hotels/useHotels";
+import { useRoomPlansQuery } from "@/features/hotels/useRoomPlans";
 import { getHotelById } from "@/clientApi/hotelsApi";
+import { getHotelViews } from "@/clientApi/hotelViewsApi";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
-import { HotelRatePlanApiItem } from "@/models/hotel";
+import { HotelRatePlanApiItem, HotelViewSimpleApiItem } from "@/models/hotel";
+import { CreateHotelBookingPayload } from "@/models/hotelBooking";
+import { extractErrorMessage } from "@/shared/utils/errorHandler";
 import {
-  CreateHotelBookingPayload,
-  CreateHotelBookingRoomPayload,
-} from "@/models/hotelBooking";
-import { getTomorrowDateString } from "./hotelBookingHelpers";
+  getTomorrowDateString,
+  validateAdminBookingRooms,
+} from "./hotelBookingHelpers";
 import HotelBookingCustomerFields from "./HotelBookingCustomerFields";
-import HotelBookingRoomRow, {
-  HotelRoomFormState,
-} from "./HotelBookingRoomRow";
+import HotelBookingRoomRow, { HotelRoomFormState } from "./HotelBookingRoomRow";
 
 interface HotelBookingCreateDrawerProps {
   isOpen: boolean;
@@ -32,55 +33,66 @@ export default function HotelBookingCreateDrawer({
   const [email, setEmail] = useState("");
   const [whatsApp, setWhatsApp] = useState("");
   const [nationality, setNationality] = useState("");
-
   const tomorrowStr = getTomorrowDateString();
-  const [rooms, setRooms] = useState<HotelRoomFormState[]>([
-    {
-      ratePlanId: 0,
-      adults: 2,
-      children: 0,
-      infants: 0,
-    },
-  ]);
 
-  const [availableRatePlans, setAvailableRatePlans] = useState<
-    HotelRatePlanApiItem[]
-  >([]);
+  const [rooms, setRooms] = useState<HotelRoomFormState[]>([
+    { ratePlanId: 0, roomPlanId: 0, roomViewId: 0, adults: 1, children: 0, infants: 0 },
+  ]);
+  const [availableRatePlans, setAvailableRatePlans] = useState<HotelRatePlanApiItem[]>([]);
+  const [availableHotelViews, setAvailableHotelViews] = useState<HotelViewSimpleApiItem[]>([]);
 
   const { data: hotels = [] } = useHotelsQuery({ PageSize: 100 });
+  const { data: roomPlans = [] } = useRoomPlansQuery(isOpen);
   const createMutation = useCreateHotelBookingMutation();
 
   useModalDismiss({ isOpen, onClose });
 
-  // When hotel changes, fetch rate plans for that hotel
+  useEffect(() => {
+    if (roomPlans.length === 0) return;
+    setRooms((prev) =>
+      prev.map((r) => {
+        if (r.roomPlanId && roomPlans.some((p) => p.id === r.roomPlanId)) return r;
+        const first = roomPlans[0];
+        return {
+          ...r,
+          roomPlanId: first.id,
+          adults: Math.max(1, Math.min(r.adults, first.maxAdultPerson || 6)),
+        };
+      })
+    );
+  }, [roomPlans]);
+
   useEffect(() => {
     if (!hotelId) {
       setAvailableRatePlans([]);
+      setAvailableHotelViews([]);
       return;
     }
     let cancelled = false;
-    getHotelById(hotelId, "EN", true)
-      .then((res) => {
-        if (!cancelled) {
-          const plans = res?.ratePlans || [];
-          setAvailableRatePlans(plans);
-          // If rooms had ratePlanId not in plans, reset to first plan if available
-          if (plans.length > 0) {
-            setRooms((prev) =>
-              prev.map((r) => ({
-                ...r,
-                ratePlanId: plans.some((p) => p.id === r.ratePlanId)
-                  ? r.ratePlanId
-                  : plans[0].id,
-              }))
-            );
-          }
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setAvailableRatePlans([]);
-      });
-
+    Promise.all([
+      getHotelById(hotelId, "EN", true).catch(() => null),
+      getHotelViews({ HotelId: hotelId, Language: "EN" }).catch(() => []),
+    ]).then(([hotelRes, viewsRes]) => {
+      if (cancelled) return;
+      const plans = hotelRes?.ratePlans || [];
+      const views: HotelViewSimpleApiItem[] =
+        viewsRes.length > 0
+          ? viewsRes.map((v) => ({ id: v.id, name: v.name }))
+          : hotelRes?.hotelViews || [];
+      setAvailableRatePlans(plans);
+      setAvailableHotelViews(views);
+      setRooms((prev) =>
+        prev.map((r) => ({
+          ...r,
+          ratePlanId: plans.some((p) => p.id === r.ratePlanId)
+            ? r.ratePlanId
+            : plans[0]?.id || 0,
+          roomViewId: views.some((v) => v.id === r.roomViewId)
+            ? r.roomViewId
+            : views[0]?.id || 0,
+        }))
+      );
+    });
     return () => {
       cancelled = true;
     };
@@ -88,7 +100,6 @@ export default function HotelBookingCreateDrawer({
 
   if (!isOpen) return null;
 
-  // Auto-calculated guest totals
   const totalAdults = rooms.reduce((sum, r) => sum + (Number(r.adults) || 0), 0);
   const totalChildren = rooms.reduce((sum, r) => sum + (Number(r.children) || 0), 0);
   const totalInfants = rooms.reduce((sum, r) => sum + (Number(r.infants) || 0), 0);
@@ -98,6 +109,8 @@ export default function HotelBookingCreateDrawer({
       ...prev,
       {
         ratePlanId: availableRatePlans[0]?.id || 0,
+        roomPlanId: roomPlans[0]?.id || 0,
+        roomViewId: availableHotelViews[0]?.id || 0,
         adults: 1,
         children: 0,
         infants: 0,
@@ -119,40 +132,30 @@ export default function HotelBookingCreateDrawer({
     value: number
   ) => {
     setRooms((prev) =>
-      prev.map((r, i) => (i === index ? { ...r, [field]: value } : r))
+      prev.map((r, i) => {
+        if (i !== index) return r;
+        if (field === "roomPlanId") {
+          const plan = roomPlans.find((p) => p.id === value);
+          const maxA = plan?.maxAdultPerson || 10;
+          return { ...r, roomPlanId: value, adults: Math.max(1, Math.min(r.adults, maxA)) };
+        }
+        return { ...r, [field]: value };
+      })
     );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!hotelId) {
-      toast.error("Please select a hotel / resort.");
-      return;
-    }
+    if (!hotelId) return toast.error("Please select a hotel / resort.");
     if (!bookingDate || bookingDate < tomorrowStr) {
-      toast.error("Check-in date must be tomorrow onwards.");
-      return;
+      return toast.error("Check-in date must be tomorrow onwards.");
     }
     if (!name.trim() || !email.trim() || !whatsApp.trim() || !nationality.trim()) {
-      toast.error("Please fill in all guest contact details.");
-      return;
+      return toast.error("Please fill in all guest contact details.");
     }
 
-    const validRooms: CreateHotelBookingRoomPayload[] = [];
-    for (let i = 0; i < rooms.length; i++) {
-      const r = rooms[i];
-      if (!r.ratePlanId) {
-        toast.error(`Please select a rate plan for Room #${i + 1}.`);
-        return;
-      }
-      validRooms.push({
-        ratePlanId: Number(r.ratePlanId),
-        adults: Math.max(1, Number(r.adults) || 1),
-        children: Math.max(0, Number(r.children) || 0),
-        infants: Math.max(0, Number(r.infants) || 0),
-      });
-    }
+    const validation = validateAdminBookingRooms(rooms);
+    if ("error" in validation) return toast.error(validation.error);
 
     try {
       const payload: CreateHotelBookingPayload = {
@@ -161,19 +164,17 @@ export default function HotelBookingCreateDrawer({
         email: email.trim(),
         whatsApp: whatsApp.replace(/\s+/g, "").trim(),
         nationality: nationality.trim(),
-        adults: totalAdults,
-        children: totalChildren,
-        infants: totalInfants,
         nightsCount: Math.max(1, Number(nightsCount) || 1),
         bookingDate: new Date(bookingDate).toISOString(),
-        rooms: validRooms,
+        rooms: validation.validRooms,
       };
-
       await createMutation.mutateAsync(payload);
       toast.success("Hotel reservation created successfully.");
       onClose();
-    } catch {
-      toast.error("Failed to create hotel booking. Please check your inputs.");
+    } catch (err) {
+      toast.error(
+        extractErrorMessage(err, "Failed to create hotel booking. Please check your inputs.")
+      );
     }
   };
 
@@ -183,10 +184,8 @@ export default function HotelBookingCreateDrawer({
         aria-hidden="true"
         className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
       />
-
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-xl bg-white shadow-2xl flex flex-col">
-          {/* Header */}
           <div className="px-6 py-5 bg-[#013E51] text-white flex items-center justify-between">
             <div>
               <span className="text-xs uppercase tracking-wider text-[#E8B34A] font-bold block">
@@ -203,11 +202,7 @@ export default function HotelBookingCreateDrawer({
             </button>
           </div>
 
-          {/* Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="flex-1 overflow-y-auto p-6 space-y-5"
-          >
+          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
             <HotelBookingCustomerFields
               hotelId={hotelId}
               setHotelId={setHotelId}
@@ -230,7 +225,6 @@ export default function HotelBookingCreateDrawer({
               tomorrowStr={tomorrowStr}
             />
 
-            {/* Rooms Builder */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
@@ -246,7 +240,6 @@ export default function HotelBookingCreateDrawer({
                   <span>Add Room</span>
                 </button>
               </div>
-
               <div className="space-y-3">
                 {rooms.map((room, idx) => (
                   <HotelBookingRoomRow
@@ -254,6 +247,8 @@ export default function HotelBookingCreateDrawer({
                     index={idx}
                     room={room}
                     ratePlans={availableRatePlans}
+                    roomPlans={roomPlans}
+                    hotelViews={availableHotelViews}
                     canRemove={rooms.length > 1}
                     onRemove={handleRemoveRoom}
                     onChange={handleRoomChange}
@@ -262,7 +257,6 @@ export default function HotelBookingCreateDrawer({
               </div>
             </div>
 
-            {/* Actions */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
               <button
                 type="button"
@@ -277,9 +271,7 @@ export default function HotelBookingCreateDrawer({
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
               >
                 <FiPlus className="w-4 h-4 text-[#E8B34A]" />
-                <span>
-                  {createMutation.isPending ? "Creating..." : "Create Reservation"}
-                </span>
+                <span>{createMutation.isPending ? "Creating..." : "Create Reservation"}</span>
               </button>
             </div>
           </form>

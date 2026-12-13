@@ -1,6 +1,6 @@
 "use client";
 
-import { FiEdit2, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiEye, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
@@ -11,6 +11,7 @@ interface HotelsTableProps {
   onEdit: (item: HotelApiItem) => void;
   onManageImages: (item: HotelApiItem) => void;
   onManageRatePlans: (item: HotelApiItem) => void;
+  onManageViews: (item: HotelApiItem) => void;
   onReorderFacilities: (item: HotelApiItem) => void;
   onDelete: (item: HotelApiItem) => void;
 }
@@ -21,6 +22,7 @@ export default function HotelsTable({
   onEdit,
   onManageImages,
   onManageRatePlans,
+  onManageViews,
   onReorderFacilities,
   onDelete,
 }: HotelsTableProps) {
@@ -155,6 +157,15 @@ export default function HotelsTable({
                       >
                         <FiPackage className="w-3.5 h-3.5 text-[#E8B34A]" />
                         <span className="hidden md:inline">Plans</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onManageViews(hotel)}
+                        title="Manage Room Views"
+                        className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+                      >
+                        <FiEye className="w-3.5 h-3.5 text-[#E8B34A]" />
+                        <span className="hidden md:inline">Views</span>
                       </button>
                       <button
                         type="button"

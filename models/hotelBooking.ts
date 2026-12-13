@@ -9,9 +9,17 @@ export interface HotelBookingRoomApiItem {
   id: number;
   ratePlanId: number;
   ratePlanName: string;
-  adults: number;
-  children: number;
-  infants: number;
+  roomPlanId?: number | null;
+  roomPlanName?: string | null;
+  roomViewId?: number | null;
+  roomViewName?: string | null;
+  numberOfAdults: number;
+  numberOfChildren: number;
+  numberOfInfants: number;
+  /** Legacy fallback fields from older backend responses */
+  adults?: number;
+  children?: number;
+  infants?: number;
 }
 
 export interface HotelBookingApiItem {
@@ -22,9 +30,6 @@ export interface HotelBookingApiItem {
   email: string;
   whatsApp: string;
   nationality: string;
-  adults: number;
-  children: number;
-  infants: number;
   nightsCount: number;
   roomsCount: number;
   bookingDate: string;
@@ -32,13 +37,19 @@ export interface HotelBookingApiItem {
   createdAt: string;
   updatedAt: string | null;
   rooms: HotelBookingRoomApiItem[];
+  /** Legacy optional top-level totals from older backend responses */
+  adults?: number;
+  children?: number;
+  infants?: number;
 }
 
 export interface CreateHotelBookingRoomPayload {
   ratePlanId: number;
-  adults: number;
-  children: number;
-  infants: number;
+  roomPlanId: number;
+  roomViewId: number;
+  numberOfAdults: number;
+  numberOfChildren: number;
+  numberOfInfants: number;
 }
 
 export interface CreateHotelBookingPayload {
@@ -47,9 +58,6 @@ export interface CreateHotelBookingPayload {
   email: string;
   whatsApp: string;
   nationality: string;
-  adults: number;
-  children: number;
-  infants: number;
   nightsCount: number;
   bookingDate: string;
   rooms: CreateHotelBookingRoomPayload[];

@@ -739,7 +739,11 @@
     },
     "actions": {
       "chatWhatsApp": "Discutati cu Concierge pe WhatsApp",
-      "defaultInquiry": "Buna ziua Egypt Travel Swiss, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?"
+      "defaultInquiry": "Buna ziua Egypt Travel Swiss, tocmai am finalizat o cerere de rezervare pentru \"{title}\". Puteti confirma detaliile de sosire?",
+      "downloadReceipt": "Descarcă chitanța (PDF)",
+      "generatingReceipt": "Se generează PDF...",
+      "receiptDownloaded": "Chitanța de rezervare PDF a fost descărcată.",
+      "receiptDownloadError": "Nu s-a putut genera chitanța PDF. Vă rugăm să încercați din nou."
     }
   },
   "transfers": {

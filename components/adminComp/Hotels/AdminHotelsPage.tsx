@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiPlus, FiSearch } from "react-icons/fi";
+import { FiLayers, FiPlus, FiSearch } from "react-icons/fi";
 import { toast } from "sonner";
 import { HotelApiItem } from "@/models/hotel";
 import {
@@ -14,6 +14,8 @@ import HotelFormDrawer from "./HotelFormDrawer";
 import HotelFacilitiesReorderDrawer from "./HotelFacilitiesReorderDrawer";
 import HotelImagesDrawer from "./HotelImagesDrawer";
 import HotelRatePlansDrawer from "./HotelRatePlansDrawer";
+import HotelViewsDrawer from "./HotelViewsDrawer";
+import HotelRoomPlansDrawer from "./HotelRoomPlansDrawer";
 import HotelDeleteModal from "./HotelDeleteModal";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
@@ -40,6 +42,13 @@ export default function AdminHotelsPage() {
     isOpen: boolean;
     hotel: HotelApiItem | null;
   }>({ isOpen: false, hotel: null });
+
+  const [viewsDrawer, setViewsDrawer] = useState<{
+    isOpen: boolean;
+    hotel: HotelApiItem | null;
+  }>({ isOpen: false, hotel: null });
+
+  const [isRoomPlansOpen, setIsRoomPlansOpen] = useState(false);
 
   const [deleteModal, setDeleteModal] = useState<{
     isOpen: boolean;
@@ -105,6 +114,13 @@ export default function AdminHotelsPage() {
     });
   };
 
+  const handleManageViews = (item: HotelApiItem) => {
+    setViewsDrawer({
+      isOpen: true,
+      hotel: item,
+    });
+  };
+
   const handleDeletePrompt = (item: HotelApiItem) => {
     setDeleteModal({
       isOpen: true,
@@ -130,14 +146,24 @@ export default function AdminHotelsPage() {
       title="Hotels & Resorts"
       subtitle="Publish and manage luxury resorts, beach hotels, and Nile cruisers with multilingual amenities."
       action={
-        <button
-          type="button"
-          onClick={handleCreate}
-          className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
-        >
-          <FiPlus className="w-4 h-4 text-[#E8B34A]" />
-          <span>New Hotel</span>
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setIsRoomPlansOpen(true)}
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#013E51] border border-[#013E51]/20 px-4 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+          >
+            <FiLayers className="w-4 h-4 text-[#E8B34A]" />
+            <span>Room Plans</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleCreate}
+            className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+          >
+            <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+            <span>New Hotel</span>
+          </button>
+        </div>
       }
     >
       <div className="space-y-6">
@@ -175,6 +201,7 @@ export default function AdminHotelsPage() {
           isLoading={hotelsQuery.isLoading}
           onEdit={handleEdit}
           onManageRatePlans={handleManageRatePlans}
+          onManageViews={handleManageViews}
           onReorderFacilities={handleReorderFacilities}
           onManageImages={handleManageImages}
           onDelete={handleDeletePrompt}
@@ -201,6 +228,27 @@ export default function AdminHotelsPage() {
               hotel: null,
             })
           }
+        />
+
+        {/* Hotel Views Drawer */}
+        <HotelViewsDrawer
+          isOpen={viewsDrawer.isOpen}
+          hotel={
+            hotels.find((h) => h.id === viewsDrawer.hotel?.id) ||
+            viewsDrawer.hotel
+          }
+          onClose={() =>
+            setViewsDrawer({
+              isOpen: false,
+              hotel: null,
+            })
+          }
+        />
+
+        {/* Global Room Plans Drawer */}
+        <HotelRoomPlansDrawer
+          isOpen={isRoomPlansOpen}
+          onClose={() => setIsRoomPlansOpen(false)}
         />
 
         {/* Reorder Facilities Drawer */}

@@ -739,7 +739,11 @@
     },
     "actions": {
       "chatWhatsApp": "Discuter avec la Conciergerie sur WhatsApp",
-      "defaultInquiry": "Bonjour Egypt Travel Swiss, je viens de finaliser une demande de reservation pour \"{title}\". Pourriez-vous confirmer mes coordonnees ?"
+      "defaultInquiry": "Bonjour Egypt Travel Swiss, je viens de finaliser une demande de reservation pour \"{title}\". Pourriez-vous confirmer mes coordonnees ?",
+      "downloadReceipt": "Télécharger le reçu (PDF)",
+      "generatingReceipt": "Génération du PDF...",
+      "receiptDownloaded": "Reçu de réservation PDF téléchargé.",
+      "receiptDownloadError": "Impossible de générer le reçu PDF. Veuillez réessayer."
     }
   },
   "transfers": {

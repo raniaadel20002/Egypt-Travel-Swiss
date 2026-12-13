@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
-import { useRatePlansQuery } from "@/features/hotels/useRatePlans";
-import { HotelApiItem, HotelRatePlanApiItem } from "@/models/hotel";
-import HotelRoomSelectionStep, { SelectedRoomItem } from "./HotelRoomSelectionStep";
+import { useHotelRoomSelection } from "@/features/hotels/useHotelRoomSelection";
+import { HotelApiItem } from "@/models/hotel";
+import HotelRoomSelectionStep from "./HotelRoomSelectionStep";
 import HotelGuestDetailsStep, { GuestDetailsState } from "./HotelGuestDetailsStep";
 import HotelReservationSummarySidebar from "./HotelReservationSummarySidebar";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import { buildHotelReceiptSnapshot } from "@/shared/utils/bookingReceiptBuilders";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
 
 interface HotelBookingEngineProps {
   hotel: HotelApiItem;
@@ -25,53 +27,20 @@ function getTomorrowDateString(): string {
 export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
   const router = useRouter();
   const { locale } = useLocale();
+  const backendLang = (locale || "en").toUpperCase();
 
-  // Query live rate plans for this hotel
-  const ratePlansQuery = useRatePlansQuery({ HotelId: hotel.id });
-
-  const availableRatePlans: HotelRatePlanApiItem[] = useMemo(() => {
-    const live = ratePlansQuery.data;
-    if (live && live.length > 0) return live;
-    if (hotel.ratePlans && hotel.ratePlans.length > 0) return hotel.ratePlans;
-    return [];
-  }, [ratePlansQuery.data, hotel.ratePlans]);
-
-  const [selectedRooms, setSelectedRooms] = useState<SelectedRoomItem[]>([]);
-
-  // Initialize or re-sync selected room when plans load
-  useEffect(() => {
-    if (availableRatePlans.length > 0) {
-      setSelectedRooms((prev) => {
-        if (prev.length === 0) {
-          const first = availableRatePlans[0];
-          return [
-            {
-              id: "room-initial-1",
-              ratePlanId: first.id,
-              ratePlanName: first.name,
-              adults: 1,
-              children: 0,
-              infants: 0,
-            },
-          ];
-        }
-
-        // Verify if existing rooms have valid ratePlanId in availableRatePlans
-        const hasInvalid = prev.some(
-          (r) => !availableRatePlans.some((p) => p.id === r.ratePlanId)
-        );
-        if (hasInvalid) {
-          const fallback = availableRatePlans[0];
-          return prev.map((r) =>
-            availableRatePlans.some((p) => p.id === r.ratePlanId)
-              ? r
-              : { ...r, ratePlanId: fallback.id, ratePlanName: fallback.name }
-          );
-        }
-        return prev;
-      });
-    }
-  }, [availableRatePlans]);
+  const {
+    availableRatePlans,
+    availableRoomPlans,
+    availableHotelViews,
+    selectedRooms,
+    handleAddRoom,
+    handleRemoveRoom,
+    handleUpdateOccupancy,
+    handleUpdateRatePlan,
+    handleUpdateRoomPlan,
+    handleUpdateRoomView,
+  } = useHotelRoomSelection(hotel, backendLang);
 
   const [guestDetails, setGuestDetails] = useState<GuestDetailsState>({
     checkInDate: getTomorrowDateString(),
@@ -83,51 +52,6 @@ export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
   });
 
   const createBookingMutation = useCreateHotelBookingMutation();
-
-  const handleAddRoom = (ratePlan: HotelRatePlanApiItem) => {
-    const newRoom: SelectedRoomItem = {
-      id: `room-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      ratePlanId: ratePlan.id,
-      ratePlanName: ratePlan.name,
-      adults: 1,
-      children: 0,
-      infants: 0,
-    };
-    setSelectedRooms((prev) => [...prev, newRoom]);
-    toast.success(`Added ${ratePlan.name} to your reservation.`);
-  };
-
-  const handleRemoveRoom = (roomId: string) => {
-    setSelectedRooms((prev) => prev.filter((r) => r.id !== roomId));
-  };
-
-  const handleUpdateOccupancy = (
-    roomId: string,
-    field: "adults" | "children" | "infants",
-    delta: number
-  ) => {
-    setSelectedRooms((prev) =>
-      prev.map((r) => {
-        if (r.id !== roomId) return r;
-        const current = r[field];
-        const next = Math.max(0, current + delta);
-        return { ...r, [field]: next };
-      })
-    );
-  };
-
-  const handleUpdateRatePlan = (roomId: string, newPlanId: number) => {
-    const found = availableRatePlans.find((p) => p.id === newPlanId);
-    if (!found) return;
-
-    setSelectedRooms((prev) =>
-      prev.map((r) =>
-        r.id === roomId
-          ? { ...r, ratePlanId: found.id, ratePlanName: found.name }
-          : r
-      )
-    );
-  };
 
   const handleChangeField = <K extends keyof GuestDetailsState>(
     field: K,
@@ -141,6 +65,18 @@ export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
 
     if (selectedRooms.length === 0) {
       toast.error("Please add at least one room before confirming your stay.");
+      return;
+    }
+
+    if (availableHotelViews.length === 0) {
+      toast.error(
+        "No room views are configured for this hotel yet. Please contact us to complete your reservation."
+      );
+      return;
+    }
+
+    if (selectedRooms.some((r) => !r.ratePlanId || !r.roomPlanId || !r.roomViewId)) {
+      toast.error("Please select a rate plan, room type, and room view for every room.");
       return;
     }
 
@@ -171,24 +107,19 @@ export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
         email: guestDetails.email.trim(),
         whatsApp: guestDetails.whatsApp.trim(),
         nationality: guestDetails.nationality.trim() || "International",
-        adults: Math.max(1, totalAdults),
-        children: Math.max(0, totalChildren),
-        infants: Math.max(0, totalInfants),
         nightsCount: Math.max(1, guestDetails.nightsCount),
-        bookingDate: guestDetails.checkInDate
-          ? new Date(guestDetails.checkInDate).toISOString()
-          : new Date().toISOString(),
+        bookingDate: new Date(guestDetails.checkInDate).toISOString(),
         rooms: selectedRooms.map((r) => ({
           ratePlanId: r.ratePlanId,
-          adults: Math.max(1, r.adults),
-          children: Math.max(0, r.children),
-          infants: Math.max(0, r.infants),
+          roomPlanId: r.roomPlanId,
+          roomViewId: r.roomViewId,
+          numberOfAdults: Math.max(1, r.adults),
+          numberOfChildren: Math.max(0, r.children),
+          numberOfInfants: Math.max(0, r.infants),
         })),
       });
 
-      toast.success(
-        "Reservation confirmed! Redirecting to confirmation voucher..."
-      );
+      toast.success("Reservation confirmed! Redirecting to confirmation voucher...");
 
       const params = new URLSearchParams({
         type: "hotel",
@@ -204,6 +135,32 @@ export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
         plan: selectedRooms[0]?.ratePlanName || "",
         name: guestDetails.fullName.trim(),
       });
+
+      useBookingReceiptStore.getState().saveReceipt(
+        buildHotelReceiptSnapshot({
+          id: String(created?.id || ""),
+          hotelName: hotel.name,
+          location: hotel.location,
+          checkInDate: guestDetails.checkInDate,
+          nightsCount: Math.max(1, guestDetails.nightsCount),
+          fullName: guestDetails.fullName.trim(),
+          email: guestDetails.email.trim(),
+          whatsApp: guestDetails.whatsApp.trim(),
+          nationality: guestDetails.nationality.trim() || "International",
+          rooms: selectedRooms.map((r, idx) => ({
+            roomIndex: idx + 1,
+            ratePlanName: r.ratePlanName || "Standard Rate Plan",
+            roomPlanName: r.roomPlanName || undefined,
+            roomViewName: r.roomViewName || undefined,
+            adults: Math.max(1, r.adults),
+            children: Math.max(0, r.children),
+            infants: Math.max(0, r.infants),
+          })),
+          totalAdults: Math.max(1, totalAdults),
+          totalChildren: Math.max(0, totalChildren),
+          totalInfants: Math.max(0, totalInfants),
+        })
+      );
 
       router.push(`/${locale}/booking-success?${params.toString()}`);
     } catch (err) {
@@ -221,27 +178,29 @@ export default function HotelBookingEngine({ hotel }: HotelBookingEngineProps) {
       id="booking-section"
       className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-6 relative"
     >
-      {/* Left Column: 2-Step Reservation Process (8 cols) */}
       <div className="lg:col-span-8 space-y-8">
         <HotelRoomSelectionStep
           availableRatePlans={availableRatePlans}
+          availableRoomPlans={availableRoomPlans}
+          availableHotelViews={availableHotelViews}
           selectedRooms={selectedRooms}
           onAddRoom={handleAddRoom}
           onRemoveRoom={handleRemoveRoom}
           onUpdateOccupancy={handleUpdateOccupancy}
           onUpdateRatePlan={handleUpdateRatePlan}
+          onUpdateRoomPlan={handleUpdateRoomPlan}
+          onUpdateRoomView={handleUpdateRoomView}
         />
 
         <HotelGuestDetailsStep
           details={guestDetails}
           isSubmitting={createBookingMutation.isPending}
-          canSubmit={selectedRooms.length > 0}
+          canSubmit={selectedRooms.length > 0 && availableHotelViews.length > 0}
           onChangeField={handleChangeField}
           onSubmit={handleSubmit}
         />
       </div>
 
-      {/* Right Column: Sticky Live Stay Overview (4 cols) */}
       <div className="lg:col-span-4 relative h-full">
         <HotelReservationSummarySidebar
           hotel={hotel}

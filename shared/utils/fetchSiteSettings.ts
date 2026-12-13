@@ -26,6 +26,14 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
       const trimmed = item.value?.trim() ?? "";
       map[item.key] = trimmed === "#" ? "" : trimmed;
     }
+
+    if (
+      !map.email ||
+      map.email.toLowerCase() === "hello@egyptdreams.com"
+    ) {
+      map.email = "info@egyptTravelswiss.com";
+    }
+
     return map;
   } catch {
     return {};

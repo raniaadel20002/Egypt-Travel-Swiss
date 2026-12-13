@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useCartStore } from "@/features/cart/useCartStore";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
+import { BookingReceiptType } from "@/models/bookingReceipt";
+import {
+  buildReceiptFromSearchParams,
+  mergeReceiptWithUrlPaymentParams,
+} from "@/shared/utils/buildReceiptFromSearchParams";
 import BookingSuccessHeader from "./BookingSuccessHeader";
 import HotelBookingSuccessCard from "./HotelBookingSuccessCard";
 import DivingBookingSuccessCard from "./DivingBookingSuccessCard";
@@ -102,7 +108,35 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   const notes = searchParams.get("notes") || "";
 
   const courseName = searchParams.get("course") || searchParams.get("courseName") || undefined;
-  const bookingTitle = hotelName || courseName || tripTitle || vehicleName || "";
+  const bookingTitle =
+    hotelName ||
+    courseName ||
+    tripTitle ||
+    (type === "flight" && fromLocation && toLocation ? `${fromLocation} - ${toLocation}` : "") ||
+    vehicleName ||
+    "";
+
+  const storedReceipts = useBookingReceiptStore((s) => s.receipts);
+  const latestReceipt = useBookingReceiptStore((s) => s.latestReceipt);
+
+  const receiptData = useMemo(() => {
+    const validTypes: BookingReceiptType[] = ["trip", "hotel", "flight", "diving"];
+    if (validTypes.includes(type as BookingReceiptType)) {
+      const receiptType = type as BookingReceiptType;
+      const targetId = receiptType === "diving" ? divingBookingId : id;
+      const stored =
+        (targetId ? storedReceipts[`${receiptType}:${targetId}`] : undefined) ||
+        (latestReceipt &&
+        latestReceipt.type === receiptType &&
+        (!targetId || !latestReceipt.id || latestReceipt.id === targetId)
+          ? latestReceipt
+          : null);
+      if (stored) {
+        return mergeReceiptWithUrlPaymentParams(stored, searchParams);
+      }
+    }
+    return buildReceiptFromSearchParams(searchParams);
+  }, [type, id, divingBookingId, storedReceipts, latestReceipt, searchParams]);
 
   return (
     <main className="min-h-screen bg-[#FBF8F3] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
@@ -205,8 +239,11 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
         {/* Visual Timeline of What to Expect */}
         <BookingNextStepsTimeline />
 
-        {/* Actions: Primary WhatsApp Channel */}
-        <BookingSuccessActions bookingTitle={bookingTitle} />
+        {/* Actions: Download PDF Receipt & Primary WhatsApp Channel */}
+        <BookingSuccessActions
+          bookingTitle={bookingTitle}
+          receiptData={receiptData}
+        />
       </div>
     </main>
   );

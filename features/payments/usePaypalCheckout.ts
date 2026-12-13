@@ -21,6 +21,7 @@ import {
   PendingPaymentSession,
 } from "@/models/payment";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
 
 function isCompletedPaymentStatus(status?: string | null): boolean {
   if (!status) return false;
@@ -139,6 +140,22 @@ export function usePaypalCheckout() {
         baseParams.set("divingTotal", fullTotal.toFixed(2));
         baseParams.set("divingDeposit", depositDue.toFixed(2));
         baseParams.set("divingRemaining", remainingAmount.toFixed(2));
+      }
+      if (session?.receiptSnapshot) {
+        useBookingReceiptStore.getState().saveReceipt({
+          ...session.receiptSnapshot,
+          bookingRef: session.bookingReference || session.receiptSnapshot.bookingRef,
+          status: "Confirmed",
+          payment: {
+            ...session.receiptSnapshot.payment,
+            totalAmount: fullTotal,
+            depositPaid: depositDue,
+            remainingAmount,
+            currency: paidCurrency || session.currency || "EUR",
+            paymentStatus: "Paid (50% Deposit)",
+            captureId,
+          },
+        });
       }
       clearStoreSession();
       router.replace(`/${locale}/booking-success?${baseParams.toString()}`);

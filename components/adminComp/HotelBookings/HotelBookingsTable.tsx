@@ -4,7 +4,10 @@ import {
   HotelBookingStatusEnum,
 } from "@/models/hotelBooking";
 import HotelBookingStatusBadge from "./HotelBookingStatusBadge";
-import { parseHotelBookingStatus } from "./hotelBookingHelpers";
+import {
+  getBookingGuestTotals,
+  parseHotelBookingStatus,
+} from "./hotelBookingHelpers";
 
 interface HotelBookingsTableProps {
   bookings: HotelBookingApiItem[];
@@ -59,6 +62,7 @@ export default function HotelBookingsTable({
           <tbody className="divide-y divide-gray-100">
             {bookings.map((booking) => {
               const currentStatus = parseHotelBookingStatus(booking.status);
+              const guestTotals = getBookingGuestTotals(booking);
 
               return (
                 <tr
@@ -131,10 +135,10 @@ export default function HotelBookingsTable({
 
                   {/* Guests */}
                   <td className="py-3.5 px-4 text-xs font-semibold text-[#013E51]">
-                    <div>{booking.adults} Adults</div>
-                    {(booking.children > 0 || booking.infants > 0) && (
+                    <div>{guestTotals.adults} Adults</div>
+                    {(guestTotals.children > 0 || guestTotals.infants > 0) && (
                       <div className="text-[11px] text-gray-500 font-normal">
-                        {booking.children} Child, {booking.infants} Inf
+                        {guestTotals.children} Child, {guestTotals.infants} Inf
                       </div>
                     )}
                   </td>

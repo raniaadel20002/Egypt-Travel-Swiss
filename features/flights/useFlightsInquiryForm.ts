@@ -13,6 +13,8 @@ import {
   useCountriesQuery,
 } from "@/features/flightLocations/useFlightLocations";
 import { useCreateFlightBookingMutation } from "@/features/flights/useFlightBookings";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
+import { buildFlightReceiptSnapshot } from "@/shared/utils/bookingReceiptBuilders";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { getTomorrowIsoDate } from "@/shared/utils/cartPricing";
@@ -215,6 +217,13 @@ export function useFlightsInquiryForm() {
 
     try {
       const created = await createMutation.mutateAsync(payload);
+      useBookingReceiptStore.getState().saveReceipt(
+        buildFlightReceiptSnapshot({
+          id: String(created?.id || ""), bookingType, tripType, departureAirport, arrivalAirport,
+          departureDate, departureTime, returnDepartureAirport, returnArrivalAirport,
+          returnDate, returnTime, transferService, hotelDropoff, passengers, email, phone, specialRequests,
+        })
+      );
       toast.success(t.successToast);
       router.push(
         buildFlightSuccessUrl({

@@ -7,6 +7,8 @@ import { createDivingCourseBooking } from "@/clientApi/divingCourseBookingsApi";
 import { initializePayPalPayment } from "@/clientApi/paymentsApi";
 import { savePendingPaymentSession } from "@/features/payments/paymentSessionStorage";
 import { initializeOrRecoverDivingPayment } from "@/features/payments/paymentInitHelper";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
+import { buildDivingReceiptSnapshot } from "@/shared/utils/bookingReceiptBuilders";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
 interface SubmitCourseBookingInput {
@@ -98,6 +100,33 @@ export function useCourseBookingSubmit() {
         initializePayPalPayment
       );
 
+      const resolvedItems = bookingData?.items || [
+        {
+          courseName,
+          bookingDate: date,
+          numberOfParticipants: participants,
+          unitPrice,
+          totalPrice,
+        },
+      ];
+
+      const receiptSnapshot = buildDivingReceiptSnapshot({
+        id: targetBookingId,
+        bookingRef: paymentInit.bookingReference || targetBookingId,
+        fullName: bookingData?.fullName || fullName.trim(),
+        email: bookingData?.email || email.trim(),
+        phone: bookingData?.phone || phone.trim(),
+        hotelName: bookingData?.hotelName || hotelName.trim(),
+        roomNo: bookingData?.roomNo || roomNo.trim(),
+        items: resolvedItems,
+        totalPrice: payableAmount,
+        depositAmount,
+        remainingAmount: remainingOnArrival,
+        currency: bookingData?.currency || currency || "EUR",
+        status: bookingData?.status || "Pending",
+      });
+      useBookingReceiptStore.getState().saveReceipt(receiptSnapshot);
+
       const successParams: Record<string, string> = {
         type: "diving",
         id: targetBookingId,
@@ -114,17 +143,7 @@ export function useCourseBookingSubmit() {
         divingCurrency: bookingData?.currency || currency || "EUR",
         divingStatus: bookingData?.status || "Pending",
         divingPaymentStatus: "Paid",
-        divingItems: JSON.stringify(
-          bookingData?.items || [
-            {
-              courseName,
-              bookingDate: date,
-              numberOfParticipants: participants,
-              unitPrice,
-              totalPrice,
-            },
-          ]
-        ),
+        divingItems: JSON.stringify(resolvedItems),
       };
 
       savePendingPaymentSession({
@@ -141,6 +160,7 @@ export function useCourseBookingSubmit() {
         title: courseName,
         customerName: fullName.trim(),
         successParams,
+        receiptSnapshot,
       });
 
       router.push(`/${locale}/checkout/payment?type=diving&bookingId=${encodeURIComponent(targetBookingId)}`);

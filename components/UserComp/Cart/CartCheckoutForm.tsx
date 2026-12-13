@@ -11,6 +11,8 @@ import { useInitializePayPalPaymentMutation } from "@/features/payments/usePayme
 import { savePendingPaymentSession } from "@/features/payments/paymentSessionStorage";
 import { initializeOrRecoverTripPayment } from "@/features/payments/paymentInitHelper";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import { buildTripReceiptSnapshot } from "@/shared/utils/bookingReceiptBuilders";
+import { useBookingReceiptStore } from "@/features/bookings/useBookingReceiptStore";
 import { CartPricingSummary } from "@/models/cart";
 import {
   isDateAvailableForTrip,
@@ -132,6 +134,20 @@ export default function CartCheckoutForm({
         onContact: summary.hasOnContactTrip ? "1" : "0",
       };
 
+      const receiptSnapshot = buildTripReceiptSnapshot({
+        id: String(bookingId || Date.now()),
+        guestName: guestFullName,
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        nationality: formData.nationality.trim(),
+        hotelName: formData.hotelName.trim(),
+        roomNo: formData.roomNo.trim() || "TBD",
+        promoCode: promoCode?.code ? String(promoCode.code) : undefined,
+        items,
+        summary,
+      });
+      useBookingReceiptStore.getState().saveReceipt(receiptSnapshot);
+
       const requiresOnlinePayment =
         !summary.hasOnContactTrip && summary.finalTotal > 0 && bookingId > 0;
 
@@ -157,11 +173,9 @@ export default function CartCheckoutForm({
           remainingOnArrival,
           currency: paymentInit.currency || "EUR",
           bookingReference: paymentInit.bookingReference || `#${bookingId}`,
-          title:
-            items.length > 1
-              ? `${primaryTrip} (+${items.length - 1})`
-              : primaryTrip,
+          title: items.length > 1 ? `${primaryTrip} (+${items.length - 1})` : primaryTrip,
           customerName: guestFullName,
+          receiptSnapshot,
           successParams: {
             ...successParams,
             fullTotal: fullTotal.toFixed(0),

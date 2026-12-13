@@ -1,3 +1,5 @@
+import { BookingReceiptData } from "./bookingReceipt";
+
 export type OnlinePaymentBookingType = "trip" | "diving";
 
 export const PaymentCaptureCategory = {
@@ -73,4 +75,5 @@ export interface PendingPaymentSession {
   title: string;
   customerName: string;
   successParams: Record<string, string>;
+  receiptSnapshot?: BookingReceiptData;
 }

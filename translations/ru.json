@@ -739,7 +739,11 @@
     },
     "actions": {
       "chatWhatsApp": "Написать Консьержу в WhatsApp",
-      "defaultInquiry": "Здравствуйте, Egypt Travel Swiss! Я только что оформил бронирование \"{title}\". Подтвердите, пожалуйста, детали прибытия."
+      "defaultInquiry": "Здравствуйте, Egypt Travel Swiss! Я только что оформил бронирование \"{title}\". Подтвердите, пожалуйста, детали прибытия.",
+      "downloadReceipt": "Скачать квитанцию (PDF)",
+      "generatingReceipt": "Создание PDF...",
+      "receiptDownloaded": "Квитанция бронирования PDF загружена.",
+      "receiptDownloadError": "Не удалось создать квитанцию PDF. Пожалуйста, попробуйте еще раз."
     }
   },
   "transfers": {

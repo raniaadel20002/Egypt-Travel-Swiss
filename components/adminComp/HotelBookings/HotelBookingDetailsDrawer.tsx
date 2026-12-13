@@ -6,7 +6,11 @@ import {
 } from "@/models/hotelBooking";
 import { useHotelBookingDetailQuery } from "@/features/hotels/useHotelBookings";
 import HotelBookingStatusBadge from "./HotelBookingStatusBadge";
-import { parseHotelBookingStatus } from "./hotelBookingHelpers";
+import {
+  getBookingGuestTotals,
+  getRoomGuestCounts,
+  parseHotelBookingStatus,
+} from "./hotelBookingHelpers";
 
 interface HotelBookingDetailsDrawerProps {
   booking: HotelBookingApiItem | null;
@@ -31,6 +35,7 @@ export default function HotelBookingDetailsDrawer({
 
   const b = freshDetail || booking;
   const currentStatus = parseHotelBookingStatus(b.status);
+  const guestTotals = getBookingGuestTotals(b);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden font-[family-name:var(--font-lato)]">
@@ -169,7 +174,7 @@ export default function HotelBookingDetailsDrawer({
                 <div>
                   <span className="text-gray-400 block">Total Guests</span>
                   <span className="font-bold text-[#013E51]">
-                    {b.adults} Adults, {b.children} Children, {b.infants} Infants
+                    {guestTotals.adults} Adults, {guestTotals.children} Children, {guestTotals.infants} Infants
                   </span>
                 </div>
               </div>
@@ -182,19 +187,36 @@ export default function HotelBookingDetailsDrawer({
                 <span>Reserved Rooms ({b.rooms?.length || 0})</span>
               </h3>
               <div className="space-y-2.5">
-                {(b.rooms || []).map((room, idx) => (
-                  <div
-                    key={room.id || idx}
-                    className="p-3.5 rounded-xl border border-gray-200 bg-white shadow-xs space-y-1 text-xs"
-                  >
-                    <div className="flex items-center justify-between font-bold text-[#013E51]">
-                      <span>Room #{idx + 1}: {room.ratePlanName || `Plan #${room.ratePlanId}`}</span>
+                {(b.rooms || []).map((room, idx) => {
+                  const counts = getRoomGuestCounts(room);
+                  return (
+                    <div
+                      key={room.id || idx}
+                      className="p-3.5 rounded-xl border border-gray-200 bg-white shadow-xs space-y-1.5 text-xs"
+                    >
+                      <div className="flex items-center justify-between font-bold text-[#013E51]">
+                        <span>
+                          Room #{idx + 1}: {room.ratePlanName || `Plan #${room.ratePlanId}`}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(room.roomPlanName || room.roomPlanId) && (
+                          <span className="px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#013E51]/10 text-[11px] font-semibold text-[#013E51]">
+                            Type: {room.roomPlanName || `#${room.roomPlanId}`}
+                          </span>
+                        )}
+                        {(room.roomViewName || room.roomViewId) && (
+                          <span className="px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#013E51]/10 text-[11px] font-semibold text-[#013E51]">
+                            View: {room.roomViewName || `#${room.roomViewId}`}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-gray-500 text-[11px]">
+                        Guests: {counts.adults} Adults, {counts.children} Children, {counts.infants} Infants
+                      </div>
                     </div>
-                    <div className="text-gray-500 text-[11px]">
-                      Guests: {room.adults} Adults, {room.children} Children, {room.infants} Infants
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

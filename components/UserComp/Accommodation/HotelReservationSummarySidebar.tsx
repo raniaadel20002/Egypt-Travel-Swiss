@@ -150,10 +150,17 @@ export default function HotelReservationSummarySidebar({
                 className="p-3 rounded-xl bg-slate-50 border border-slate-200/60 space-y-1"
               >
                 <div className="flex items-center justify-between text-xs font-bold text-[#013E51]">
-                  <span className="truncate max-w-[200px]">
+                  <span className="truncate max-w-[220px]">
                     {b.roomPrefix}{idx + 1}: {room.ratePlanName}
                   </span>
                 </div>
+                {(room.roomPlanName || room.roomViewName) && (
+                  <p className="text-[11px] font-medium text-[#013E51]/80 truncate">
+                    {[room.roomPlanName, room.roomViewName]
+                      .filter(Boolean)
+                      .join(" • ")}
+                  </p>
+                )}
                 <p className="text-[11px] text-[#6b7280]">
                   {room.adults} {b.adults}, {room.children} {b.children}, {room.infants} {b.infants}
                 </p>
