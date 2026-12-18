@@ -26,11 +26,11 @@ export default function TripServicesSelector({  services = [],
   if (!services || services.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
+    <div className="bg-[#013E51] text-white rounded-[24px] p-6 sm:p-8 border border-white/15 shadow-lg space-y-5 font-[family-name:var(--font-lato)]">
       {/* Section Header with Gold Accent Line */}
       <div>
         <div className="flex items-center gap-4">
-          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] whitespace-nowrap">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-white whitespace-nowrap">
             {dict.selectYourServices}
           </h2>
           <span
@@ -38,7 +38,7 @@ export default function TripServicesSelector({  services = [],
             className="flex-1 h-[1.5px] bg-[#E8B34A]/60 rounded-full"
           />
         </div>
-        <p className="text-xs sm:text-sm text-gray-500 mt-1">
+        <p className="text-xs sm:text-sm text-white/75 mt-1">
           {dict.enhanceTripSubtitle}
         </p>
       </div>
@@ -57,8 +57,8 @@ export default function TripServicesSelector({  services = [],
               key={service.id}
               className={`rounded-2xl border-2 transition-all overflow-hidden ${
                 isSelected
-                  ? "border-[#013E51] bg-[#F8FAFB] shadow-xs"
-                  : "border-[#E8B34A]/40 bg-white hover:border-[#E8B34A]"
+                  ? "border-[#E8B34A] bg-white/15 shadow-xs"
+                  : "border-white/15 bg-white/10 hover:border-[#E8B34A]/60"
               }`}
             >
               {/* Main Service Card Row */}
@@ -69,7 +69,7 @@ export default function TripServicesSelector({  services = [],
                 <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
                   {/* Thumbnail & Gallery Toggle */}
                   <div className="flex flex-col items-center shrink-0">
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-100 border border-gray-200">
+                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#012E3D] border border-white/15">
                       <SafeImage
                         src={thumbSrc}
                         alt={service.name}
@@ -77,6 +77,7 @@ export default function TripServicesSelector({  services = [],
                         sizes="80px"
                         className="object-cover"
                         placeholderSize="xs"
+                        placeholderVariant="dark"
                       />
                     </div>
                     <button
@@ -85,7 +86,7 @@ export default function TripServicesSelector({  services = [],
                         e.stopPropagation();
                         setExpandedServiceId((prev) => (prev === service.id ? null : service.id));
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#013E51] font-bold hover:underline mt-1.5 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#E8B34A] font-bold hover:underline mt-1.5 cursor-pointer"
                     >
                       <span>{isExpanded ? (dict.hideGallery || "Hide Gallery") : (dict.viewGallery || "View Gallery")}</span>
                       {isExpanded ? <FiChevronUp className="w-3 h-3" /> : <FiChevronDown className="w-3 h-3" />}
@@ -94,26 +95,26 @@ export default function TripServicesSelector({  services = [],
 
                   {/* Service Info */}
                   <div className="space-y-1 min-w-0 flex-1">
-                    <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-[#013E51] leading-snug">
+                    <h3 className="font-[family-name:var(--font-cormorant)] text-lg sm:text-xl font-bold text-white leading-snug">
                       {service.name}
                     </h3>
-                    <p className={`text-xs text-gray-500 leading-relaxed ${isExpanded ? "" : "line-clamp-2"}`}>
+                    <p className={`text-xs text-white/75 leading-relaxed ${isExpanded ? "" : "line-clamp-2"}`}>
                       {service.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Price & Custom Checkbox */}
-                <div className="flex items-center justify-end sm:justify-start gap-3.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
-                  <span className="font-extrabold text-lg sm:text-xl text-[#013E51]">
+                <div className="flex items-center justify-end sm:justify-start gap-3.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/15">
+                  <span className="font-extrabold text-lg sm:text-xl text-white">
                     {Number(service.adultPrice || 0).toFixed(0)}&nbsp;&euro;
                   </span>
 
                   <div
                     className={`w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${
                       isSelected
-                        ? "bg-[#013E51] border-[#013E51] text-[#E8B34A]"
-                        : "border-gray-300 bg-white"
+                        ? "bg-[#F7EDE1] border-[#F7EDE1] text-[#013E51]"
+                        : "border-white/40 bg-transparent"
                     }`}
                   >
                     {isSelected && <FiCheck className="w-4 h-4 stroke-[3]" />}
@@ -129,12 +130,12 @@ export default function TripServicesSelector({  services = [],
                     animate={shouldReduce ? undefined : { opacity: 1, height: "auto" }}
                     exit={shouldReduce ? undefined : { opacity: 0, height: 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-t border-gray-100 bg-[#FAF7F2]/60 px-4 py-3.5 sm:px-6 sm:py-4 overflow-hidden"
+                    className="border-t border-white/15 bg-[#012E3D]/70 px-4 py-3.5 sm:px-6 sm:py-4 overflow-hidden"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-bold text-[#013E51]">
+                      <div className="flex items-center justify-between text-xs font-bold text-white">
                         <span>{service.name} — Gallery</span>
-                        <span className="text-[11px] text-gray-500 font-normal">
+                        <span className="text-[11px] text-white/70 font-normal">
                           {validImages.length} {validImages.length === 1 ? "photo" : "photos"}
                         </span>
                       </div>
@@ -146,7 +147,7 @@ export default function TripServicesSelector({  services = [],
                             return (
                               <div
                                 key={img.id || idx}
-                                className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E8B34A]/30 shadow-2xs group"
+                                className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#013E51] border border-[#E8B34A]/40 shadow-2xs group"
                               >
                                 <SafeImage
                                   src={gallerySrc}
@@ -155,14 +156,15 @@ export default function TripServicesSelector({  services = [],
                                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
                                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                                   placeholderSize="sm"
+                                  placeholderVariant="dark"
                                 />
                               </div>
                             );
                           })}
                         </div>
                       ) : (
-                        <div className="py-5 px-4 rounded-xl bg-white border border-gray-200 text-center flex flex-col items-center justify-center gap-1.5 text-xs text-gray-500">
-                          <FiImage className="w-6 h-6 text-gray-300" />
+                        <div className="py-5 px-4 rounded-xl bg-white/10 border border-white/15 text-center flex flex-col items-center justify-center gap-1.5 text-xs text-white/70">
+                          <FiImage className="w-6 h-6 text-white/40" />
                           <span>{dict.noExtraImages || "No additional images available"}</span>
                         </div>
                       )}

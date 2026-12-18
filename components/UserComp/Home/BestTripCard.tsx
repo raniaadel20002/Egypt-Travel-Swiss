@@ -68,7 +68,7 @@ export default function BestTripCard({
 
   return (
     <motion.div
-      className="group w-full h-full bg-white rounded-[28px] overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:shadow-2xl"
+      className="group w-full h-full rounded-[28px] overflow-hidden shadow-xl flex flex-col transition-all duration-300 hover:shadow-2xl"
       initial={shouldReduceMotion ? undefined : { opacity: 0, y: 30 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       whileHover={shouldReduceMotion ? undefined : { y: -6 }}
@@ -79,39 +79,40 @@ export default function BestTripCard({
         ease: EASING,
       }}
     >
-      <div>
-        {/* Image & Badge Container - Clickable Link */}
-        <Link
-          href={detailsPath}
-          className="block relative w-full aspect-[16/10] overflow-hidden bg-[#013E51]/10 cursor-pointer"
-        >
-          {trip.categoryName && (
-            <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/90 text-white text-xs font-semibold backdrop-blur-md shadow-xs">
-              {trip.categoryName}
-            </span>
-          )}
+      {/* Image & Badge Container - Clickable Link */}
+      <Link
+        href={detailsPath}
+        className="block relative w-full aspect-[16/10] overflow-hidden cursor-pointer shrink-0"
+      >
+        {trip.categoryName && (
+          <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/90 text-white text-xs font-semibold backdrop-blur-md shadow-xs">
+            {trip.categoryName}
+          </span>
+        )}
 
-          <SafeImage
-            src={trip.imageUrl}
-            alt={trip.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-            placeholderLabel={t.noImage || "No Image"}
-          />
-        </Link>
+        <SafeImage
+          src={trip.imageUrl}
+          alt={trip.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+          placeholderLabel={t.noImage || "No Image"}
+          placeholderVariant="dark"
+        />
+      </Link>
 
-        {/* Card Information */}
-        <div className="p-5 space-y-3">
+      {/* Card Body & Footer */}
+      <div className="flex-1 flex flex-col justify-between bg-[#013E51] text-white">
+        <div className="p-5 space-y-2.5">
           {/* Location & Duration Row */}
           <div className="flex items-center justify-between text-xs font-[family-name:var(--font-lato)]">
-            <span className="flex items-center gap-1.5 text-[#888888] font-medium">
+            <span className="flex items-center gap-1.5 text-white/85 font-medium">
               <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#E8B34A]" />
               <span className="line-clamp-1">{trip.location}</span>
             </span>
 
             {trip.durationValue && trip.durationTypeName && (
-              <span className="text-[#888888] font-medium shrink-0">
+              <span className="text-white/75 font-medium shrink-0">
                 {trip.durationValue} {trip.durationTypeName}
               </span>
             )}
@@ -120,9 +121,9 @@ export default function BestTripCard({
           {/* Trip Title - Clickable Link */}
           <Link
             href={detailsPath}
-            className="block group-hover:text-[#025a75] transition-colors"
+            className="block group-hover:text-[#E8B34A] transition-colors"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-xl lg:text-[23px] font-bold text-[#013E51] leading-tight line-clamp-3 min-h-[76px] lg:min-h-[84px]">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-xl lg:text-[23px] font-bold text-white group-hover:text-[#E8B34A] transition-colors leading-snug line-clamp-2 min-h-[52px]">
               {trip.name}
             </h3>
           </Link>
@@ -130,38 +131,38 @@ export default function BestTripCard({
           {/* Price */}
           <div className="flex items-baseline gap-2 pt-0.5 font-[family-name:var(--font-lato)]">
             {Number(trip.adultPrice) <= 0 ? (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8B34A]/15 text-[#013E51] font-bold text-xs sm:text-[13px] border border-[#E8B34A]/30">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[#E8B34A] font-bold text-xs sm:text-[13px] border border-white/15">
                 {t.priceOnContact || "Price available on contact"}
               </span>
             ) : (
               <>
-                <span className="font-bold text-xl lg:text-2xl text-[#013E51]">
+                <span className="font-bold text-xl lg:text-2xl text-white">
                   {trip.adultPrice.toFixed(2)} {trip.currencyName || "€"}
                 </span>
-                <span className="text-xs text-[#888888]">{t.perPerson}</span>
+                <span className="text-xs text-white/70">{t.perPerson}</span>
               </>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Action Buttons Row */}
-      <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-3 font-[family-name:var(--font-lato)]">
-        <Link
-          href={detailsPath}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.98]"
-        >
-          {t.bookNow}
-        </Link>
+        {/* Action Buttons Row */}
+        <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-3 font-[family-name:var(--font-lato)]">
+          <Link
+            href={detailsPath}
+            className="w-full py-2.5 px-4 rounded-xl bg-[#F7EDE1] hover:bg-[#E8B34A] text-[#013E51] text-sm font-bold transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.98]"
+          >
+            {t.bookNow}
+          </Link>
 
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          className="w-full py-2.5 px-4 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-sm font-semibold transition-all flex items-center justify-center gap-2 text-center active:scale-[0.98] cursor-pointer"
-        >
-          <FiShoppingCart className="w-4 h-4 shrink-0" />
-          <span>{t.addToCart}</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="w-full py-2.5 px-4 rounded-xl border border-white/40 hover:bg-white/10 hover:border-white/70 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 text-center active:scale-[0.98] cursor-pointer"
+          >
+            <FiShoppingCart className="w-4 h-4 shrink-0" />
+            <span>{t.addToCart}</span>
+          </button>
+        </div>
       </div>
     </motion.div>
   );

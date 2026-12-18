@@ -50,7 +50,7 @@ export default function BestTripsSection() {
   }, [trips]);
 
   return (
-    <section className="relative w-full bg-[#013E51] overflow-hidden pt-16 pb-32 sm:py-20 lg:py-24">
+    <section className="relative w-full bg-[#FAF7F2] overflow-hidden pt-16 pb-32 sm:py-20 lg:py-24">
       <BestTripsDecorations />
 
       {/* Main Content Container */}
@@ -78,7 +78,7 @@ export default function BestTripsSection() {
             </motion.div>
 
             <motion.h2
-              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none text-white"
+              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none text-[#013E51]"
               initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -110,7 +110,7 @@ export default function BestTripsSection() {
 
         {/* Section Subtitle */}
         <motion.p
-          className="font-[family-name:var(--font-lato)] text-center text-sm sm:text-base text-white/85 max-w-2xl mx-auto mb-12 sm:mb-16"
+          className="font-[family-name:var(--font-lato)] text-center text-sm sm:text-base text-[#013E51]/75 max-w-2xl mx-auto mb-12 sm:mb-16"
           initial={shouldReduceMotion ? undefined : { opacity: 0, y: 15 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -125,17 +125,17 @@ export default function BestTripsSection() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] bg-white rounded-[28px] overflow-hidden shadow-xl animate-pulse"
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] bg-[#013E51] rounded-[28px] overflow-hidden shadow-xl animate-pulse"
               >
-                <div className="w-full aspect-[16/10] bg-gray-200" />
+                <div className="w-full aspect-[16/10] bg-white/10" />
                 <div className="p-6 space-y-4">
-                  <div className="h-4 bg-gray-200 rounded w-3/4" />
-                  <div className="h-6 bg-gray-200 rounded w-full" />
-                  <div className="h-4 bg-gray-200 rounded w-1/2" />
+                  <div className="h-4 bg-white/15 rounded w-3/4" />
+                  <div className="h-6 bg-white/15 rounded w-full" />
+                  <div className="h-4 bg-white/15 rounded w-1/2" />
                 </div>
                 <div className="px-6 pb-6 pt-2 grid grid-cols-2 gap-3">
-                  <div className="h-12 bg-gray-200 rounded-xl" />
-                  <div className="h-12 bg-gray-200 rounded-xl" />
+                  <div className="h-12 bg-[#F7EDE1]/70 rounded-xl" />
+                  <div className="h-12 bg-white/10 border border-white/20 rounded-xl" />
                 </div>
               </div>
             ))}
@@ -151,7 +151,7 @@ export default function BestTripsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: EASING }}
           >
-            <p className="font-[family-name:var(--font-lato)] text-base text-white/70">
+            <p className="font-[family-name:var(--font-lato)] text-base text-[#013E51]/70">
               {t.noTrips}
             </p>
           </motion.div>
@@ -188,7 +188,7 @@ export default function BestTripsSection() {
         >
           <Link
             href={`/${locale}/trips`}
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-3.5 rounded-full border border-white text-white font-[family-name:var(--font-lato)] font-semibold text-sm sm:text-base hover:bg-white/10 transition-all shadow-sm active:scale-[0.98]"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-3.5 rounded-full border border-[#013E51] text-[#013E51] font-[family-name:var(--font-lato)] font-semibold text-sm sm:text-base hover:bg-[#013E51] hover:text-white transition-all shadow-sm active:scale-[0.98]"
           >
             <span>{t.viewMore}</span>
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">

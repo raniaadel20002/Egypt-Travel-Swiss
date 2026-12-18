@@ -9,6 +9,7 @@ import TripsHeroBanner from "./TripsHeroBanner";
 import TripsFiltersPanel, { TripsFilterValues } from "./TripsFiltersPanel";
 import TripsGrid from "./TripsGrid";
 import TripsPagination from "./TripsPagination";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const PAGE_SIZE = 6;
 
@@ -121,30 +122,33 @@ export default function TripsPage() {
       <TripsHeroBanner />
 
       {/* Main Content Area */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-8 sm:py-12 lg:py-16 space-y-6 sm:space-y-8 lg:space-y-10">
-        {/* Filters Panel */}
-        <TripsFiltersPanel
-          filters={filters}
-          onChange={handleFilterChange}
-          onReset={handleResetFilters}
-        />
-
-        {/* Trips Grid */}
-        <TripsGrid
-          trips={paginatedTrips}
-          isLoading={isLoading}
-          onClearFilters={handleResetFilters}
-        />
-
-        {/* Pagination Controls */}
-        {!isLoading && totalPages > 1 && (
-          <TripsPagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
+      <div className="relative isolate overflow-hidden">
+        <PageLogoWatermark />
+        <main className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-8 sm:py-12 lg:py-16 space-y-6 sm:space-y-8 lg:space-y-10">
+          {/* Filters Panel */}
+          <TripsFiltersPanel
+            filters={filters}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
           />
-        )}
-      </main>
+
+          {/* Trips Grid */}
+          <TripsGrid
+            trips={paginatedTrips}
+            isLoading={isLoading}
+            onClearFilters={handleResetFilters}
+          />
+
+          {/* Pagination Controls */}
+          {!isLoading && totalPages > 1 && (
+            <TripsPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          )}
+        </main>
+      </div>
     </div>
   );
 }

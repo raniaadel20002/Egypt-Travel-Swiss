@@ -1,5 +1,7 @@
 "use client";
 
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
+
 import React from "react";
 import Link from "next/link";
 import { FiArrowLeft, FiChevronRight, FiLock, FiCheck } from "react-icons/fi";
@@ -53,8 +55,9 @@ export default function CheckoutPaymentPage() {
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
+    <div className="relative isolate overflow-hidden w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
+      <PageLogoWatermark />
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
         <div>
           <nav
             aria-label="Breadcrumb"

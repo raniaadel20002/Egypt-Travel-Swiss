@@ -9,6 +9,7 @@ import FaqHero from "./FaqHero";
 import FaqAccordion from "./FaqAccordion";
 import FaqSupportCard from "./FaqSupportCard";
 import { LoadingState, ErrorState, EmptyState } from "./FaqStates";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
 type ApiLang = (typeof VALID_API_LANGS)[number];
@@ -60,8 +61,9 @@ export default function PublicFaqPage() {
         onSearchChange={setSearchQuery}
       />
 
-      <section className="w-full py-12 sm:py-16 lg:py-20">
-        <div className="max-w-[1100px] mx-auto px-6 sm:px-10">
+      <section className="relative isolate overflow-hidden w-full py-12 sm:py-16 lg:py-20">
+        <PageLogoWatermark />
+        <div className="relative z-10 max-w-[1100px] mx-auto px-6 sm:px-10">
           {isLoading && <LoadingState count={6} />}
 
           {isError && !isLoading && <ErrorState dict={dict.faq.content} />}

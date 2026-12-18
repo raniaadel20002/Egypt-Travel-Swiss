@@ -1,5 +1,7 @@
 "use client";
 
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
+
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useCartStore } from "@/features/cart/useCartStore";
@@ -139,8 +141,9 @@ export default function BookingSuccessPage({ locale: _locale }: BookingSuccessPa
   }, [type, id, divingBookingId, storedReceipts, latestReceipt, searchParams]);
 
   return (
-    <main className="min-h-screen bg-[#FBF8F3] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1080px] mx-auto space-y-10">
+    <main className="relative isolate overflow-hidden min-h-screen bg-[#FBF8F3] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <PageLogoWatermark />
+      <div className="relative z-10 max-w-[1080px] mx-auto space-y-10">
         {/* Header with Checkmark */}
         <BookingSuccessHeader
           guestName={name}

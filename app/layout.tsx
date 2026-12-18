@@ -83,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${lato.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${lato.variable}`}>
       <body className="font-sans antialiased min-h-screen text-[#013E51] bg-white">
         <QueryProvider>
           <ScrollToTop />

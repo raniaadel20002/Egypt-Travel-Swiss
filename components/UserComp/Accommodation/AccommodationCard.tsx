@@ -80,17 +80,18 @@ export default function AccommodationCard({
               transition: { duration: 0.3, ease: EASE },
             }
       }
-      className="group bg-white rounded-[24px] sm:rounded-[28px] p-4 sm:p-5 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer h-full"
+      className="group bg-[#013E51] text-white rounded-[24px] sm:rounded-[28px] p-4 sm:p-5 shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer h-full"
     >
       <div>
         {/* Inset Rounded Cover Image */}
-        <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[20px] overflow-hidden bg-slate-100">
+        <div className="relative w-full aspect-[16/10] rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#012E3D]">
           <SafeImage
             src={imageSrc}
             alt={hotel.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            placeholderVariant="dark"
           />
         </div>
 
@@ -103,7 +104,7 @@ export default function AccommodationCard({
                 <FaStar key={idx} className="w-3.5 h-3.5 fill-current" />
               ))}
             </div>
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold text-[#013E51]">
+            <span className="font-[family-name:var(--font-lato)] text-xs font-bold text-white/90">
               {starCount} {dict.accommodation.card.star}
             </span>
           </div>
@@ -114,13 +115,13 @@ export default function AccommodationCard({
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] group-hover:text-[#025a75] transition-colors leading-snug line-clamp-1">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-white group-hover:text-[#E8B34A] transition-colors leading-snug line-clamp-1">
               {hotel.name}
             </h3>
           </Link>
 
           {/* Location & Highlight */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] truncate">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-white/75 truncate">
             <span>{hotel.location || "Egypt"}</span>
             {firstFacility ? (
               <>

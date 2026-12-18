@@ -11,6 +11,7 @@ import CourseCard from "./CourseCard";
 import CourseCardSkeleton from "./CourseCardSkeleton";
 import CertificationProgression from "./CertificationProgression";
 import DivingBottomBanner from "./DivingBottomBanner";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -38,8 +39,9 @@ export default function DivingCoursesPage() {
       <DivingHeroBanner />
 
       {/* 2. Courses Grid Section */}
-      <section className="w-full py-12 sm:py-16">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
+      <section className="relative isolate overflow-hidden w-full py-12 sm:py-16">
+        <PageLogoWatermark />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
           {/* Section Heading */}
           <motion.div
             initial={shouldReduce ? undefined : { opacity: 0, y: 16 }}

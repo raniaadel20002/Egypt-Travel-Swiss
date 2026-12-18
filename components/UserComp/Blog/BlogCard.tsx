@@ -102,26 +102,27 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
               transition: { duration: 0.3, ease: EASE },
             }
       }
-      className="group w-full h-full bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer"
+      className="group w-full h-full rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col cursor-pointer"
     >
-      <div>
-        {/* Cover Image */}
-        <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] overflow-hidden bg-slate-100">
-          <SafeImage
-            src={imageSrc}
-            alt={post.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
+      {/* Cover Image */}
+      <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] overflow-hidden shrink-0">
+        <SafeImage
+          src={imageSrc}
+          alt={post.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          placeholderVariant="dark"
+        />
+      </div>
 
+      <div className="flex-1 flex flex-col justify-between bg-[#013E51] text-white">
         {/* Content Body */}
         <div className="p-6 sm:p-7">
           {/* Eyebrow: TAG · X MIN READ */}
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#888888] tracking-wider uppercase mb-2.5 font-[family-name:var(--font-lato)]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-white/70 tracking-wider uppercase mb-2.5 font-[family-name:var(--font-lato)]">
             <span>{tag}</span>
-            <span className="text-[#888888]/60">·</span>
+            <span className="text-white/50">·</span>
             <span>
               {readTime} {dict.blog.card.minRead}
             </span>
@@ -133,31 +134,31 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
             onClick={(e) => e.stopPropagation()}
             className="block"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-[#013E51] leading-[1.25] mb-3 group-hover:text-[#E8B34A] transition-colors line-clamp-2">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-[26px] font-bold text-white leading-[1.25] mb-3 group-hover:text-[#E8B34A] transition-colors line-clamp-2">
               {post.title}
             </h3>
           </Link>
 
           {/* Excerpt */}
-          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-[#888888] leading-relaxed line-clamp-2">
+          <p className="font-[family-name:var(--font-lato)] text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
             {post.content}
           </p>
         </div>
-      </div>
 
-      {/* Read More Footer */}
-      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
-        <Link
-          href={detailsPath}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (onRead) onRead(post);
-          }}
-          className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#013E51] inline-flex items-center gap-1.5 group-hover:text-[#E8B34A] transition-colors cursor-pointer"
-        >
-          <span>{dict.blog.card.readMore}</span>
-          <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </Link>
+        {/* Read More Footer */}
+        <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+          <Link
+            href={detailsPath}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onRead) onRead(post);
+            }}
+            className="font-[family-name:var(--font-lato)] text-xs sm:text-sm font-bold text-[#F7EDE1] inline-flex items-center gap-1.5 group-hover:text-[#E8B34A] transition-colors cursor-pointer"
+          >
+            <span>{dict.blog.card.readMore}</span>
+            <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </motion.article>
   );

@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCompass } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
@@ -82,11 +81,6 @@ export default function DestinationsInquiryForm({
       transition={{ duration: reduced ? 0.15 : 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="relative w-full overflow-hidden rounded-3xl border border-[#E8B34A]/30 bg-[#013E51] p-5 shadow-xl sm:rounded-[32px] sm:p-7 lg:p-9"
     >
-      <FiCompass
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 text-[#E8B34A]/10 sm:h-64 sm:w-64"
-      />
-
       <div className="relative z-10">
         <div className="mb-6 max-w-3xl">
           <p className="mb-2 font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#E8B34A] sm:text-xs">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { FiCompass, FiMapPin, FiSun } from "react-icons/fi";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 import DestinationCard from "./DestinationCard";
 import DestinationsHero from "./DestinationsHero";
 import DestinationsInquiryForm from "./DestinationsInquiryForm";
@@ -26,14 +26,7 @@ export default function DestinationsPage() {
       <DestinationsHero />
 
       <section className="relative isolate overflow-hidden py-12 sm:py-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden text-[#D6A444]/15"
-        >
-          <FiCompass className="absolute -left-16 top-12 h-56 w-56 -rotate-12 sm:h-72 sm:w-72" />
-          <FiMapPin className="absolute -right-10 top-1/4 h-40 w-40 sm:right-[6%] sm:h-56 sm:w-56" />
-          <FiSun className="absolute bottom-0 right-[24%] h-36 w-36 sm:h-52 sm:w-52" />
-        </div>
+        <PageLogoWatermark />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-16">
           {isLoading && (

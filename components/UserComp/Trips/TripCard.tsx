@@ -90,34 +90,35 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
       }}
       whileHover={shouldReduce ? undefined : { y: -6 }}
       onClick={handleCardClick}
-      className="group bg-white rounded-[28px] overflow-hidden shadow-[0px_12px_32px_0px_#013E511A] flex flex-col justify-between transition-shadow duration-300 hover:shadow-2xl cursor-pointer"
+      className="group rounded-[28px] overflow-hidden shadow-[0px_12px_32px_0px_#013E5126] flex flex-col transition-shadow duration-300 hover:shadow-2xl cursor-pointer"
     >
-      <div>
-        {/* Clickable Image & Trip Type Ribbon */}
-        <Link href={detailsPath} className="block relative w-full h-56 sm:h-64 lg:h-72 overflow-hidden bg-slate-100">
-          <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/95 text-white text-xs font-semibold backdrop-blur-xs shadow-xs">
-            {tripTypeName}
-          </span>
+      {/* Clickable Image & Trip Type Ribbon */}
+      <Link href={detailsPath} className="block relative w-full aspect-[16/10] overflow-hidden shrink-0">
+        <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/90 text-white text-xs font-semibold backdrop-blur-xs shadow-xs">
+          {tripTypeName}
+        </span>
 
-          <SafeImage
-            src={imageUrl}
-            alt={trip.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
-          />
-        </Link>
+        <SafeImage
+          src={imageUrl}
+          alt={trip.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+          placeholderVariant="dark"
+        />
+      </Link>
 
+      <div className="flex-1 flex flex-col justify-between bg-[#013E51] text-white">
         {/* Card Information */}
-        <div className="p-5 sm:p-6 space-y-3 sm:space-y-4">
+        <div className="p-5 space-y-2.5 sm:space-y-3">
           {/* Location & Category Row */}
           <div className="flex items-center justify-between gap-2 font-[family-name:var(--font-lato)]">
-            <span className="flex items-center gap-1.5 text-[#19B8A5] font-bold text-[14px] leading-none shrink-0">
-              <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#19B8A5] shrink-0" />
+            <span className="flex items-center gap-1.5 text-white/85 font-semibold text-[14px] leading-none shrink-0">
+              <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#E8B34A] shrink-0" />
               <span className="truncate max-w-[150px]">{destinationName}</span>
             </span>
 
-            <span className="text-[#013E51] font-semibold text-xs sm:text-sm shrink-0">
+            <span className="text-white/85 font-semibold text-xs sm:text-sm shrink-0">
               {categoryLabel}
             </span>
           </div>
@@ -125,50 +126,50 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
           {/* Trip Title */}
           <Link
             href={detailsPath}
-            className="block group-hover:text-[#19B8A5] transition-colors"
+            className="block group-hover:text-[#E8B34A] transition-colors"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-[26px] font-bold text-[#013E51] leading-[30px] line-clamp-3 min-h-[60px]">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-xl lg:text-[24px] font-bold text-white group-hover:text-[#E8B34A] transition-colors leading-snug line-clamp-2 min-h-[54px]">
               {trip.name}
             </h3>
           </Link>
 
           {/* Price & Reviews Row */}
-          <div className="flex items-center justify-between gap-2 pt-1 font-[family-name:var(--font-lato)]">
+          <div className="flex items-center justify-between gap-2 pt-0.5 font-[family-name:var(--font-lato)]">
             {isPriceOnContact ? (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8B34A]/15 text-[#013E51] font-bold text-xs sm:text-[13px] border border-[#E8B34A]/30">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-[#E8B34A] font-bold text-xs sm:text-[13px] border border-white/15">
                 {t.priceOnContact || "Price available on contact"}
               </span>
             ) : (
               <div className="flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
-                <span className="font-bold text-xl sm:text-2xl text-[#013E51] whitespace-nowrap">
+                <span className="font-bold text-xl sm:text-2xl text-white whitespace-nowrap">
                   {Number(trip.adultPrice).toFixed(2)}&nbsp;&euro;
                 </span>
-                <span className="text-xs text-[#888888] whitespace-nowrap">{t.perPerson}</span>
+                <span className="text-xs text-white/70 whitespace-nowrap">{t.perPerson}</span>
               </div>
             )}
 
-            <TripRatingBadge tripId={trip.id} />
+            <TripRatingBadge tripId={trip.id} variant="dark" />
           </div>
         </div>
-      </div>
 
-      {/* Action Buttons Row */}
-      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 grid grid-cols-2 gap-2 sm:gap-3 font-[family-name:var(--font-lato)]">
-        <Link
-          href={detailsPath}
-          className="w-full py-3 sm:py-3.5 px-2.5 sm:px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center text-center shadow-xs cursor-pointer whitespace-nowrap"
-        >
-          {t.bookNow}
-        </Link>
+        {/* Action Buttons Row */}
+        <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-2 sm:gap-3 font-[family-name:var(--font-lato)]">
+          <Link
+            href={detailsPath}
+            className="w-full py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl bg-[#F7EDE1] hover:bg-[#E8B34A] text-[#013E51] text-xs sm:text-sm font-bold transition-colors flex items-center justify-center text-center shadow-xs cursor-pointer whitespace-nowrap"
+          >
+            {t.bookNow}
+          </Link>
 
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          className="w-full py-3 sm:py-3.5 px-2 sm:px-3 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2 text-center cursor-pointer whitespace-nowrap"
-        >
-          <FiShoppingCart className="w-3.5 sm:w-4 h-3.5 sm:h-4 shrink-0" />
-          <span>{t.addToCart}</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="w-full py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl border border-white/40 hover:bg-white/10 hover:border-white/70 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 sm:gap-2 text-center cursor-pointer whitespace-nowrap"
+          >
+            <FiShoppingCart className="w-3.5 sm:w-4 h-3.5 sm:h-4 shrink-0" />
+            <span>{t.addToCart}</span>
+          </button>
+        </div>
       </div>
     </motion.div>
   );

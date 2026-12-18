@@ -43,7 +43,7 @@ export default function AccommodationSection() {
   });
 
   return (
-    <section id="accommodation" className="w-full bg-[#013E51] py-16 sm:py-20 lg:py-24">
+    <section id="accommodation" className="w-full bg-[#FAF7F2] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header: Left details & Right View All button */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
@@ -56,13 +56,13 @@ export default function AccommodationSection() {
             </motion.span>
             <motion.h2
               {...headerVariant(0.1)}
-              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-white tracking-wide leading-tight mb-2 sm:mb-3"
+              className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[50px] font-bold text-[#013E51] tracking-wide leading-tight mb-2 sm:mb-3"
             >
               {dict.homePage?.accommodation?.heading || "Accommodation in Egypt"}
             </motion.h2>
             <motion.p
               {...headerVariant(0.2)}
-              className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-white/80 font-normal max-w-xl"
+              className="font-[family-name:var(--font-lato)] text-sm sm:text-base text-[#013E51]/75 font-normal max-w-xl"
             >
               {dict.homePage?.accommodation?.subtitle || "Handpicked hotels & resorts, from the Red Sea to the Nile."}
             </motion.p>
@@ -74,7 +74,7 @@ export default function AccommodationSection() {
           >
             <Link
               href={`/${locale}/accommodation`}
-              className="inline-flex self-start sm:self-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full border border-white/90 text-white font-[family-name:var(--font-lato)] text-sm sm:text-base font-medium hover:bg-white hover:text-[#013E51] transition-all duration-300 shadow-sm"
+              className="inline-flex self-start sm:self-auto px-7 sm:px-8 py-2.5 sm:py-3 rounded-full border border-[#013E51] text-[#013E51] font-[family-name:var(--font-lato)] text-sm sm:text-base font-medium hover:bg-[#013E51] hover:text-white transition-all duration-300 shadow-sm"
             >
               {dict.homePage?.accommodation?.viewAll || "View All"}
             </Link>
@@ -92,13 +92,13 @@ export default function AccommodationSection() {
 
         {/* Error State */}
         {!isLoading && isError && (
-          <div className="bg-white/10 backdrop-blur-sm rounded-[24px] p-8 sm:p-12 text-center border border-white/20">
+          <div className="bg-[#013E51] rounded-[24px] p-8 sm:p-12 text-center border border-white/15">
             <p className="font-[family-name:var(--font-lato)] text-base text-white/90 mb-4">
               {dict.homePage?.accommodation?.errorLoading || "Unable to load accommodations at this time."}
             </p>
             <Link
               href={`/${locale}/accommodation`}
-              className="inline-flex px-6 py-2.5 rounded-full bg-white text-[#013E51] font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-white/90 transition-colors"
+              className="inline-flex px-6 py-2.5 rounded-full bg-[#F7EDE1] text-[#013E51] font-[family-name:var(--font-lato)] text-sm font-semibold hover:bg-[#E8B34A] transition-colors"
             >
               {dict.homePage?.accommodation?.browseAll || "Browse All Hotels"}
             </Link>
@@ -107,7 +107,7 @@ export default function AccommodationSection() {
 
         {/* Empty State */}
         {!isLoading && !isError && displayHotels.length === 0 && (
-          <div className="bg-white/10 backdrop-blur-sm rounded-[24px] p-8 sm:p-12 text-center border border-white/20">
+          <div className="bg-[#013E51] rounded-[24px] p-8 sm:p-12 text-center border border-white/15">
             <p className="font-[family-name:var(--font-lato)] text-base text-white/90">
               {dict.homePage?.accommodation?.noHotels || "No accommodations available at the moment."}
             </p>
@@ -134,7 +134,7 @@ export default function AccommodationSection() {
         >
           <Link
             href={`/${locale}/accommodation`}
-            className="w-full inline-flex items-center justify-center py-3.5 px-8 rounded-full border border-white text-white font-[family-name:var(--font-lato)] font-bold text-sm hover:bg-white/10 transition-colors shadow-sm"
+            className="w-full inline-flex items-center justify-center py-3.5 px-8 rounded-full border border-[#013E51] text-[#013E51] font-[family-name:var(--font-lato)] font-bold text-sm hover:bg-[#013E51] hover:text-white transition-colors shadow-sm"
           >
             {dict.homePage?.accommodation?.viewAll || "View All"}
           </Link>

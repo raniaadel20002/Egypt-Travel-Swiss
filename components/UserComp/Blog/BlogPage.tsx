@@ -2,6 +2,7 @@
 
 import BlogHeroBanner from "./BlogHeroBanner";
 import BlogGridSection from "./BlogGridSection";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 export default function BlogPage() {
   return (
@@ -10,7 +11,12 @@ export default function BlogPage() {
       <BlogHeroBanner />
 
       {/* 2. Main Blog Section */}
-      <BlogGridSection />
+      <div className="relative isolate overflow-hidden">
+        <PageLogoWatermark />
+        <div className="relative z-10">
+          <BlogGridSection />
+        </div>
+      </div>
     </div>
   );
 }

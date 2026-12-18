@@ -62,7 +62,7 @@ export default function BlogGridSection() {
   return (
     <section
       id="blog-grid"
-      className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24"
+      className="w-full py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}

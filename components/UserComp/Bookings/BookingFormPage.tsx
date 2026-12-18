@@ -1,5 +1,7 @@
 "use client";
 
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { FiChevronRight, FiCheckCircle } from "react-icons/fi";
@@ -44,8 +46,9 @@ export default function BookingFormPage() {
   }
 
   return (
-    <div className="w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-8">
+    <div className="relative isolate overflow-hidden w-full bg-[#F7EDE1] min-h-screen py-10 sm:py-14 lg:py-16 font-[family-name:var(--font-lato)]">
+      <PageLogoWatermark />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-8">
         {/* Breadcrumb & Header */}
         <div>
           <nav

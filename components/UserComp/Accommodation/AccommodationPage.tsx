@@ -2,6 +2,7 @@
 
 import AccommodationHeroBanner from "./AccommodationHeroBanner";
 import AccommodationGridSection from "./AccommodationGridSection";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 export default function AccommodationPage() {
   return (
@@ -10,7 +11,12 @@ export default function AccommodationPage() {
       <AccommodationHeroBanner />
 
       {/* 2. Main Accommodation Section */}
-      <AccommodationGridSection />
+      <div className="relative isolate overflow-hidden">
+        <PageLogoWatermark />
+        <div className="relative z-10">
+          <AccommodationGridSection />
+        </div>
+      </div>
     </div>
   );
 }

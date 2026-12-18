@@ -128,7 +128,7 @@ export default function AccommodationGridSection() {
   const showFilters = !isLoading && !isError && hasHotels;
 
   return (
-    <section id="inquiry" className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-24">
+    <section id="inquiry" className="w-full py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1720px] px-4 sm:px-6 lg:px-8 2xl:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
           {showFilters && (

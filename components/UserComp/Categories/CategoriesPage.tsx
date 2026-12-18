@@ -7,6 +7,7 @@ import CategoryCard from "./CategoryCard";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -30,8 +31,9 @@ export default function CategoriesPage() {
   });
 
   return (
-    <main className="w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-28 min-h-screen">
-      <div className="max-w-[1540px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
+    <main className="relative isolate overflow-hidden w-full bg-[#F7EDE1] py-16 sm:py-20 lg:py-28 min-h-screen">
+      <PageLogoWatermark />
+      <div className="relative z-10 max-w-[1540px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
         {/* Header Section with Monumental Editorial Title */}
         <div className="text-center max-w-4xl mx-auto">
           <motion.h1
