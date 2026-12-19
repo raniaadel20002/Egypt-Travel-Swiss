@@ -61,18 +61,31 @@ export interface DivingCourseImageApiItem {
   url?: string;
 }
 
+export interface DivingCoursePriceItem {
+  key: string;
+  amount: number;
+}
+
+export interface DivingCoursePriceReadItem {
+  id?: number;
+  key: string;
+  amount: number;
+}
+
 export interface DivingCourseApiItem {
   id: string;
   name: string;
   description: string;
   price: number;
   currency: string;
+  prices?: DivingCoursePriceReadItem[];
   rating?: number;
   reviewsCount?: number;
   averageRating?: number;
   totalReviews?: number;
   images: DivingCourseImageApiItem[];
   facilities: DivingCourseFacilityApiItem[];
+  isActive?: boolean;
 }
 
 export interface PaginatedDivingCoursesData {
@@ -85,6 +98,7 @@ export interface PaginatedDivingCoursesData {
 export interface DivingCoursesQueryParams {
   pageNumber?: number;
   pageSize?: number;
+  isActive?: boolean;
   language?: string;
 }
 
@@ -101,6 +115,7 @@ export interface UpdateDivingCourseFacilityInput extends CreateDivingCourseFacil
 
 export interface CreateDivingCoursePayload {
   price: number;
+  prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: CreateDivingCourseFacilityInput[];
@@ -109,6 +124,7 @@ export interface CreateDivingCoursePayload {
 export interface UpdateDivingCoursePayload {
   id: string;
   price: number;
+  prices?: DivingCoursePriceItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: UpdateDivingCourseFacilityInput[];
@@ -163,9 +179,24 @@ export interface DivingCourseMultiLangDetails {
   id: string;
   price: number;
   currency: string;
+  prices: DivingCoursePriceReadItem[];
   name: DivingCourseLocalizedText;
   description: DivingCourseLocalizedText;
   facilities: UpdateDivingCourseFacilityInput[];
+}
+
+export function getDivingCourseDisplayPrice(course: {
+  price?: number;
+  prices?: { amount: number }[];
+}): number {
+  if (typeof course.price === "number" && course.price > 0) {
+    return course.price;
+  }
+  const sum = (course.prices || [])
+    .map((p) => Number(p.amount))
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .reduce((acc, n) => acc + n, 0);
+  return sum > 0 ? Number(sum.toFixed(2)) : 0;
 }
 
 export interface DivingCourseHighlightPreset {

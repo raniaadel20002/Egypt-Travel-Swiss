@@ -28,13 +28,13 @@ export default function ReviewsSection() {
   const totalReviews = reviews.length;
   const averageRating =
     totalReviews > 0
-      ? reviews.reduce((sum, r) => sum + (r.rate || 5), 0) / totalReviews
-      : 5.0;
+      ? reviews.reduce((sum, r) => sum + (r.rate || 0), 0) / totalReviews
+      : 0;
 
   const breakdown = [5, 4, 3, 2, 1].map((star) => {
     const count = reviews.filter((r) => Math.round(r.rate) === star).length;
     const percent =
-      totalReviews > 0 ? Math.round((count / totalReviews) * 100) : star === 5 ? 100 : 0;
+      totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
     return { star, percent };
   });
 

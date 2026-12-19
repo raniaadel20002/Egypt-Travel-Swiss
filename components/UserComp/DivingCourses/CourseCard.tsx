@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiStar, FiCheckCircle } from "react-icons/fi";
-import { DivingCourseApiItem } from "@/models/divingCourse";
+import {
+  DivingCourseApiItem,
+  getDivingCourseDisplayPrice,
+} from "@/models/divingCourse";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildDivingCourseDetailsPath } from "@/shared/utils/slugify";
@@ -43,7 +46,7 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
       ? course.averageRating
       : typeof course.rating === "number" && course.rating > 0
       ? course.rating
-      : 5;
+      : 0;
 
   const reviewsCount =
     typeof course.totalReviews === "number"
@@ -51,6 +54,9 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
       : typeof course.reviewsCount === "number"
       ? course.reviewsCount
       : 0;
+
+  const hasReviews = reviewsCount > 0 && ratingValue > 0;
+  const noReviewsText = dictionary.tripsPage?.card?.noReviewsYet || "No reviews yet";
 
   const sortedFacilities = [...(course.facilities || [])].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
@@ -89,11 +95,17 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
 
         {/* Top-right rating pill */}
         <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-[#013E51]/90 backdrop-blur-xs text-white border border-white/15 px-2.5 py-1 rounded-full shadow-xs text-xs font-bold">
-          <FiStar className="w-3.5 h-3.5 text-[#E8B34A] fill-[#E8B34A]" />
-          <span>{ratingValue.toFixed(1)}</span>
-          {reviewsCount > 0 && (
-            <span className="text-[10px] text-white/75 font-normal">
-              ({reviewsCount})
+          {hasReviews ? (
+            <>
+              <FiStar className="w-3.5 h-3.5 text-[#E8B34A] fill-[#E8B34A]" />
+              <span>{ratingValue.toFixed(1)}</span>
+              <span className="text-[10px] text-white/75 font-normal">
+                ({reviewsCount})
+              </span>
+            </>
+          ) : (
+            <span className="text-[11px] font-medium text-white/80">
+              {noReviewsText}
             </span>
           )}
         </div>
@@ -138,7 +150,10 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
             </span>
             <div className="flex items-baseline gap-1">
               <span className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-white">
-                {formatCurrencyPrice(course.price, course.currency)}
+                {formatCurrencyPrice(
+                  getDivingCourseDisplayPrice(course),
+                  course.currency
+                )}
               </span>
               <span className="font-[family-name:var(--font-lato)] text-xs text-white/70">
                 {cardT.perPerson}

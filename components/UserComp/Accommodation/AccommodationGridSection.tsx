@@ -43,6 +43,7 @@ export default function AccommodationGridSection() {
     refetch,
   } = useHotelsQuery({
     Language: backendLanguage,
+    IsActive: true,
   });
 
   const filteredHotels = useMemo(() => {

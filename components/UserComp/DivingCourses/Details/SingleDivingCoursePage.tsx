@@ -1,14 +1,18 @@
 "use client";
 
+import DomainFaqSection from "@/components/UserComp/Common/DomainFaqSection";
+
 import React from "react";
 import Link from "next/link";
 import { FiArrowLeft, FiChevronRight } from "react-icons/fi";
 import { useDivingCourseByIdQuery } from "@/features/divingCourses/useDivingCourses";
+import { getDivingCourseDisplayPrice } from "@/models/divingCourse";
 import { parseUuidFromSlug } from "@/shared/utils/slugify";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import CourseHeroGallery from "./CourseHeroGallery";
+import CoursePricesSection from "./CoursePricesSection";
 import CourseFacilitiesSection from "./CourseFacilitiesSection";
 import CourseBookingSidebar from "./CourseBookingSidebar";
 import CourseReviewsSection from "./CourseReviewsSection";
@@ -88,6 +92,7 @@ export default function SingleDivingCoursePage({
 
   const firstImg = course.images?.[0]?.imageUrl || course.images?.[0]?.url;
   const courseThumb = firstImg ? resolveApiImageUrl(firstImg) : undefined;
+  const displayPrice = getDivingCourseDisplayPrice(course);
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#013E51] font-[family-name:var(--font-lato)] py-6 sm:py-10">
@@ -117,7 +122,7 @@ export default function SingleDivingCoursePage({
         <CourseHeroGallery
           name={course.name}
           description={course.description}
-          price={course.price}
+          price={displayPrice}
           currency={course.currency}
           perPersonLabel={d.perPerson}
           padiBadge={d.padiBadge}
@@ -130,8 +135,14 @@ export default function SingleDivingCoursePage({
 
         {/* 2. Middle Content Grid (Left Facilities + Right Booking Sidebar) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Real Course Facilities & Training Standards */}
+          {/* Left Column: Pricing Options, Facilities & Overview */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+            <CoursePricesSection
+              prices={course.prices}
+              currency={course.currency}
+              perPersonLabel={d.perPerson}
+            />
+
             <CourseFacilitiesSection
               heading={d.facilitiesHeading}
               subtitle={d.facilitiesSubtitle}
@@ -157,7 +168,7 @@ export default function SingleDivingCoursePage({
               courseId={course.id}
               courseName={course.name}
               courseImage={courseThumb}
-              unitPrice={course.price}
+              unitPrice={displayPrice}
               currency={course.currency}
               locale={locale}
               t={d}
@@ -165,7 +176,12 @@ export default function SingleDivingCoursePage({
           </div>
         </div>
 
-        {/* 3. Bottom Reviews Section */}
+        {/* 3. Course-Specific FAQs */}
+        <DomainFaqSection
+          target={{ domain: "diving-courses", courseId: course.id }}
+        />
+
+        {/* 4. Bottom Reviews Section */}
         <CourseReviewsSection courseId={course.id} t={d} />
       </div>
     </div>

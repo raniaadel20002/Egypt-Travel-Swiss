@@ -41,7 +41,7 @@ export default function HotelBookingCreateDrawer({
   const [availableRatePlans, setAvailableRatePlans] = useState<HotelRatePlanApiItem[]>([]);
   const [availableHotelViews, setAvailableHotelViews] = useState<HotelViewSimpleApiItem[]>([]);
 
-  const { data: hotels = [] } = useHotelsQuery({ PageSize: 100 });
+  const { data: hotels = [] } = useHotelsQuery({ PageSize: 100, IsActive: true });
   const { data: roomPlans = [] } = useRoomPlansQuery(isOpen);
   const createMutation = useCreateHotelBookingMutation();
 

@@ -9,6 +9,7 @@ import FlightPassengersStep from "./FlightPassengersStep";
 import FlightContactStep from "./FlightContactStep";
 import FlightInquirySidebar from "./FlightInquirySidebar";
 import FlightsTrustAndTransfer from "./FlightsTrustAndTransfer";
+import DomainFaqSection from "@/components/UserComp/Common/DomainFaqSection";
 
 export default function FlightsPage() {
   const form = useFlightsInquiryForm();
@@ -117,6 +118,8 @@ export default function FlightsPage() {
         </form>
 
         <FlightsTrustAndTransfer />
+
+        <DomainFaqSection target={{ domain: "flights" }} />
       </div>
     </div>
   );

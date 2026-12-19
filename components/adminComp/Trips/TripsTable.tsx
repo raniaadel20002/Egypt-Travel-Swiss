@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  FiEdit2,
-  FiImage,
-  FiPower,
-  FiCompass,
-  FiCheckCircle,
-  FiXCircle,
-  FiClock,
-  FiLayers,
-} from "react-icons/fi";
+import { FiEdit2, FiHelpCircle, FiImage, FiPower, FiCompass, FiCheckCircle, FiXCircle, FiClock, FiLayers } from "react-icons/fi";
 import { FaCar } from "react-icons/fa";
 import { TripApiItem } from "@/models/trip";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
@@ -21,6 +12,7 @@ interface TripsTableProps {
   onEdit: (item: TripApiItem) => void;
   onManageImages: (item: TripApiItem) => void;
   onManageServices: (item: TripApiItem) => void;
+  onManageFaqs: (item: TripApiItem) => void;
   onManagePrivateTransfers?: (item: TripApiItem) => void;
   onToggleStatus: (item: TripApiItem) => void;
 }
@@ -31,6 +23,7 @@ export default function TripsTable({
   onEdit,
   onManageImages,
   onManageServices,
+  onManageFaqs,
   onManagePrivateTransfers,
   onToggleStatus,
 }: TripsTableProps) {
@@ -229,6 +222,15 @@ export default function TripsTable({
                         className="p-2 rounded-xl text-[#013E51] bg-[#FAF7F2] hover:bg-[#E8B34A]/25 transition cursor-pointer"
                       >
                         <FiLayers className="w-4 h-4 text-[#013E51]" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onManageFaqs(item)}
+                        title="Manage Trip FAQs"
+                        className="p-2 rounded-xl text-[#013E51] bg-[#FAF7F2] hover:bg-[#E8B34A]/25 transition cursor-pointer"
+                      >
+                        <FiHelpCircle className="w-4 h-4 text-[#013E51]" />
                       </button>
 
                       {item.categoryName?.toLowerCase() === "private" && onManagePrivateTransfers && (

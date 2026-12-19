@@ -5,10 +5,13 @@ import { FiLayers, FiPlus, FiSearch } from "react-icons/fi";
 import { toast } from "sonner";
 import { HotelApiItem } from "@/models/hotel";
 import {
+  useActivateHotelMutation,
+  useDeactivateHotelMutation,
   useDeleteHotelMutation,
   useHotelsQuery,
 } from "@/features/hotels/useHotels";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
+import DomainFaqsDrawer from "@/components/adminComp/Faq/DomainFaqsDrawer";
 import HotelsTable from "./HotelsTable";
 import HotelFormDrawer from "./HotelFormDrawer";
 import HotelFacilitiesReorderDrawer from "./HotelFacilitiesReorderDrawer";
@@ -19,118 +22,95 @@ import HotelRoomPlansDrawer from "./HotelRoomPlansDrawer";
 import HotelDeleteModal from "./HotelDeleteModal";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
 
+type HotelDrawerType = "ratePlans" | "views" | "faqs" | "reorder" | "images" | null;
+type StatusFilter = "all" | "active" | "inactive";
+
 export default function AdminHotelsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [rateFilter, setRateFilter] = useState<number | "all">("all");
   const [formDrawer, setFormDrawer] = useState<{
     isOpen: boolean;
     mode: "create" | "edit";
     item: HotelApiItem | null;
   }>({ isOpen: false, mode: "create", item: null });
 
-  const [reorderDrawer, setReorderDrawer] = useState<{
-    isOpen: boolean;
+  const [activeDrawer, setActiveDrawer] = useState<{
+    type: HotelDrawerType;
     hotel: HotelApiItem | null;
-  }>({ isOpen: false, hotel: null });
-
-  const [imagesDrawer, setImagesDrawer] = useState<{
-    isOpen: boolean;
-    hotel: HotelApiItem | null;
-  }>({ isOpen: false, hotel: null });
-
-  const [ratePlansDrawer, setRatePlansDrawer] = useState<{
-    isOpen: boolean;
-    hotel: HotelApiItem | null;
-  }>({ isOpen: false, hotel: null });
-
-  const [viewsDrawer, setViewsDrawer] = useState<{
-    isOpen: boolean;
-    hotel: HotelApiItem | null;
-  }>({ isOpen: false, hotel: null });
+  }>({ type: null, hotel: null });
 
   const [isRoomPlansOpen, setIsRoomPlansOpen] = useState(false);
-
   const [deleteModal, setDeleteModal] = useState<{
     isOpen: boolean;
     item: HotelApiItem | null;
   }>({ isOpen: false, item: null });
 
-  const hotelsQuery = useHotelsQuery({ Language: "EN" });
+  const activeQuery = useHotelsQuery({ Language: "EN", PageSize: 200, IsActive: true });
+  const inactiveQuery = useHotelsQuery({ Language: "EN", PageSize: 200, IsActive: false });
   const deleteMutation = useDeleteHotelMutation();
+  const activateMutation = useActivateHotelMutation();
+  const deactivateMutation = useDeactivateHotelMutation();
 
-  const hotels = hotelsQuery.data || [];
+  const { hotels, counts } = useMemo(() => {
+    const activeItems = (activeQuery.data || []).map((h) => ({ ...h, isActive: true }));
+    const activeIds = new Set(activeItems.map((h) => h.id));
+    const inactiveItems = (inactiveQuery.data || [])
+      .filter((h) => !activeIds.has(h.id))
+      .map((h) => ({ ...h, isActive: false }));
+    const merged = [...activeItems, ...inactiveItems];
+    return {
+      hotels: merged,
+      counts: {
+        all: merged.length,
+        active: activeItems.length,
+        inactive: inactiveItems.length,
+      },
+    };
+  }, [activeQuery.data, inactiveQuery.data]);
 
   const filteredItems = useMemo(() => {
-    let result = hotels;
-
     const q = searchQuery.trim().toLowerCase();
-    if (q) {
-      result = result.filter((item) => {
-        const matchName = item.name?.toLowerCase().includes(q);
-        const matchLoc = item.location?.toLowerCase().includes(q);
-        const matchDesc = item.description?.toLowerCase().includes(q);
-        const matchId = String(item.id).includes(q);
-        return matchName || matchLoc || matchDesc || matchId;
-      });
+    return hotels.filter((item) => {
+      if (statusFilter === "active" && !item.isActive) return false;
+      if (statusFilter === "inactive" && item.isActive) return false;
+      if (rateFilter !== "all" && item.rate !== rateFilter) return false;
+      if (!q) return true;
+      return (
+        item.name?.toLowerCase().includes(q) ||
+        item.location?.toLowerCase().includes(q) ||
+        item.description?.toLowerCase().includes(q) ||
+        String(item.id).includes(q)
+      );
+    });
+  }, [hotels, searchQuery, statusFilter, rateFilter]);
+
+  const activeHotel =
+    hotels.find((h) => h.id === activeDrawer.hotel?.id) || activeDrawer.hotel;
+  const closeDrawer = () => setActiveDrawer({ type: null, hotel: null });
+
+  const handleToggleStatus = async (item: HotelApiItem) => {
+    const willDeactivate = item.isActive !== false;
+    try {
+      if (willDeactivate) {
+        await deactivateMutation.mutateAsync(item.id);
+        toast.success(`"${item.name}" deactivated.`);
+      } else {
+        await activateMutation.mutateAsync(item.id);
+        toast.success(`"${item.name}" activated.`);
+      }
+    } catch (err) {
+      toast.error(
+        extractErrorMessage(
+          err,
+          `Failed to ${willDeactivate ? "deactivate" : "activate"} hotel.`
+        )
+      );
     }
-
-    return result;
-  }, [hotels, searchQuery]);
-
-  const handleCreate = () => {
-    setFormDrawer({
-      isOpen: true,
-      mode: "create",
-      item: null,
-    });
-  };
-
-  const handleEdit = (item: HotelApiItem) => {
-    setFormDrawer({
-      isOpen: true,
-      mode: "edit",
-      item,
-    });
-  };
-
-  const handleReorderFacilities = (item: HotelApiItem) => {
-    setReorderDrawer({
-      isOpen: true,
-      hotel: item,
-    });
-  };
-
-  const handleManageImages = (item: HotelApiItem) => {
-    setImagesDrawer({
-      isOpen: true,
-      hotel: item,
-    });
-  };
-
-  const handleManageRatePlans = (item: HotelApiItem) => {
-    setRatePlansDrawer({
-      isOpen: true,
-      hotel: item,
-    });
-  };
-
-  const handleManageViews = (item: HotelApiItem) => {
-    setViewsDrawer({
-      isOpen: true,
-      hotel: item,
-    });
-  };
-
-  const handleDeletePrompt = (item: HotelApiItem) => {
-    setDeleteModal({
-      isOpen: true,
-      item,
-    });
   };
 
   const handleDeleteConfirm = async () => {
     if (!deleteModal.item) return;
-
     try {
       await deleteMutation.mutateAsync(deleteModal.item.id);
       toast.success("Hotel deleted successfully.");
@@ -139,6 +119,8 @@ export default function AdminHotelsPage() {
       toast.error(extractErrorMessage(err, "Failed to delete hotel."));
     }
   };
+
+  const isLoading = activeQuery.isLoading || inactiveQuery.isLoading;
 
   return (
     <AdminShell
@@ -157,7 +139,7 @@ export default function AdminHotelsPage() {
           </button>
           <button
             type="button"
-            onClick={handleCreate}
+            onClick={() => setFormDrawer({ isOpen: true, mode: "create", item: null })}
             className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
           >
             <FiPlus className="w-4 h-4 text-[#E8B34A]" />
@@ -167,9 +149,8 @@ export default function AdminHotelsPage() {
       }
     >
       <div className="space-y-6">
-        {/* Search & Filter Bar */}
-        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="relative w-full sm:max-w-md">
+        <div className="bg-white rounded-[20px] p-4 sm:p-5 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+          <div className="relative flex-1 lg:max-w-md">
             <input
               type="text"
               value={searchQuery}
@@ -180,108 +161,100 @@ export default function AdminHotelsPage() {
             <FiSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
 
-          <div className="text-xs font-semibold text-[#013E51] bg-[#FAF7F2] px-3.5 py-2 rounded-xl border border-[#013E51]/10 self-start sm:self-auto shrink-0">
-            Total Hotels: <span className="font-bold">{hotels.length}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            {(["all", "active", "inactive"] as StatusFilter[]).map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${
+                  statusFilter === st
+                    ? "bg-[#013E51] text-white"
+                    : "bg-[#FAF7F2] text-[#013E51] border border-[#013E51]/10 hover:bg-[#013E51]/10"
+                }`}
+              >
+                {st} ({counts[st]})
+              </button>
+            ))}
+
+            <select
+              value={rateFilter}
+              onChange={(e) =>
+                setRateFilter(e.target.value === "all" ? "all" : Number(e.target.value))
+              }
+              aria-label="Filter by star rating"
+              className="px-3 py-1.5 rounded-xl border border-gray-200 bg-[#FAF7F2] text-xs font-bold text-[#013E51] cursor-pointer"
+            >
+              <option value="all">All Ratings</option>
+              {[5, 4, 3, 2, 1].map((r) => (
+                <option key={r} value={r}>
+                  {r} Stars
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
-        {/* Error Banner */}
-        {hotelsQuery.isError && (
+        {(activeQuery.isError || inactiveQuery.isError) && (
           <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-xs font-semibold text-red-700">
             {extractErrorMessage(
-              hotelsQuery.error,
+              activeQuery.error || inactiveQuery.error,
               "Failed to load hotels from server."
             )}
           </div>
         )}
 
-        {/* Table */}
         <HotelsTable
           items={filteredItems}
-          isLoading={hotelsQuery.isLoading}
-          onEdit={handleEdit}
-          onManageRatePlans={handleManageRatePlans}
-          onManageViews={handleManageViews}
-          onReorderFacilities={handleReorderFacilities}
-          onManageImages={handleManageImages}
-          onDelete={handleDeletePrompt}
+          isLoading={isLoading}
+          onEdit={(item) => setFormDrawer({ isOpen: true, mode: "edit", item })}
+          onManageRatePlans={(hotel) => setActiveDrawer({ type: "ratePlans", hotel })}
+          onManageViews={(hotel) => setActiveDrawer({ type: "views", hotel })}
+          onManageFaqs={(hotel) => setActiveDrawer({ type: "faqs", hotel })}
+          onReorderFacilities={(hotel) => setActiveDrawer({ type: "reorder", hotel })}
+          onManageImages={(hotel) => setActiveDrawer({ type: "images", hotel })}
+          onToggleStatus={handleToggleStatus}
+          onDelete={(item) => setDeleteModal({ isOpen: true, item })}
         />
 
-        {/* Form Drawer */}
         <HotelFormDrawer
           isOpen={formDrawer.isOpen}
           mode={formDrawer.mode}
           item={formDrawer.item}
           onClose={() => setFormDrawer((prev) => ({ ...prev, isOpen: false }))}
         />
-
-        {/* Rate Plans Drawer */}
         <HotelRatePlansDrawer
-          isOpen={ratePlansDrawer.isOpen}
-          hotel={
-            hotels.find((h) => h.id === ratePlansDrawer.hotel?.id) ||
-            ratePlansDrawer.hotel
-          }
-          onClose={() =>
-            setRatePlansDrawer({
-              isOpen: false,
-              hotel: null,
-            })
-          }
+          isOpen={activeDrawer.type === "ratePlans"}
+          hotel={activeHotel}
+          onClose={closeDrawer}
         />
-
-        {/* Hotel Views Drawer */}
         <HotelViewsDrawer
-          isOpen={viewsDrawer.isOpen}
-          hotel={
-            hotels.find((h) => h.id === viewsDrawer.hotel?.id) ||
-            viewsDrawer.hotel
-          }
-          onClose={() =>
-            setViewsDrawer({
-              isOpen: false,
-              hotel: null,
-            })
-          }
+          isOpen={activeDrawer.type === "views"}
+          hotel={activeHotel}
+          onClose={closeDrawer}
         />
-
-        {/* Global Room Plans Drawer */}
+        <DomainFaqsDrawer
+          isOpen={activeDrawer.type === "faqs"}
+          target={activeHotel ? { domain: "hotels", hotelId: activeHotel.id } : null}
+          eyebrow="Hotel FAQs"
+          title={activeHotel ? `FAQs: ${activeHotel.name}` : "Hotel FAQs"}
+          subtitle="Manage multilingual FAQs displayed on this hotel's detail page."
+          onClose={closeDrawer}
+        />
         <HotelRoomPlansDrawer
           isOpen={isRoomPlansOpen}
           onClose={() => setIsRoomPlansOpen(false)}
         />
-
-        {/* Reorder Facilities Drawer */}
         <HotelFacilitiesReorderDrawer
-          isOpen={reorderDrawer.isOpen}
-          hotel={
-            hotels.find((h) => h.id === reorderDrawer.hotel?.id) ||
-            reorderDrawer.hotel
-          }
-          onClose={() =>
-            setReorderDrawer({
-              isOpen: false,
-              hotel: null,
-            })
-          }
+          isOpen={activeDrawer.type === "reorder"}
+          hotel={activeHotel}
+          onClose={closeDrawer}
         />
-
-        {/* Manage Images Drawer */}
         <HotelImagesDrawer
-          isOpen={imagesDrawer.isOpen}
-          hotel={
-            hotels.find((h) => h.id === imagesDrawer.hotel?.id) ||
-            imagesDrawer.hotel
-          }
-          onClose={() =>
-            setImagesDrawer({
-              isOpen: false,
-              hotel: null,
-            })
-          }
+          isOpen={activeDrawer.type === "images"}
+          hotel={activeHotel}
+          onClose={closeDrawer}
         />
-
-        {/* Delete Modal */}
         <HotelDeleteModal
           isOpen={deleteModal.isOpen}
           item={deleteModal.item}

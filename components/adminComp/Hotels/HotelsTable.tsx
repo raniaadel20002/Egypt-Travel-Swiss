@@ -1,6 +1,6 @@
 "use client";
 
-import { FiEdit2, FiEye, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
+import { FiCheckCircle, FiEdit2, FiEye, FiHelpCircle, FiImage, FiList, FiPackage, FiPower, FiStar, FiTrash2, FiXCircle } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
@@ -12,7 +12,9 @@ interface HotelsTableProps {
   onManageImages: (item: HotelApiItem) => void;
   onManageRatePlans: (item: HotelApiItem) => void;
   onManageViews: (item: HotelApiItem) => void;
+  onManageFaqs: (item: HotelApiItem) => void;
   onReorderFacilities: (item: HotelApiItem) => void;
+  onToggleStatus: (item: HotelApiItem) => void;
   onDelete: (item: HotelApiItem) => void;
 }
 
@@ -23,7 +25,9 @@ export default function HotelsTable({
   onManageImages,
   onManageRatePlans,
   onManageViews,
+  onManageFaqs,
   onReorderFacilities,
+  onToggleStatus,
   onDelete,
 }: HotelsTableProps) {
   if (isLoading) {
@@ -60,6 +64,7 @@ export default function HotelsTable({
               <th className="py-4 px-5">Hotel / Resort</th>
               <th className="py-4 px-5">Location</th>
               <th className="py-4 px-5">Rating</th>
+              <th className="py-4 px-5">Status</th>
               <th className="py-4 px-5">Facilities</th>
               <th className="py-4 px-5 text-right">Actions</th>
             </tr>
@@ -136,6 +141,21 @@ export default function HotelsTable({
                     </div>
                   </td>
 
+                  {/* Status */}
+                  <td className="py-4 px-5">
+                    {hotel.isActive !== false ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">
+                        <FiCheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Active</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-gray-500 bg-gray-100 border border-gray-200">
+                        <FiXCircle className="w-3.5 h-3.5 text-gray-400" />
+                        <span>Inactive</span>
+                      </span>
+                    )}
+                  </td>
+
                   {/* Facilities Count */}
                   <td className="py-4 px-5">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#013E51]/10 text-xs font-bold text-[#013E51]">
@@ -169,6 +189,15 @@ export default function HotelsTable({
                       </button>
                       <button
                         type="button"
+                        onClick={() => onManageFaqs(hotel)}
+                        title="Manage Hotel FAQs"
+                        className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
+                      >
+                        <FiHelpCircle className="w-3.5 h-3.5 text-[#E8B34A]" />
+                        <span className="hidden md:inline">FAQs</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => onManageImages(hotel)}
                         title="Manage Resort Photos"
                         className="p-2 rounded-xl text-xs font-bold text-[#013E51] bg-[#FAF7F2] hover:bg-[#013E51] hover:text-white transition cursor-pointer flex items-center gap-1"
@@ -192,6 +221,22 @@ export default function HotelsTable({
                         className="p-2 rounded-xl text-gray-600 hover:text-[#013E51] hover:bg-gray-100 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onToggleStatus(hotel)}
+                        title={
+                          hotel.isActive !== false
+                            ? "Deactivate Hotel"
+                            : "Activate Hotel"
+                        }
+                        className={`p-2 rounded-xl transition cursor-pointer ${
+                          hotel.isActive !== false
+                            ? "text-amber-600 hover:bg-amber-50"
+                            : "text-emerald-600 hover:bg-emerald-50"
+                        }`}
+                      >
+                        <FiPower className="w-4 h-4" />
                       </button>
                       <button
                         type="button"

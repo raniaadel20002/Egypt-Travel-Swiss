@@ -3,10 +3,10 @@
 import { FiStar, FiArrowRight } from "react-icons/fi";
 
 const DEFAULT_BREAKDOWN = [
-  { star: 5, percent: 86 },
-  { star: 4, percent: 10 },
-  { star: 3, percent: 3 },
-  { star: 2, percent: 1 },
+  { star: 5, percent: 0 },
+  { star: 4, percent: 0 },
+  { star: 3, percent: 0 },
+  { star: 2, percent: 0 },
   { star: 1, percent: 0 },
 ];
 
@@ -19,11 +19,13 @@ interface ReviewRatingCardProps {
 
 export default function ReviewRatingCard({
   onWriteReview,
-  averageRating = 4.9,
-  totalReviews,
+  averageRating = 0,
+  totalReviews = 0,
   breakdown = DEFAULT_BREAKDOWN,
 }: ReviewRatingCardProps) {
-  const formattedRating = averageRating.toFixed(1);
+  const hasReviews = totalReviews > 0 && averageRating > 0;
+  const formattedRating = hasReviews ? averageRating.toFixed(1) : "0.0";
+  const filledStars = hasReviews ? Math.round(averageRating) : 0;
 
   return (
     <div className="bg-[#013E51] text-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 shadow-lg border border-white/15 flex flex-col justify-between">
@@ -40,14 +42,21 @@ export default function ReviewRatingCard({
         {/* Gold Stars */}
         <div className="flex items-center gap-1.5 mb-2">
           {[1, 2, 3, 4, 5].map((s) => (
-            <FiStar key={s} className="text-lg fill-[#E8B34A] text-[#E8B34A]" />
+            <FiStar
+              key={s}
+              className={`text-lg ${
+                s <= filledStars
+                  ? "fill-[#E8B34A] text-[#E8B34A]"
+                  : "text-white/25"
+              }`}
+            />
           ))}
         </div>
 
         <p className="font-[family-name:var(--font-lato)] text-xs text-white/75 font-medium mb-6">
-          {totalReviews !== undefined
+          {totalReviews > 0
             ? `Based on ${totalReviews} verified traveler review${totalReviews === 1 ? "" : "s"}`
-            : "Based on verified traveler reviews"}
+            : "No reviews yet"}
         </p>
 
         <div className="w-full h-px bg-white/15 mb-6" />

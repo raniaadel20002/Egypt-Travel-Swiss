@@ -1,5 +1,7 @@
 "use client";
 
+import DomainFaqSection from "@/components/UserComp/Common/DomainFaqSection";
+
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -241,6 +243,9 @@ export const TripDetailPage: React.FC<TripDetailPageProps> = ({
               onToggleService={handleToggleService}
               dict={dict}
             />
+
+            {/* 7. Trip-Specific FAQs */}
+            <DomainFaqSection target={{ domain: "trips", tripId: trip.id }} />
           </motion.div>
 
           {/* Right Sticky Sidebar */}

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import {
   CreateDivingCoursePayload,
   DivingCourseLocalizedText,
+  DivingCoursePriceItem,
   UpdateDivingCourseFacilityInput,
   UpdateDivingCoursePayload,
   createDefaultDivingCourseFacilities,
@@ -17,6 +18,7 @@ import {
   useUpdateDivingCourseMutation,
 } from "@/features/divingCourses/useDivingCourses";
 import DivingCourseFacilitiesEditor from "./DivingCourseFacilitiesEditor";
+import DivingCoursePricesEditor from "./DivingCoursePricesEditor";
 import DivingCourseTranslationsSection from "./DivingCourseTranslationsSection";
 
 interface DivingCourseFormDrawerProps {
@@ -40,6 +42,7 @@ export default function DivingCourseFormDrawer({
 }: DivingCourseFormDrawerProps) {
   const isEdit = Boolean(courseId);
   const [price, setPrice] = useState<number>(0);
+  const [prices, setPrices] = useState<DivingCoursePriceItem[]>([]);
   const [name, setName] = useState<DivingCourseLocalizedText>(emptyLocalized());
   const [description, setDescription] = useState<DivingCourseLocalizedText>(emptyLocalized());
   const [facilities, setFacilities] = useState<UpdateDivingCourseFacilityInput[]>([]);
@@ -56,11 +59,19 @@ export default function DivingCourseFormDrawer({
   useEffect(() => {
     if (isEdit && multiLangData) {
       setPrice(multiLangData.price || 0);
+      setPrices(
+        multiLangData.prices && multiLangData.prices.length > 0
+          ? multiLangData.prices.map((p) => ({ key: p.key, amount: p.amount }))
+          : multiLangData.price > 0
+            ? [{ key: "Standard", amount: multiLangData.price }]
+            : []
+      );
       setName(multiLangData.name || emptyLocalized());
       setDescription(multiLangData.description || emptyLocalized());
       setFacilities(multiLangData.facilities || []);
     } else if (!isEdit && isOpen) {
       setPrice(0);
+      setPrices([{ key: "Standard", amount: 0 }]);
       setName(emptyLocalized());
       setDescription(emptyLocalized());
       setFacilities(createDefaultDivingCourseFacilities());
@@ -75,10 +86,38 @@ export default function DivingCourseFormDrawer({
       toast.error("Please enter English name for the diving course");
       return;
     }
-    if (price <= 0) {
-      toast.error("Please enter a valid course price");
+    const cleanedPrices: DivingCoursePriceItem[] = prices
+      .map((item) => ({
+        key: item.key.trim(),
+        amount: Number(item.amount) || 0,
+      }))
+      .filter((item) => item.key.length > 0 || item.amount > 0);
+
+    const invalidPriceRow = cleanedPrices.find(
+      (item) => !item.key || item.amount <= 0
+    );
+    if (invalidPriceRow) {
+      toast.error("Each price breakdown item must have both a label and an amount greater than 0");
       return;
     }
+
+    const breakdownSum = Number(
+      cleanedPrices
+        .reduce((acc, item) => acc + item.amount, 0)
+        .toFixed(2)
+    );
+
+    const effectivePrice = breakdownSum > 0 ? breakdownSum : price;
+
+    if (effectivePrice <= 0) {
+      toast.error("Please enter a valid course price breakdown");
+      return;
+    }
+
+    const finalPrices: DivingCoursePriceItem[] =
+      cleanedPrices.length > 0
+        ? cleanedPrices
+        : [{ key: "Course Fee", amount: effectivePrice }];
 
     const cleanedFacilities = facilities.map((fac, idx) => ({
       ...fac,
@@ -88,7 +127,8 @@ export default function DivingCourseFormDrawer({
     if (isEdit && courseId) {
       const payload: UpdateDivingCoursePayload = {
         id: courseId,
-        price,
+        price: effectivePrice,
+        prices: finalPrices,
         name,
         description,
         facilities: cleanedFacilities,
@@ -96,7 +136,8 @@ export default function DivingCourseFormDrawer({
       await updateMutation.mutateAsync(payload);
     } else {
       const payload: CreateDivingCoursePayload = {
-        price,
+        price: effectivePrice,
+        prices: finalPrices,
         name,
         description,
         facilities: cleanedFacilities,
@@ -150,7 +191,7 @@ export default function DivingCourseFormDrawer({
             <div className="flex-1 overflow-y-auto p-5 space-y-5">
               <div>
                 <label className="text-xs font-bold text-[#013E51] block mb-1.5">
-                  Course Price (USD) <span className="text-red-500">*</span>
+                  Total Course Price (USD) <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
@@ -158,11 +199,38 @@ export default function DivingCourseFormDrawer({
                   step="0.01"
                   required
                   value={price || ""}
-                  onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => {
+                    const nextVal = parseFloat(e.target.value) || 0;
+                    setPrice(nextVal);
+                    if (prices.length <= 1) {
+                      setPrices([
+                        {
+                          key: prices[0]?.key || "Course Fee",
+                          amount: nextVal,
+                        },
+                      ]);
+                    }
+                  }}
                   placeholder="e.g. 290"
                   className="w-full sm:w-48 px-3.5 py-2 text-xs rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:border-[#013E51] font-semibold"
                 />
               </div>
+
+              <DivingCoursePricesEditor
+                prices={prices}
+                totalPrice={price}
+                onChange={(nextPrices) => {
+                  setPrices(nextPrices);
+                  const sum = Number(
+                    nextPrices
+                      .reduce((acc, item) => acc + (Number(item.amount) || 0), 0)
+                      .toFixed(2)
+                  );
+                  if (nextPrices.length > 0) {
+                    setPrice(sum);
+                  }
+                }}
+              />
 
               <DivingCourseTranslationsSection
                 name={name}

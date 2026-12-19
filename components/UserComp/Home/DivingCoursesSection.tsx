@@ -10,7 +10,10 @@ import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage"
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildDivingCourseDetailsPath } from "@/shared/utils/slugify";
 import { useDivingCoursesQuery } from "@/features/divingCourses/useDivingCourses";
-import { DivingCourseApiItem } from "@/models/divingCourse";
+import {
+  DivingCourseApiItem,
+  getDivingCourseDisplayPrice,
+} from "@/models/divingCourse";
 import SafeImage from "@/shared/components/SafeImage";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -64,6 +67,7 @@ export default function DivingCoursesSection() {
   const { data, isLoading } = useDivingCoursesQuery({
     pageNumber: 1,
     pageSize: 6,
+    isActive: true,
     language: backendLanguage,
   });
 
@@ -79,7 +83,11 @@ export default function DivingCoursesSection() {
         id: item.id,
         title: item.name,
         subtitle: extractRealSubtitle(item),
-        price: formatPriceString(item.price, item.currency, fromWord),
+        price: formatPriceString(
+          getDivingCourseDisplayPrice(item),
+          item.currency,
+          fromWord
+        ),
         image,
         href: buildDivingCourseDetailsPath(locale, item.id, item.name),
       };

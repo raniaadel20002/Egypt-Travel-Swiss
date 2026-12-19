@@ -1,14 +1,21 @@
 "use client";
 
 import {
+  FiCheckCircle,
   FiEdit2,
+  FiHelpCircle,
   FiImage,
   FiLayers,
   FiMessageSquare,
+  FiPower,
   FiTrash2,
+  FiXCircle,
 } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
-import { DivingCourseApiItem } from "@/models/divingCourse";
+import {
+  DivingCourseApiItem,
+  getDivingCourseDisplayPrice,
+} from "@/models/divingCourse";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import SafeImage from "@/shared/components/SafeImage";
 
@@ -20,6 +27,8 @@ interface DivingCoursesTableProps {
   onOpenImages: (course: DivingCourseApiItem) => void;
   onOpenFacilities: (course: DivingCourseApiItem) => void;
   onOpenReviews: (course: DivingCourseApiItem) => void;
+  onOpenFaqs: (course: DivingCourseApiItem) => void;
+  onToggleStatus: (course: DivingCourseApiItem) => void;
 }
 
 export default function DivingCoursesTable({
@@ -30,6 +39,8 @@ export default function DivingCoursesTable({
   onOpenImages,
   onOpenFacilities,
   onOpenReviews,
+  onOpenFaqs,
+  onToggleStatus,
 }: DivingCoursesTableProps) {
   if (isLoading) {
     return (
@@ -63,6 +74,7 @@ export default function DivingCoursesTable({
               <th className="py-3 px-4">Course</th>
               <th className="py-3 px-4">Price</th>
               <th className="py-3 px-4">Rating & Reviews</th>
+              <th className="py-3 px-4">Status</th>
               <th className="py-3 px-4">Facilities</th>
               <th className="py-3 px-4 text-right">Actions</th>
             </tr>
@@ -112,8 +124,17 @@ export default function DivingCoursesTable({
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-4 font-bold text-[#013E51] whitespace-nowrap">
-                    ${Number(course.price || 0).toLocaleString()} {course.currency || "USD"}
+                  <td className="py-3.5 px-4 whitespace-nowrap">
+                    <div className="font-bold text-[#013E51]">
+                      ${Number(getDivingCourseDisplayPrice(course)).toLocaleString()}{" "}
+                      {course.currency || "USD"}
+                    </div>
+                    {course.prices && course.prices.length > 0 && (
+                      <div className="text-[11px] text-gray-500 font-medium mt-0.5">
+                        {course.prices.length}{" "}
+                        {course.prices.length === 1 ? "item" : "items"}
+                      </div>
+                    )}
                   </td>
 
                   <td className="py-3.5 px-4 whitespace-nowrap">
@@ -131,6 +152,20 @@ export default function DivingCoursesTable({
                         ({course.reviewsCount || 0})
                       </span>
                     </button>
+                  </td>
+
+                  <td className="py-3.5 px-4 whitespace-nowrap">
+                    {course.isActive !== false ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">
+                        <FiCheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Active</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-gray-500 bg-gray-100 border border-gray-200">
+                        <FiXCircle className="w-3.5 h-3.5 text-gray-400" />
+                        <span>Inactive</span>
+                      </span>
+                    )}
                   </td>
 
                   <td className="py-3.5 px-4 whitespace-nowrap">
@@ -164,6 +199,14 @@ export default function DivingCoursesTable({
                       </button>
                       <button
                         type="button"
+                        onClick={() => onOpenFaqs(course)}
+                        title="Manage course FAQs"
+                        className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
+                      >
+                        <FiHelpCircle className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => onOpenFacilities(course)}
                         title="Reorder facilities"
                         className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
@@ -177,6 +220,22 @@ export default function DivingCoursesTable({
                         className="p-1.5 rounded-lg border border-gray-200 bg-white text-[#013E51] hover:bg-gray-50 transition cursor-pointer"
                       >
                         <FiEdit2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onToggleStatus(course)}
+                        title={
+                          course.isActive !== false
+                            ? "Deactivate course"
+                            : "Activate course"
+                        }
+                        className={`p-1.5 rounded-lg border transition cursor-pointer ${
+                          course.isActive !== false
+                            ? "border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100"
+                            : "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+                        }`}
+                      >
+                        <FiPower className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"

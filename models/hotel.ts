@@ -135,6 +135,7 @@ export interface HotelApiItem {
   images: HotelImageApiItem[];
   ratePlans: HotelRatePlanApiItem[];
   hotelViews?: HotelViewSimpleApiItem[];
+  isActive?: boolean;
 }
 
 export interface HotelMultiLangDetails {
@@ -157,6 +158,7 @@ export interface HotelsQueryParams {
   Search?: string;
   Rate?: number;
   FacilityId?: number;
+  IsActive?: boolean;
   Language?: BackendLanguageCode | string;
 }
 

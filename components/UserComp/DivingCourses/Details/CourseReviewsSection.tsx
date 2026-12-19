@@ -54,20 +54,15 @@ export default function CourseReviewsSection({
   const reviews = reviewsData?.data || [];
   const totalReviews = averageData?.totalReviews ?? reviewsData?.totalCount ?? 0;
   const avgRating =
-    averageData?.averageRating && averageData.averageRating > 0
+    totalReviews > 0 && averageData?.averageRating && averageData.averageRating > 0
       ? averageData.averageRating
-      : totalReviews > 0
-      ? 5
-      : 5;
+      : 0;
+  const filledStars = totalReviews > 0 ? Math.round(avgRating) : 0;
 
   // Distribution calculations
   const dist = averageData?.ratingDistribution || {};
   const getPercent = (star: number) => {
     if (!totalReviews) {
-      if (star === 5) return 86;
-      if (star === 4) return 10;
-      if (star === 3) return 3;
-      if (star === 2) return 1;
       return 0;
     }
     const count = (dist as Record<string, number>)[String(star)] ?? 0;
@@ -97,12 +92,18 @@ export default function CourseReviewsSection({
               {[1, 2, 3, 4, 5].map((star) => (
                 <FiStar
                   key={star}
-                  className="w-4 h-4 fill-[#E8B34A] text-[#E8B34A]"
+                  className={`w-4 h-4 ${
+                    star <= filledStars
+                      ? "fill-[#E8B34A] text-[#E8B34A]"
+                      : "text-slate-200"
+                  }`}
                 />
               ))}
             </div>
             <p className="font-[family-name:var(--font-lato)] text-xs text-[#013E51]/60 mt-1.5">
-              {t.basedOn.replace("{count}", String(totalReviews || "2,400+"))}
+              {totalReviews > 0
+                ? t.basedOn.replace("{count}", String(totalReviews))
+                : t.basedOn.replace("{count}", "0")}
             </p>
           </div>
 

@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
+  activateDivingCourse,
   createDivingCourse,
+  deactivateDivingCourse,
   deleteDivingCourse,
   getDivingCourseById,
   getDivingCourseAllLanguages,
@@ -90,6 +92,40 @@ export function useDeleteDivingCourseMutation() {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data
           ?.message || "Failed to delete diving course";
+      toast.error(msg);
+    },
+  });
+}
+
+export function useActivateDivingCourseMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => activateDivingCourse(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [DIVING_COURSES_QUERY_KEY] });
+      toast.success("Diving course activated");
+    },
+    onError: (err: unknown) => {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || "Failed to activate diving course";
+      toast.error(msg);
+    },
+  });
+}
+
+export function useDeactivateDivingCourseMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deactivateDivingCourse(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [DIVING_COURSES_QUERY_KEY] });
+      toast.success("Diving course deactivated");
+    },
+    onError: (err: unknown) => {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || "Failed to deactivate diving course";
       toast.error(msg);
     },
   });

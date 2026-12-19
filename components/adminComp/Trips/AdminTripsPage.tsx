@@ -12,6 +12,7 @@ import {
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
+import DomainFaqsDrawer from "@/components/adminComp/Faq/DomainFaqsDrawer";
 import TripsFiltersBar from "./TripsFiltersBar";
 import TripsTable from "./TripsTable";
 import TripFormDrawer from "./TripFormDrawer";
@@ -38,6 +39,10 @@ export default function AdminTripsPage() {
     trip: TripApiItem | null;
   }>({ isOpen: false, trip: null });
   const [servicesDrawer, setServicesDrawer] = useState<{
+    isOpen: boolean;
+    trip: TripApiItem | null;
+  }>({ isOpen: false, trip: null });
+  const [faqsDrawer, setFaqsDrawer] = useState<{
     isOpen: boolean;
     trip: TripApiItem | null;
   }>({ isOpen: false, trip: null });
@@ -132,6 +137,7 @@ export default function AdminTripsPage() {
   const handleEdit = (item: TripApiItem) => setFormDrawer({ isOpen: true, mode: "edit", item });
   const handleManageImages = (item: TripApiItem) => setImagesDrawer({ isOpen: true, trip: item });
   const handleManageServices = (item: TripApiItem) => setServicesDrawer({ isOpen: true, trip: item });
+  const handleManageFaqs = (item: TripApiItem) => setFaqsDrawer({ isOpen: true, trip: item });
   const handleManagePrivateTransfers = (item: TripApiItem) =>
     setPrivateTransfersDrawer({ isOpen: true, trip: item });
   const handleToggleStatusPrompt = (item: TripApiItem) => setStatusModal({ isOpen: true, item });
@@ -209,6 +215,7 @@ export default function AdminTripsPage() {
           onEdit={handleEdit}
           onManageImages={handleManageImages}
           onManageServices={handleManageServices}
+          onManageFaqs={handleManageFaqs}
           onManagePrivateTransfers={handleManagePrivateTransfers}
           onToggleStatus={handleToggleStatusPrompt}
         />
@@ -238,6 +245,15 @@ export default function AdminTripsPage() {
             servicesDrawer.trip
           }
           onClose={() => setServicesDrawer({ isOpen: false, trip: null })}
+        />
+
+        <DomainFaqsDrawer
+          isOpen={faqsDrawer.isOpen}
+          target={faqsDrawer.trip ? { domain: "trips", tripId: faqsDrawer.trip.id } : null}
+          eyebrow="Excursion FAQs"
+          title={faqsDrawer.trip ? `FAQs: ${faqsDrawer.trip.name}` : "Trip FAQs"}
+          subtitle="Manage multilingual FAQs displayed on this excursion's detail page."
+          onClose={() => setFaqsDrawer({ isOpen: false, trip: null })}
         />
 
         <TripPrivateTransfersDrawer

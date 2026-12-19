@@ -24,7 +24,7 @@ export default function AccommodationSection() {
     data: hotels,
     isLoading,
     isError,
-  } = useHotelsQuery({ Language: backendLanguage });
+  } = useHotelsQuery({ Language: backendLanguage, IsActive: true });
 
   // Show only first 3 hotels for homepage
   const displayHotels = useMemo(() => {

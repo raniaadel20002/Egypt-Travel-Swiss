@@ -11,6 +11,7 @@ import HotelDetailHeroCard from "./HotelDetailHeroCard";
 import HotelAboutSection from "./HotelAboutSection";
 import HotelFacilitiesGrid from "./HotelFacilitiesGrid";
 import HotelBookingEngine from "./HotelBookingEngine";
+import DomainFaqSection from "@/components/UserComp/Common/DomainFaqSection";
 
 interface AccommodationDetailPageProps {
   slug: string;
@@ -51,7 +52,7 @@ export default function AccommodationDetailPage({
     isError,
   } = useHotelByIdQuery(hotelId, locale.toUpperCase(), true, Boolean(hotelId));
 
-  const { data: allHotels } = useHotelsQuery();
+  const { data: allHotels } = useHotelsQuery({ IsActive: true });
   const otherHotels = (allHotels || [])
     .filter((h) => h.id !== hotelId)
     .slice(0, 3);
@@ -125,6 +126,9 @@ export default function AccommodationDetailPage({
         >
           <HotelBookingEngine hotel={hotel} />
         </motion.div>
+
+        {/* Hotel-Specific FAQs */}
+        <DomainFaqSection target={{ domain: "hotels", hotelId: hotel.id }} />
 
         {/* Other Recommended Accommodations */}
         {otherHotels.length > 0 && (

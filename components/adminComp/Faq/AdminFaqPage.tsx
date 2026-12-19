@@ -10,11 +10,13 @@ import {
   FiAlertCircle,
   FiChevronRight,
   FiChevronLeft,
+  FiSend,
 } from "react-icons/fi";
 import { toast } from "sonner";
 import AdminShell from "@/components/adminComp/Common/AdminShell";
 import ConfirmDeleteDialog from "@/components/adminComp/Common/ConfirmDeleteDialog";
 import FaqSidebarForm from "./FaqSidebarForm";
+import DomainFaqsDrawer from "./DomainFaqsDrawer";
 import { useFaqList, useDeleteQuestion } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
 
@@ -25,6 +27,7 @@ export default function AdminFaqPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<QuestionItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<QuestionItem | null>(null);
+  const [isFlightsFaqOpen, setIsFlightsFaqOpen] = useState(false);
 
   const { data, isLoading, isError } = useFaqList({
     PageNumber: page,
@@ -70,14 +73,24 @@ export default function AdminFaqPage() {
         title="FAQ & Traveler Questions"
         subtitle="Manage visitor questions and multilingual answers in a full-height side panel."
         action={
-          <button
-            type="button"
-            onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
-          >
-            <FiPlus className="w-4 h-4 text-[#E8B34A]" />
-            <span>Add Question</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsFlightsFaqOpen(true)}
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#013E51] border border-[#013E51]/20 px-4 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-xs cursor-pointer"
+            >
+              <FiSend className="w-4 h-4 text-[#E8B34A]" />
+              <span>Flights FAQs</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenAdd}
+              className="inline-flex items-center gap-2 bg-[#013E51] hover:bg-[#025670] text-white px-5 py-2.5 rounded-xl font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-wider transition shadow-sm cursor-pointer"
+            >
+              <FiPlus className="w-4 h-4 text-[#E8B34A]" />
+              <span>Add Question</span>
+            </button>
+          </div>
         }
       >
         <div className="space-y-4">
@@ -224,6 +237,15 @@ export default function AdminFaqPage() {
         isOpen={isSidebarOpen}
         editTarget={editTarget}
         onClose={handleCloseSidebar}
+      />
+
+      <DomainFaqsDrawer
+        isOpen={isFlightsFaqOpen}
+        target={{ domain: "flights" }}
+        eyebrow="Flights Help & Info"
+        title="Flights FAQs"
+        subtitle="Manage multilingual FAQs displayed on the public Flights page."
+        onClose={() => setIsFlightsFaqOpen(false)}
       />
 
       <ConfirmDeleteDialog

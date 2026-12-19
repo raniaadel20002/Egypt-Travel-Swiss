@@ -2,7 +2,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  activateHotel,
   createHotel,
+  deactivateHotel,
   deleteHotel,
   getHotelAllLanguages,
   getHotelById,
@@ -149,6 +151,26 @@ export function useDeleteHotelMutation() {
         queryKey: HOTELS_QUERY_KEYS.all,
         refetchType: "active",
       });
+    },
+  });
+}
+
+export function useActivateHotelMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => activateHotel(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: HOTELS_QUERY_KEYS.all });
+    },
+  });
+}
+
+export function useDeactivateHotelMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => deactivateHotel(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: HOTELS_QUERY_KEYS.all });
     },
   });
 }

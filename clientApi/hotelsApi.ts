@@ -28,6 +28,7 @@ export async function getHotels(
     if (params?.Search) queryParams.Search = params.Search;
     if (params?.Rate) queryParams.Rate = params.Rate;
     if (params?.FacilityId) queryParams.FacilityId = params.FacilityId;
+    if (params?.IsActive !== undefined) queryParams.IsActive = params.IsActive;
     if (params?.Language) queryParams.Language = params.Language;
 
     const headers: Record<string, string> = {};
@@ -219,6 +220,14 @@ export async function updateHotel(
 
 export async function deleteHotel(id: number): Promise<void> {
   await apiClient.delete<ApiResponse<string>>(`/api/Hotels/${id}`);
+}
+
+export async function activateHotel(id: number): Promise<void> {
+  await apiClient.patch<ApiResponse<string>>(`/api/Hotels/${id}/activate`);
+}
+
+export async function deactivateHotel(id: number): Promise<void> {
+  await apiClient.patch<ApiResponse<string>>(`/api/Hotels/${id}/deactivate`);
 }
 
 export async function reorderHotelFacilities(

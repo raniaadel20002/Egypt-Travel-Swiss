@@ -84,8 +84,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [tripItems, blogItems, hotelItems, divingCourseItems] = await Promise.all([
     fetchItems("/api/Trips?PageNumber=1&PageSize=100"),
     fetchItems("/api/Blogs?PageNumber=1&PageSize=100"),
-    fetchItems("/api/Hotels?PageNumber=1&PageSize=100"),
-    fetchItems("/api/DivingCourses?pageNumber=1&pageSize=100", true),
+    fetchItems("/api/Hotels?PageNumber=1&PageSize=100&IsActive=true"),
+    fetchItems("/api/DivingCourses?pageNumber=1&pageSize=100&isActive=true", true),
   ]);
 
   const dynamicGroups = [

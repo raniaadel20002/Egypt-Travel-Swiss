@@ -26,6 +26,7 @@ export default function DivingCoursesPage() {
     useDivingCoursesQuery({
       pageNumber: 1,
       pageSize: 50,
+      isActive: true,
       language: backendLanguage,
     });
 

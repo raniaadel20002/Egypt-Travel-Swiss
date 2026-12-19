@@ -26,6 +26,7 @@ export async function getDivingCourses(
   const queryParams: Record<string, unknown> = {};
   if (params?.pageNumber) queryParams.pageNumber = params.pageNumber;
   if (params?.pageSize) queryParams.pageSize = params.pageSize;
+  if (params?.isActive !== undefined) queryParams.isActive = params.isActive;
 
   const requestHeaders: Record<string, string> = {};
   const resolvedLang = params?.language
@@ -113,6 +114,11 @@ export async function getDivingCourseAllLanguages(
     id: base.id,
     price: base.price,
     currency: base.currency,
+    prices: (base.prices || []).map((p) => ({
+      id: p.id,
+      key: p.key || "",
+      amount: Number(p.amount) || 0,
+    })),
     name: {
       en: langMap.en?.name || "",
       fr: langMap.fr?.name || "",
@@ -155,6 +161,14 @@ export async function updateDivingCourse(
 
 export async function deleteDivingCourse(id: string): Promise<void> {
   await apiClient.delete(`/api/DivingCourses/${id}`);
+}
+
+export async function activateDivingCourse(id: string): Promise<void> {
+  await apiClient.patch(`/api/DivingCourses/${id}/activate`);
+}
+
+export async function deactivateDivingCourse(id: string): Promise<void> {
+  await apiClient.patch(`/api/DivingCourses/${id}/deactivate`);
 }
 
 export async function reorderDivingCourseFacilities(
