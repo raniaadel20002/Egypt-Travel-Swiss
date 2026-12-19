@@ -26,9 +26,8 @@ export function getActiveLanguage(): string {
     const segments = window.location.pathname.split("/").filter(Boolean);
     if (segments.length > 0) {
       const first = segments[0].toLowerCase();
-      if (["en", "fr", "ru", "ro", "it"].includes(first)) {
-        return first.toUpperCase();
-      }
+      if (first === "de") return "RO";
+      if (first === "en") return "EN";
     }
   }
 

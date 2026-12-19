@@ -118,7 +118,7 @@ export default function AdminDestinationsPage() {
     <AdminShell
       eyebrow="Tours & Content"
       title="Destination Management"
-      subtitle="Configure Egyptian tourist hubs, featured cities, and regional guides across all 5 languages."
+      subtitle="Configure Egyptian tourist hubs, featured cities, and regional guides in English and German."
       action={
         <button
           type="button"

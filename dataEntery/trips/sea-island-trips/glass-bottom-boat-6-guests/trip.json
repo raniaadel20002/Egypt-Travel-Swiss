@@ -1,0 +1,112 @@
+{
+  "slug": "glass-bottom-boat-6-guests",
+  "destinationId": 2,
+  "tripTypeId": 2,
+  "category": 0,
+  "durationValue": 2,
+  "durationType": 0,
+  "timeFrom": "10:00:00",
+  "adultPrice": 30,
+  "childPrice": 20,
+  "infPrice": 0,
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "name": {
+    "en": "Glass Bottom Boat (Up to 6 Guests)",
+    "ro": "Glasbodenboot (bis zu 6 Gäste)",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "description": {
+    "en": "Discover Hurghada's underwater coral reefs without getting wet on a 2-hour glass bottom boat tour (up to 6 guests). Sit comfortably in the panoramic underwater viewing cabin below the waterline as the boat glides over vibrant Red Sea coral gardens and reef fish — ideal for families, young children, and non-swimmers.",
+    "ro": "Entdecken Sie die Korallenriffe vor Hurghada trockenen Fußes auf einer 2-stündigen Fahrt im Glasbodenboot (bis zu 6 Gäste). Nehmen Sie in der Panoramakabine unter der Wasseroberfläche Platz und beobachten Sie farbenfrohe Korallengärten und Rifffische des Roten Meeres – ideal für Familien, Kinder und Nichtschwimmer.",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "highlights": [
+    {
+      "en": "2-hour coral reef viewing cruise (up to 6 guests)",
+      "ro": "2-stündige Riffbeobachtungstour (bis zu 6 Gäste)",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Large panoramic underwater glass windows below deck",
+      "ro": "Große Unterwasser-Panoramascheiben unter Deck",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Perfect for children, seniors & non-swimmers",
+      "ro": "Perfekt für Kinder, Senioren & Nichtschwimmer",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "includes": [
+    {
+      "en": "2-hour glass bottom boat excursion",
+      "ro": "2-stündiger Ausflug mit dem Glasbodenboot",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Round-trip hotel transfer in central Hurghada",
+      "ro": "Hin- und Rücktransfer ab Hotels in Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Transfer surcharge outside central Hurghada",
+      "ro": "Transferzuschlag außerhalb von Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Drinks, photos & personal expenses",
+      "ro": "Getränke, Fotos & persönliche Ausgaben",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Camera or smartphone for underwater window photos",
+      "ro": "Kamera oder Smartphone für Fotos durch die Panoramafenster",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Sunglasses, sun hat & sunscreen",
+      "ro": "Sonnenbrille, Sonnenhut & Sonnencreme",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "imageFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+  ]
+}

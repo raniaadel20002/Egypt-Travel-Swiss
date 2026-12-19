@@ -27,10 +27,10 @@ export function normalizeTranslation(
   const en = trans.en.trim();
   return {
     en,
-    fr: trans.fr?.trim() || en,
-    ru: trans.ru?.trim() || en,
-    ro: trans.ro?.trim() || en,
-    it: trans.it?.trim() || en,
+    fr: "",
+    ru: "",
+    ro: trans.ro?.trim() || "",
+    it: "",
   };
 }
 

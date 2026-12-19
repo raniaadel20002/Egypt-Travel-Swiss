@@ -1,0 +1,105 @@
+{
+  "uploadedAt": "2026-12-19T20:18:45.210Z",
+  "trips": [
+    {
+      "slug": "orange-bay-boat-trip-snorkeling",
+      "id": 4,
+      "en": "Orange Bay Boat Trip & Snorkeling",
+      "de": "Orange Bay Bootsausflug & Schnorcheln",
+      "adultPrice": 40,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 1
+    },
+    {
+      "slug": "paradise-island-boat-trip",
+      "id": 5,
+      "en": "Paradise Island Boat Trip",
+      "de": "Paradise Island Bootsausflug",
+      "adultPrice": 40,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 5
+    },
+    {
+      "slug": "hula-hula-island",
+      "id": 6,
+      "en": "Hula Hula Island",
+      "de": "Hula Hula Insel Ausflug",
+      "adultPrice": 40,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 9
+    },
+    {
+      "slug": "mahmya-island-speedboat",
+      "id": 7,
+      "en": "Mahmya Island Speedboat",
+      "de": "Mahmya Insel mit dem Schnellboot",
+      "adultPrice": 70,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 13
+    },
+    {
+      "slug": "mahmya-island-transfers-entry",
+      "id": 8,
+      "en": "Mahmya Island — Transfers & Entry",
+      "de": "Mahmya Insel — Transfer & Eintritt",
+      "adultPrice": 60,
+      "childPrice": 30,
+      "imagesCount": 4,
+      "primaryImageId": 17
+    },
+    {
+      "slug": "mahmya-island-lunch",
+      "id": 9,
+      "en": "Mahmya Island — Lunch Package",
+      "de": "Mahmya Insel — inkl. Mittagessen",
+      "adultPrice": 80,
+      "childPrice": 40,
+      "imagesCount": 4,
+      "primaryImageId": 21
+    },
+    {
+      "slug": "mahmya-island-lunch-snorkeling",
+      "id": 10,
+      "en": "Mahmya Island — Lunch & Snorkeling",
+      "de": "Mahmya Insel — Mittagessen & Schnorcheln",
+      "adultPrice": 105,
+      "childPrice": 60,
+      "imagesCount": 4,
+      "primaryImageId": 25
+    },
+    {
+      "slug": "private-speedboat-6-guests",
+      "id": 11,
+      "en": "Private Speedboat (Up to 6 Guests)",
+      "de": "Privates Schnellboot (bis zu 6 Gäste)",
+      "adultPrice": 190,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 29
+    },
+    {
+      "slug": "glass-bottom-boat-6-guests",
+      "id": 12,
+      "en": "Glass Bottom Boat (Up to 6 Guests)",
+      "de": "Glasbodenboot (bis zu 6 Gäste)",
+      "adultPrice": 30,
+      "childPrice": 20,
+      "imagesCount": 4,
+      "primaryImageId": 33
+    },
+    {
+      "slug": "parasailing",
+      "id": 13,
+      "en": "Parasailing in Hurghada",
+      "de": "Parasailing in Hurghada",
+      "adultPrice": 45,
+      "childPrice": 0,
+      "imagesCount": 4,
+      "primaryImageId": 37
+    }
+  ]
+}

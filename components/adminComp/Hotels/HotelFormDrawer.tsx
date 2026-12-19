@@ -151,24 +151,24 @@ export default function HotelFormDrawer({
     const payload: CreateHotelPayload = {
       name: {
         en: name.en.trim(),
-        fr: (name.fr || name.en).trim(),
-        ru: (name.ru || name.en).trim(),
-        ro: (name.ro || name.en).trim(),
-        it: (name.it || name.en).trim(),
+        fr: "",
+        ru: "",
+        ro: (name.ro || "").trim(),
+        it: "",
       },
       location: {
         en: location.en.trim(),
-        fr: (location.fr || location.en).trim(),
-        ru: (location.ru || location.en).trim(),
-        ro: (location.ro || location.en).trim(),
-        it: (location.it || location.en).trim(),
+        fr: "",
+        ru: "",
+        ro: (location.ro || "").trim(),
+        it: "",
       },
       description: {
         en: description.en.trim(),
-        fr: (description.fr || description.en).trim(),
-        ru: (description.ru || description.en).trim(),
-        ro: (description.ro || description.en).trim(),
-        it: (description.it || description.en).trim(),
+        fr: "",
+        ru: "",
+        ro: (description.ro || "").trim(),
+        it: "",
       },
       rate: Number(rate) || 5,
       facilities: facilities.map((fac, idx) => ({
@@ -177,17 +177,17 @@ export default function HotelFormDrawer({
         order: fac.order || idx + 1,
         name: {
           en: fac.name.en.trim(),
-          fr: (fac.name.fr || fac.name.en).trim(),
-          ru: (fac.name.ru || fac.name.en).trim(),
-          ro: (fac.name.ro || fac.name.en).trim(),
-          it: (fac.name.it || fac.name.en).trim(),
+          fr: "",
+          ru: "",
+          ro: (fac.name.ro || "").trim(),
+          it: "",
         },
         values: fac.values.map((v) => ({
           en: v.en.trim(),
-          fr: (v.fr || v.en).trim(),
-          ru: (v.ru || v.en).trim(),
-          ro: (v.ro || v.en).trim(),
-          it: (v.it || v.en).trim(),
+          fr: "",
+          ru: "",
+          ro: (v.ro || "").trim(),
+          it: "",
         })),
       })),
     };
@@ -260,7 +260,7 @@ export default function HotelFormDrawer({
       {isLoadingDetails ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
           <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
-          <span>Loading hotel details across 5 languages...</span>
+          <span>Loading hotel details (EN / DE)...</span>
         </div>
       ) : (
         <form

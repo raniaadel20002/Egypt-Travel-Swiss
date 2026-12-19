@@ -3,6 +3,7 @@ export type BackendLanguageCode = "EN" | "FR" | "RU" | "RO" | "IT";
 export interface LanguageOption {
   code: BackendLanguageCode;
   formKey: "En" | "Fr" | "Ru" | "Ro" | "It";
+  displayCode: "EN" | "DE" | "FR" | "RU" | "IT";
   label: string;
   flagCode: string;
   flagPath: string;
@@ -13,6 +14,7 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
   {
     code: "EN",
     formKey: "En",
+    displayCode: "EN",
     label: "English (EN)",
     flagCode: "gb",
     flagPath: "/flags/gb.svg",
@@ -21,6 +23,7 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
   {
     code: "FR",
     formKey: "Fr",
+    displayCode: "FR",
     label: "French (FR)",
     flagCode: "fr",
     flagPath: "/flags/fr.svg",
@@ -29,6 +32,7 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
   {
     code: "RU",
     formKey: "Ru",
+    displayCode: "RU",
     label: "Russian (RU)",
     flagCode: "ru",
     flagPath: "/flags/ru.svg",
@@ -37,19 +41,27 @@ export const TRIP_TYPE_LANGUAGES: LanguageOption[] = [
   {
     code: "RO",
     formKey: "Ro",
-    label: "Romanian (RO)",
-    flagCode: "ro",
-    flagPath: "/flags/ro.svg",
-    countryName: "Romania",
+    displayCode: "DE",
+    label: "German (DE)",
+    flagCode: "de",
+    flagPath: "/flags/de.svg",
+    countryName: "Germany",
   },
   {
     code: "IT",
     formKey: "It",
+    displayCode: "IT",
     label: "Italian (IT)",
     flagCode: "it",
     flagPath: "/flags/it.svg",
     countryName: "Italy",
   },
+];
+
+// Admin UI displays EN and DE only; DE maps transparently to backend RO/ro/Ro slot.
+export const ADMIN_VISIBLE_LANGUAGES: LanguageOption[] = [
+  TRIP_TYPE_LANGUAGES[0],
+  TRIP_TYPE_LANGUAGES[3],
 ];
 
 export interface TripTypeItem {

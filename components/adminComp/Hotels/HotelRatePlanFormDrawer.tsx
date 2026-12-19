@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
 import { toast } from "sonner";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import {
   createEmptyRatePlanTranslation,
   RatePlanTranslationInput,
@@ -109,18 +109,18 @@ export default function HotelRatePlanFormDrawer({
 
     const payloadName: RatePlanTranslationInput = {
       en: name.en.trim(),
-      fr: name.fr.trim() || name.en.trim(),
-      ru: name.ru.trim() || name.en.trim(),
-      ro: name.ro.trim() || name.en.trim(),
-      it: name.it.trim() || name.en.trim(),
+      fr: "",
+      ru: "",
+      ro: name.ro.trim(),
+      it: "",
     };
 
     const payloadDesc: RatePlanTranslationInput = {
       en: description.en.trim(),
-      fr: description.fr.trim() || description.en.trim(),
-      ru: description.ru.trim() || description.en.trim(),
-      ro: description.ro.trim() || description.en.trim(),
-      it: description.it.trim() || description.en.trim(),
+      fr: "",
+      ru: "",
+      ro: description.ro.trim(),
+      it: "",
     };
 
     try {
@@ -152,17 +152,17 @@ export default function HotelRatePlanFormDrawer({
       onClose={onClose}
       eyebrow={hotelName}
       title={isEdit ? "Edit Rate Plan" : "Create New Rate Plan"}
-      subtitle="Define board type, inclusions, and room package details across all 5 languages."
+      subtitle="Define board type, inclusions, and room package details in English and German."
       widthClassName="max-w-lg sm:max-w-xl"
     >
       <form onSubmit={handleSubmit} className="space-y-6 pb-6">
         <div className="space-y-4">
           <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-            Rate Plan Name &amp; Description Across Languages
+            Rate Plan Name &amp; Description (EN / DE)
           </label>
 
           <div className="space-y-4">
-            {TRIP_TYPE_LANGUAGES.map((lang) => {
+            {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
               const key = lang.code.toLowerCase() as keyof RatePlanTranslationInput;
               const isEn = lang.code === "EN";
 
@@ -176,9 +176,9 @@ export default function HotelRatePlanFormDrawer({
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
-                      <LanguageFlag code={lang.code} size="sm" />
+                      <LanguageFlag code={lang.flagCode} size="sm" />
                       <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
-                        {lang.code}
+                        {lang.displayCode}
                       </span>
                       <span>{lang.label}</span>
                       {isEn && <span>*</span>}
@@ -192,21 +192,21 @@ export default function HotelRatePlanFormDrawer({
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold text-gray-600 block">
-                      Plan Name ({lang.code}) {isEn ? "*" : ""}
+                      Plan Name ({lang.displayCode}) {isEn ? "*" : ""}
                     </label>
                     <input
                       type="text"
                       required={isEn}
                       value={name[key] || ""}
                       onChange={(e) => handleNameChange(key, e.target.value)}
-                      placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast (${lang.code})...`}
+                      placeholder={`e.g. Deluxe Sea View Room - Bed & Breakfast (${lang.displayCode})...`}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold text-[#013E51] block">
-                      Detailed Description ({lang.code}){" "}
+                      Detailed Description ({lang.displayCode}){" "}
                       {isEn && <span className="text-red-500">*</span>}
                     </label>
                     <textarea

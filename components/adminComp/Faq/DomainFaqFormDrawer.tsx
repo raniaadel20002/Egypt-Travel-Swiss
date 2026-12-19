@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
 import { toast } from "sonner";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import {
   createEmptyDomainFaqTranslation,
   DomainFaqTarget,
@@ -96,18 +96,18 @@ export default function DomainFaqFormDrawer({
 
     const payloadQuestion: DomainFaqTranslationInput = {
       en: question.en.trim(),
-      fr: question.fr.trim() || question.en.trim(),
-      ru: question.ru.trim() || question.en.trim(),
-      ro: question.ro.trim() || question.en.trim(),
-      it: question.it.trim() || question.en.trim(),
+      fr: "",
+      ru: "",
+      ro: question.ro.trim(),
+      it: "",
     };
 
     const payloadAnswer: DomainFaqTranslationInput = {
       en: answer.en.trim(),
-      fr: answer.fr.trim() || answer.en.trim(),
-      ru: answer.ru.trim() || answer.en.trim(),
-      ro: answer.ro.trim() || answer.en.trim(),
-      it: answer.it.trim() || answer.en.trim(),
+      fr: "",
+      ru: "",
+      ro: answer.ro.trim(),
+      it: "",
     };
 
     try {
@@ -137,12 +137,12 @@ export default function DomainFaqFormDrawer({
       onClose={onClose}
       eyebrow={contextTitle}
       title={isEdit ? "Edit FAQ" : "Create New FAQ"}
-      subtitle="Provide the question and answer across all 5 languages (non-English fields fall back to English)."
+      subtitle="Provide the question and answer in English and German (German falls back to English if blank)."
       widthClassName="max-w-lg sm:max-w-xl"
     >
       <form onSubmit={handleSubmit} className="space-y-6 pb-6">
         <div className="space-y-4">
-          {TRIP_TYPE_LANGUAGES.map((lang) => {
+          {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
             const key = lang.code.toLowerCase() as keyof DomainFaqTranslationInput;
             const isEn = lang.code === "EN";
 
@@ -157,9 +157,9 @@ export default function DomainFaqFormDrawer({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
-                    <LanguageFlag code={lang.code} size="sm" />
+                    <LanguageFlag code={lang.flagCode} size="sm" />
                     <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
-                      {lang.code}
+                      {lang.displayCode}
                     </span>
                     <span>{lang.label}</span>
                     {isEn && <span>*</span>}
@@ -173,7 +173,7 @@ export default function DomainFaqFormDrawer({
 
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-bold text-gray-600 block">
-                    Question ({lang.code}) {isEn ? "*" : ""}
+                    Question ({lang.displayCode}) {isEn ? "*" : ""}
                   </label>
                   <input
                     type="text"
@@ -189,7 +189,7 @@ export default function DomainFaqFormDrawer({
 
                 <div className="space-y-1.5">
                   <label className="text-[11px] font-bold text-[#013E51] block">
-                    Answer ({lang.code}) {isEn && <span className="text-red-500">*</span>}
+                    Answer ({lang.displayCode}) {isEn && <span className="text-red-500">*</span>}
                   </label>
                   <textarea
                     rows={3}

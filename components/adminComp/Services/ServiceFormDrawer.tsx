@@ -122,17 +122,17 @@ export default function ServiceFormDrawer({
     const payload: CreateServicePayload = {
       name: {
         en: name.en.trim(),
-        fr: (name.fr || name.en).trim(),
-        ru: (name.ru || name.en).trim(),
-        ro: (name.ro || name.en).trim(),
-        it: (name.it || name.en).trim(),
+        fr: "",
+        ru: "",
+        ro: (name.ro || "").trim(),
+        it: "",
       },
       description: {
         en: description.en.trim(),
-        fr: (description.fr || description.en).trim(),
-        ru: (description.ru || description.en).trim(),
-        ro: (description.ro || description.en).trim(),
-        it: (description.it || description.en).trim(),
+        fr: "",
+        ru: "",
+        ro: (description.ro || "").trim(),
+        it: "",
       },
       adultPrice: Number(adultPrice) || 0,
       childPrice: Number(childPrice) || 0,
@@ -217,7 +217,7 @@ export default function ServiceFormDrawer({
       {isLoadingDetails ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
           <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
-          <span>Loading service details across 5 languages...</span>
+          <span>Loading service details (EN / DE)...</span>
         </div>
       ) : (
         <form

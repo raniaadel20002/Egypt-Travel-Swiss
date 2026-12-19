@@ -5,7 +5,7 @@ import {
   HotelFacilityPayload,
   HotelTranslationInput,
 } from "@/models/hotel";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import HotelFacilityIcon from "./HotelFacilityIcon";
 import IconPickerField from "@/components/adminComp/Common/IconPickerField";
@@ -111,22 +111,22 @@ export default function HotelFacilityCard({
         </div>
       </div>
 
-      {/* Facility Name (5 languages) */}
+      {/* Facility Name (EN / DE) */}
       <div className="space-y-2">
         <label className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
-          Facility Name (EN required, others fallback to EN)
+          Facility Name (EN required, DE falls back to EN)
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {TRIP_TYPE_LANGUAGES.map((lang) => {
+          {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
             const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
             const isEn = lang.code === "EN";
 
             return (
               <div key={lang.code} className="space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <LanguageFlag code={lang.code} size="xs" />
+                  <LanguageFlag code={lang.flagCode} size="xs" />
                   <span className="text-[10px] font-bold text-gray-600">
-                    {lang.code} {isEn ? "*" : ""}
+                    {lang.displayCode} {isEn ? "*" : ""}
                   </span>
                 </div>
                 <input
@@ -134,7 +134,7 @@ export default function HotelFacilityCard({
                   required={isEn}
                   value={facility.name[key] || ""}
                   onChange={(e) => handleNameChange(key, e.target.value)}
-                  placeholder={`Facility name in ${lang.code}...`}
+                  placeholder={`Facility name in ${lang.displayCode}...`}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                 />
               </div>
@@ -192,16 +192,16 @@ export default function HotelFacilityCard({
                   className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-[#FAF7F2]/40 text-xs text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                 />
 
-                {/* Other 4 languages */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {TRIP_TYPE_LANGUAGES.filter((l) => l.code !== "EN").map(
+                {/* German translation */}
+                <div className="grid grid-cols-1 gap-1.5">
+                  {ADMIN_VISIBLE_LANGUAGES.filter((l) => l.code !== "EN").map(
                     (lang) => {
                       const k =
                         lang.code.toLowerCase() as keyof HotelTranslationInput;
                       return (
                         <div key={lang.code} className="space-y-0.5">
                           <span className="text-[9px] font-bold text-gray-400 uppercase">
-                            {lang.code}
+                            {lang.displayCode}
                           </span>
                           <input
                             type="text"
@@ -209,7 +209,7 @@ export default function HotelFacilityCard({
                             onChange={(e) =>
                               handleValueChange(vIdx, k, e.target.value)
                             }
-                            placeholder={lang.code}
+                            placeholder={lang.displayCode}
                             className="w-full px-2 py-1 rounded-md border border-gray-200 bg-white text-[11px] text-[#013E51] placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                           />
                         </div>

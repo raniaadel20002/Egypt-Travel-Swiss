@@ -79,10 +79,10 @@ export default function CountryTransferFormDrawer({
     }
     setNames((prev) => ({
       en: enVal,
-      fr: prev.fr?.trim() || enVal,
-      ru: prev.ru?.trim() || enVal,
+      fr: "",
+      ru: "",
       ro: prev.ro?.trim() || enVal,
-      it: prev.it?.trim() || enVal,
+      it: "",
     }));
     toast.success("Filled empty languages from English.");
   };
@@ -104,10 +104,10 @@ export default function CountryTransferFormDrawer({
 
     const cleanedNames: CountryTransferLocalizedName = {
       en: enVal,
-      fr: names.fr?.trim() || enVal,
-      ru: names.ru?.trim() || enVal,
-      ro: names.ro?.trim() || enVal,
-      it: names.it?.trim() || enVal,
+      fr: "",
+      ru: "",
+      ro: names.ro?.trim() || "",
+      it: "",
     };
 
     if (isEdit && item) {
@@ -190,7 +190,7 @@ export default function CountryTransferFormDrawer({
                 <div className="flex items-center justify-between">
                   <div>
                     <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
-                      Country Name (5 Languages)
+                      Country Name (EN / DE)
                     </label>
                     <span className="text-[11px] text-[#888888]">
                       English is required; others auto-fallback to English.

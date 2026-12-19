@@ -17,6 +17,7 @@ import {
   TransferPreviewPayload,
 } from "@/models/transferBooking";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 
 function getTomorrowDateString(): string {
   const tomorrow = new Date();
@@ -28,11 +29,12 @@ export function useTransferPageForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { locale } = useLocale();
+  const apiLanguage = localeToBackendLanguage(locale);
 
-  const { data: fromLocationsRes } = useTransferLocationsQuery("from", { language: locale });
-  const { data: toLocationsRes } = useTransferLocationsQuery("to", { language: locale });
-  const { data: countries = [] } = useCountryTransfersQuery({ language: locale });
-  const { data: vehiclesRes } = useVehicleTypeTransfersQuery({ language: locale });
+  const { data: fromLocationsRes } = useTransferLocationsQuery("from", { language: apiLanguage });
+  const { data: toLocationsRes } = useTransferLocationsQuery("to", { language: apiLanguage });
+  const { data: countries = [] } = useCountryTransfersQuery({ language: apiLanguage });
+  const { data: vehiclesRes } = useVehicleTypeTransfersQuery({ language: apiLanguage });
   const createBookingMutation = useCreateTransferBookingMutation();
 
   const fromLocations = useMemo(() => fromLocationsRes?.data || [], [fromLocationsRes]);

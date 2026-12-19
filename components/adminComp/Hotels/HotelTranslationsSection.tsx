@@ -1,6 +1,6 @@
 "use client";
 
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import { HotelTranslationInput } from "@/models/hotel";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 
@@ -31,16 +31,15 @@ export default function HotelTranslationsSection({
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div>
         <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-          Hotel Name, Location & Description Across 5 Languages
+          Hotel Name, Location & Description (EN / DE)
         </label>
         <p className="text-[11px] text-[#888888] mt-0.5">
-          All languages appear simultaneously with country flags. English is
-          required; other languages auto-fallback to English if left blank.
+          English is required; German auto-falls back to English if left blank.
         </p>
       </div>
 
       <div className="space-y-4">
-        {TRIP_TYPE_LANGUAGES.map((lang) => {
+        {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
           const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
           const isEn = lang.code === "EN";
 
@@ -55,9 +54,9 @@ export default function HotelTranslationsSection({
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
-                  <LanguageFlag code={lang.code} size="sm" />
+                  <LanguageFlag code={lang.flagCode} size="sm" />
                   <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
-                    {lang.code}
+                    {lang.displayCode}
                   </span>
                   <span>{lang.label}</span>
                   {isEn && <span>*</span>}
@@ -72,9 +71,9 @@ export default function HotelTranslationsSection({
               {/* Hotel Name */}
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-600">
-                  <LanguageFlag code={lang.code} size="xs" />
+                  <LanguageFlag code={lang.flagCode} size="xs" />
                   <span>
-                    Hotel Name ({lang.code}) {isEn ? "*" : ""}
+                    Hotel Name ({lang.displayCode}) {isEn ? "*" : ""}
                   </span>
                 </label>
                 <input
@@ -90,9 +89,9 @@ export default function HotelTranslationsSection({
               {/* Location */}
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-600">
-                  <LanguageFlag code={lang.code} size="xs" />
+                  <LanguageFlag code={lang.flagCode} size="xs" />
                   <span>
-                    Location ({lang.code}) {isEn ? "*" : ""}
+                    Location ({lang.displayCode}) {isEn ? "*" : ""}
                   </span>
                 </label>
                 <input
@@ -108,8 +107,8 @@ export default function HotelTranslationsSection({
               {/* Description */}
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-600">
-                  <LanguageFlag code={lang.code} size="xs" />
-                  <span>Description ({lang.code})</span>
+                  <LanguageFlag code={lang.flagCode} size="xs" />
+                  <span>Description ({lang.displayCode})</span>
                 </label>
                 <textarea
                   rows={2}

@@ -90,10 +90,10 @@ function zipTranslationLists(
     const enVal = rawListsByLang.en?.[i] || "";
     result.push({
       en: enVal,
-      fr: rawListsByLang.fr?.[i] || enVal,
-      ru: rawListsByLang.ru?.[i] || enVal,
-      ro: rawListsByLang.ro?.[i] || enVal,
-      it: rawListsByLang.it?.[i] || enVal,
+      fr: "",
+      ru: "",
+      ro: rawListsByLang.ro?.[i] || "",
+      it: "",
     });
   }
   return result;

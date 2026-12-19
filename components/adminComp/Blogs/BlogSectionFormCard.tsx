@@ -143,7 +143,7 @@ export default function BlogSectionFormCard({
         </div>
       </div>
 
-      {/* Section Translations Across All 5 Languages */}
+      {/* Section Translations (EN / DE) */}
       <div className="pt-3 border-t border-gray-200/80 space-y-3">
         <div className="flex items-center justify-between">
           <div>
@@ -151,7 +151,7 @@ export default function BlogSectionFormCard({
               Section #{section.sectionNumber} Translations
             </label>
             <span className="text-[11px] text-[#888888]">
-              English is required; other languages auto-fallback to English if left blank.
+              English is required; German auto-falls back to English if left blank.
             </span>
           </div>
           <button

@@ -94,10 +94,10 @@ export default function CityFormDrawer({
     }
     setNames({
       en: enVal,
-      fr: names.fr.trim() || enVal,
-      ru: names.ru.trim() || enVal,
-      ro: names.ro.trim() || enVal,
-      it: names.it.trim() || enVal,
+      fr: "",
+      ru: "",
+      ro: names.ro.trim(),
+      it: "",
     });
     toast.success("Applied English name to untranslated fields.");
   };
@@ -151,7 +151,7 @@ export default function CityFormDrawer({
       onClose={onClose}
       eyebrow="Flight Transfers"
       title={mode === "create" ? "Add Flight City" : "Edit Flight City"}
-      subtitle="Link a destination city to a country across 5 languages."
+      subtitle="Link a destination city to a country in English and German."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">

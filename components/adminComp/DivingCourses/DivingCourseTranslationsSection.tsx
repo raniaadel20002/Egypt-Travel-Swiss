@@ -1,7 +1,7 @@
 "use client";
 
 import { DivingCourseLocalizedText } from "@/models/divingCourse";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 
 interface DivingCourseTranslationsSectionProps {
@@ -24,16 +24,15 @@ export default function DivingCourseTranslationsSection({
     <div className="space-y-4 pt-4 border-t border-gray-100">
       <div>
         <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-          Course Information Across All 5 Languages
+          Course Information (EN / DE)
         </label>
         <p className="text-[11px] text-[#888888] mt-0.5">
-          All translations appear simultaneously. English is required; other
-          languages auto-fallback to English if left blank.
+          English is required; German auto-falls back to English if left blank.
         </p>
       </div>
 
       <div className="space-y-3.5">
-        {TRIP_TYPE_LANGUAGES.map((lang) => {
+        {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
           const key = lang.code.toLowerCase() as keyof DivingCourseLocalizedText;
           const isEn = lang.code === "EN";
 
@@ -48,7 +47,7 @@ export default function DivingCourseTranslationsSection({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <LanguageFlag code={lang.code} size="sm" />
+                  <LanguageFlag code={lang.flagCode} size="sm" />
                   <span className="text-xs font-bold text-[#013E51]">
                     {lang.label}
                   </span>
@@ -63,7 +62,7 @@ export default function DivingCourseTranslationsSection({
 
               <div>
                 <label className="text-[11px] font-semibold text-[#013E51] block mb-1">
-                  Course Name ({lang.code}) {isEn && <span className="text-red-500">*</span>}
+                  Course Name ({lang.displayCode}) {isEn && <span className="text-red-500">*</span>}
                 </label>
                 <input
                   type="text"
@@ -81,7 +80,7 @@ export default function DivingCourseTranslationsSection({
 
               <div>
                 <label className="text-[11px] font-semibold text-[#013E51] block mb-1">
-                  Description ({lang.code})
+                  Description ({lang.displayCode})
                 </label>
                 <textarea
                   rows={5}

@@ -1,6 +1,6 @@
 "use client";
 
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import { DestinationLocalizedNames } from "@/models/destination";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 
@@ -16,13 +16,13 @@ export default function DestinationNamesFields({
   return (
     <div className="space-y-3 pt-3 border-t border-gray-100">
       <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-        Destination Name Across 5 Languages
+        Destination Name (EN / DE)
       </label>
       <div className="grid grid-cols-1 gap-3.5">
-        {TRIP_TYPE_LANGUAGES.map((lang) => (
+        {ADMIN_VISIBLE_LANGUAGES.map((lang) => (
           <div key={lang.code} className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <LanguageFlag code={lang.code} size="sm" />
+              <LanguageFlag code={lang.flagCode} size="sm" />
               <span className="text-[11px] font-bold text-[#013E51]/80">
                 {lang.label} {lang.code === "EN" ? "*" : ""}
               </span>

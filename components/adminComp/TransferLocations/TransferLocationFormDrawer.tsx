@@ -97,10 +97,10 @@ export default function TransferLocationFormDrawer({
     }
     setNames({
       en: enVal,
-      fr: names.fr.trim() || enVal,
-      ru: names.ru.trim() || enVal,
-      ro: names.ro.trim() || enVal,
-      it: names.it.trim() || enVal,
+      fr: "",
+      ru: "",
+      ro: names.ro.trim(),
+      it: "",
     });
     toast.success("Applied English name to untranslated fields.");
   };
@@ -146,7 +146,7 @@ export default function TransferLocationFormDrawer({
       onClose={onClose}
       eyebrow={`Transfer Management (${type === "from" ? "From" : "To"})`}
       title={mode === "create" ? `Add ${typeLabel}` : `Edit ${typeLabel}`}
-      subtitle="Define localized location titles across all 5 supported languages."
+      subtitle="Define localized location titles in English and German."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">

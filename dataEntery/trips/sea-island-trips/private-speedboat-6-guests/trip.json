@@ -1,0 +1,119 @@
+{
+  "slug": "private-speedboat-6-guests",
+  "destinationId": 2,
+  "tripTypeId": 2,
+  "category": 0,
+  "durationValue": 4,
+  "durationType": 0,
+  "timeFrom": "09:00:00",
+  "adultPrice": 190,
+  "childPrice": 0,
+  "infPrice": 0,
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "name": {
+    "en": "Private Speedboat (Up to 6 Guests)",
+    "ro": "Privates Schnellboot (bis zu 6 Gäste)",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "description": {
+    "en": "Charter a private speedboat in Hurghada for 4 hours for up to 6 guests with an experienced captain. Choose your own Red Sea itinerary — cruise to Dolphin House (Sha'ab El Erg) to look for wild dolphins, snorkel untouched coral reefs, or visit sandbars around Giftun or Magawish Island. Price is EUR 190 per boat (up to 6 guests).",
+    "ro": "Chartern Sie ein privates Schnellboot in Hurghada für 4 Stunden für bis zu 6 Gäste inklusive erfahrenem Kapitän. Bestimmen Sie Ihre Route im Roten Meer selbst – fahren Sie zum Dolphin House (Sha'ab El Erg), schnorcheln Sie an ruhigen Korallenriffen oder besuchen Sie Sandbänke rund um Giftun oder Magawish. Der Preis von 190 EUR gilt pro Boot (bis zu 6 Gäste).",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "highlights": [
+    {
+      "en": "4-hour private speedboat charter for up to 6 guests (EUR 190 per boat)",
+      "ro": "4 Stunden privates Schnellboot für bis zu 6 Gäste (190 EUR pro Boot)",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Tailor your route: Dolphin House, coral reefs, Giftun or Magawish",
+      "ro": "Individuelle Route: Dolphin House, Korallenriffe, Giftun oder Magawish",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Zero crowds with flexible departure & stop durations",
+      "ro": "Ohne Menschenmassen mit flexiblen Stopps und Zeiten",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "includes": [
+    {
+      "en": "4-hour private speedboat & licensed captain",
+      "ro": "4 Stunden privates Schnellboot & lizenzierter Kapitän",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Snorkeling masks, fins & life jackets for up to 6 guests",
+      "ro": "Schnorchelmasken, Flossen & Schwimmwesten für bis zu 6 Gäste",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Bottled water & soft drinks on board",
+      "ro": "Wasserflaschen & Softdrinks an Bord",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Island national park landing fees (if stopping on a paid island beach)",
+      "ro": "Insel-Eintrittsgebühren (falls ein kostenpflichtiger Inselstrand betreten wird)",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Hotel transfer surcharge outside central Hurghada",
+      "ro": "Transferzuschlag außerhalb von Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear, towel & sunscreen",
+      "ro": "Badebekleidung, Handtuch & Sonnencreme",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Sunglasses, windbreaker & camera",
+      "ro": "Sonnenbrille, leichte Jacke & Kamera",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "imageFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+  ]
+}

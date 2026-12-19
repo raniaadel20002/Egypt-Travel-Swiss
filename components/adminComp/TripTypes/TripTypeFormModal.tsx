@@ -36,7 +36,7 @@ const emptyNames: TripTypeLocalizedNames = {
 const DRAWER_COPY = {
   create: {
     title: "Create Trip Type",
-    subtitle: "Add a new trip classification across all 5 supported languages.",
+    subtitle: "Add a new trip classification in English and German.",
   },
   "edit-image": {
     title: "Update Trip Type Image",
@@ -44,7 +44,7 @@ const DRAWER_COPY = {
   },
   "edit-full": {
     title: "Edit Trip Type",
-    subtitle: "Modify translations across all 5 languages or replace the cover photo.",
+    subtitle: "Modify English and German translations or replace the cover photo.",
   },
 } as const;
 
@@ -143,10 +143,10 @@ export default function TripTypeFormModal({
 
     const normalizedNames: TripTypeLocalizedNames = {
       En: names.En.trim(),
-      Fr: (names.Fr || names.En).trim(),
-      Ru: (names.Ru || names.En).trim(),
-      Ro: (names.Ro || names.En).trim(),
-      It: (names.It || names.En).trim(),
+      Fr: "",
+      Ru: "",
+      Ro: (names.Ro || "").trim(),
+      It: "",
     };
 
     try {
@@ -267,7 +267,7 @@ export default function TripTypeFormModal({
           <div className="space-y-3 pt-4 border-t border-gray-100">
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
-                {showEditableInputs ? "Names Across 5 Languages" : "Preserved Translations"}
+                {showEditableInputs ? "Names (EN / DE)" : "Preserved Translations"}
               </label>
               {mode === "edit-image" && (
                 <button

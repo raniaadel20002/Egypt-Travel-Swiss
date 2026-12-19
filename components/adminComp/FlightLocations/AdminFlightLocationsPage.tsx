@@ -118,7 +118,7 @@ export default function AdminFlightLocationsPage() {
     <AdminShell
       eyebrow="Flight Transfers"
       title="Flight Countries & Cities"
-      subtitle="Configure origin and destination points for upcoming chartered flight transfers across 5 languages."
+      subtitle="Configure origin and destination points for upcoming chartered flight transfers in English and German."
       action={
         <button
           type="button"

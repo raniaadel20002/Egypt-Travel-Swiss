@@ -87,10 +87,10 @@ export default function TransferVehicleFormDrawer({
     }
     setNames({
       en: enVal,
-      fr: names.fr.trim() || enVal,
-      ru: names.ru.trim() || enVal,
-      ro: names.ro.trim() || enVal,
-      it: names.it.trim() || enVal,
+      fr: "",
+      ru: "",
+      ro: names.ro.trim(),
+      it: "",
     });
     toast.success("Applied English name to untranslated fields.");
   };

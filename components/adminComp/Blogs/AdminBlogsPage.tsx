@@ -117,7 +117,7 @@ export default function AdminBlogsPage() {
     <AdminShell
       eyebrow="Content Management"
       title="Articles & Travel Blogs"
-      subtitle="Publish, edit, and organize destination travel guides, sections, and tourist insights across 5 languages."
+      subtitle="Publish, edit, and organize destination travel guides, sections, and tourist insights in English and German."
       action={
         <button
           type="button"

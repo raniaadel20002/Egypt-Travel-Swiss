@@ -5,21 +5,17 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
 import { useDebouncedValue } from "@/shared/utils/useDebouncedValue";
+import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import FaqHero from "./FaqHero";
 import FaqAccordion from "./FaqAccordion";
 import FaqSupportCard from "./FaqSupportCard";
 import { LoadingState, ErrorState, EmptyState } from "./FaqStates";
 import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
-const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
-type ApiLang = (typeof VALID_API_LANGS)[number];
+type ApiLang = "en" | "fr" | "ru" | "ro" | "it";
 
 function getValidApiLang(locale: string): ApiLang {
-  const code = locale.toLowerCase().slice(0, 2);
-  if (VALID_API_LANGS.includes(code as ApiLang)) {
-    return code as ApiLang;
-  }
-  return "en";
+  return localeToBackendLanguage(locale).toLowerCase() as ApiLang;
 }
 
 export default function PublicFaqPage() {

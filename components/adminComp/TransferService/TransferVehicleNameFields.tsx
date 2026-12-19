@@ -21,7 +21,7 @@ export default function TransferVehicleNameFields({
       <div className="flex items-center justify-between">
         <div>
           <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
-            Vehicle Name Across All 5 Languages
+            Vehicle Name (EN / DE)
           </label>
           <span className="text-[11px] text-[#888888]">
             English is required; other languages auto-fallback to English if blank.
@@ -51,7 +51,7 @@ export default function TransferVehicleNameFields({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <LanguageFlag code={lang.code} size="sm" />
+                  <LanguageFlag code={lang.flagCode} size="sm" />
                   <span className="text-xs font-bold text-[#013E51]">
                     {lang.label}
                   </span>

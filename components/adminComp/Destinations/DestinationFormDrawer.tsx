@@ -39,7 +39,7 @@ const emptyNames: DestinationLocalizedNames = {
 const DRAWER_COPY = {
   create: {
     title: "Create Destination",
-    subtitle: "Add a tourist hub or city guide across all 5 supported languages.",
+    subtitle: "Add a tourist hub or city guide in English and German.",
   },
   "edit-image": {
     title: "Update Destination Photo",
@@ -162,10 +162,10 @@ export default function DestinationFormDrawer({
 
     const normalizedNames: DestinationLocalizedNames = {
       En: names.En.trim(),
-      Fr: (names.Fr || names.En).trim(),
-      Ru: (names.Ru || names.En).trim(),
-      Ro: (names.Ro || names.En).trim(),
-      It: (names.It || names.En).trim(),
+      Fr: "",
+      Ru: "",
+      Ro: (names.Ro || "").trim(),
+      It: "",
     };
 
     try {
@@ -249,7 +249,7 @@ export default function DestinationFormDrawer({
       {isLoadingData ? (
         <div className="py-16 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
           <FiLoader className="w-6 h-6 animate-spin text-[#E8B34A]" />
-          <span>Loading destination details across 5 languages...</span>
+          <span>Loading destination details (EN / DE)...</span>
         </div>
       ) : (
         <form id="destination-drawer-form" onSubmit={handleSubmit} className="space-y-6">

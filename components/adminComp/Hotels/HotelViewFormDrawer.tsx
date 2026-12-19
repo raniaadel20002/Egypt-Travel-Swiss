@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FiSave } from "react-icons/fi";
 import { toast } from "sonner";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import {
   createEmptyHotelTranslation,
   HotelTranslationInput,
@@ -82,10 +82,10 @@ export default function HotelViewFormDrawer({
 
     const payloadName: HotelTranslationInput = {
       en: name.en.trim(),
-      fr: name.fr.trim() || name.en.trim(),
-      ru: name.ru.trim() || name.en.trim(),
-      ro: name.ro.trim() || name.en.trim(),
-      it: name.it.trim() || name.en.trim(),
+      fr: "",
+      ru: "",
+      ro: name.ro.trim(),
+      it: "",
     };
 
     try {
@@ -115,17 +115,17 @@ export default function HotelViewFormDrawer({
       onClose={onClose}
       eyebrow={hotelName}
       title={isEdit ? "Edit Hotel View" : "Create New Hotel View"}
-      subtitle="Define room view options (e.g. Sea View, Pool View, Garden View) across all 5 languages."
+      subtitle="Define room view options (e.g. Sea View, Pool View, Garden View) in English and German."
       widthClassName="max-w-lg sm:max-w-xl"
     >
       <form onSubmit={handleSubmit} className="space-y-6 pb-6">
         <div className="space-y-4">
           <label className="text-xs font-bold uppercase tracking-wider text-[#013E51] block">
-            View Name Across Languages
+            View Name (EN / DE)
           </label>
 
           <div className="space-y-3.5">
-            {TRIP_TYPE_LANGUAGES.map((lang) => {
+            {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
               const key = lang.code.toLowerCase() as keyof HotelTranslationInput;
               const isEn = lang.code === "EN";
 
@@ -140,9 +140,9 @@ export default function HotelViewFormDrawer({
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#013E51] uppercase tracking-wider flex items-center gap-2">
-                      <LanguageFlag code={lang.code} size="sm" />
+                      <LanguageFlag code={lang.flagCode} size="sm" />
                       <span className="px-2 py-0.5 rounded-md bg-[#013E51]/10 text-[#013E51] font-mono text-[11px]">
-                        {lang.code}
+                        {lang.displayCode}
                       </span>
                       <span>{lang.label}</span>
                       {isEn && <span>*</span>}
@@ -159,7 +159,7 @@ export default function HotelViewFormDrawer({
                     required={isEn}
                     value={name[key] || ""}
                     onChange={(e) => handleNameChange(key, e.target.value)}
-                    placeholder={`e.g. Sea View, Pool View (${lang.code})...`}
+                    placeholder={`e.g. Sea View, Pool View (${lang.displayCode})...`}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[#013E51] font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#013E51]/20 focus:border-[#013E51]"
                   />
                 </div>

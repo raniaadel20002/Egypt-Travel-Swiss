@@ -117,10 +117,10 @@ export default function BlogFormCoverCard({
         <div className="flex items-center justify-between">
           <div>
             <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
-              Article Content Across All 5 Languages
+              Article Content (EN / DE)
             </label>
             <span className="text-[11px] text-[#888888]">
-              English is required; other languages auto-fallback to English if left blank.
+              English is required; German auto-falls back to English if left blank.
             </span>
           </div>
           <button

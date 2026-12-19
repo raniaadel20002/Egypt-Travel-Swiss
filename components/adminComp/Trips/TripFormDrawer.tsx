@@ -184,7 +184,7 @@ export default function TripFormDrawer({
       {isLoadingDetails ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#013E51]">
           <FiLoader className="w-7 h-7 animate-spin text-[#E8B34A]" />
-          <span>Loading excursion details across 5 languages...</span>
+          <span>Loading excursion details (EN / DE)...</span>
         </div>
       ) : (
         <form id="trip-form-drawer" onSubmit={handleSubmit} className="space-y-6">

@@ -30,14 +30,12 @@ export interface TransferLocationsQueryParams {
 
 export interface TransferLocationLanguageOption {
   code: keyof TransferLocationLocalizedName;
+  displayCode: string;
   label: string;
   flagCode: string;
 }
 
 export const TRANSFER_LOCATION_LANGUAGES: TransferLocationLanguageOption[] = [
-  { code: "en", label: "English (EN)", flagCode: "gb" },
-  { code: "fr", label: "French (FR)", flagCode: "fr" },
-  { code: "ru", label: "Russian (RU)", flagCode: "ru" },
-  { code: "ro", label: "Romanian (RO)", flagCode: "ro" },
-  { code: "it", label: "Italian (IT)", flagCode: "it" },
+  { code: "en", displayCode: "EN", label: "English (EN)", flagCode: "gb" },
+  { code: "ro", displayCode: "DE", label: "German (DE)", flagCode: "de" },
 ];

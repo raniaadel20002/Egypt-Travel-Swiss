@@ -1,0 +1,79 @@
+{
+  "uploadedAt": "2026-12-19T19:41:54.110Z",
+  "destinations": {
+    "hurghada": {
+      "id": 2,
+      "en": "Hurghada",
+      "de": "Hurghada",
+      "backendImageUrl": "images/destinations/4f2006eb-ffed-466f-8c1d-1606508459d0.webp"
+    },
+    "marsa-alam": {
+      "id": 3,
+      "en": "Marsa Alam",
+      "de": "Marsa Alam",
+      "backendImageUrl": "images/destinations/646903b6-3268-4bf5-bd0e-908f55bc22de.webp"
+    },
+    "cairo": {
+      "id": 4,
+      "en": "Cairo",
+      "de": "Kairo",
+      "backendImageUrl": "images/destinations/ffe9ec85-76b0-4873-9609-e3723db3257a.webp"
+    },
+    "luxor": {
+      "id": 5,
+      "en": "Luxor",
+      "de": "Luxor",
+      "backendImageUrl": "images/destinations/5ba332b2-3d96-4b01-8cf9-b157751843b1.webp"
+    },
+    "aswan": {
+      "id": 6,
+      "en": "Aswan",
+      "de": "Assuan",
+      "backendImageUrl": "images/destinations/6885f40d-72d3-4657-8686-22c17555c86e.webp"
+    }
+  },
+  "tripTypes": {
+    "sea-island-trips": {
+      "id": 2,
+      "en": "Sea & Island Trips",
+      "de": "Meer- & Inselausflüge",
+      "backendImageUrl": "images/triptypes/ec162483-4989-4462-b0f7-a48c9edab97c.webp"
+    },
+    "desert-safari": {
+      "id": 3,
+      "en": "Desert & Safari",
+      "de": "Wüste & Safari",
+      "backendImageUrl": "images/triptypes/91a485b7-86d6-4669-9574-9c26b6da54ee.webp"
+    },
+    "water-parks-attractions": {
+      "id": 4,
+      "en": "Water Parks & Attractions",
+      "de": "Wasserparks & Attraktionen",
+      "backendImageUrl": "images/triptypes/94fb5fee-d1f3-4cb8-bcc2-7676a6e3c97e.webp"
+    },
+    "city-sightseeing": {
+      "id": 5,
+      "en": "City & Sightseeing",
+      "de": "Stadt & Sightseeing",
+      "backendImageUrl": "images/triptypes/d24bbe4e-c6a7-4b78-a21e-c307175d4b40.webp"
+    },
+    "cultural-historical": {
+      "id": 6,
+      "en": "Cultural & Historical",
+      "de": "Kultur & Geschichte",
+      "backendImageUrl": "images/triptypes/0cd37082-db80-4664-b7cf-c4faf720174c.webp"
+    },
+    "wellness-spa": {
+      "id": 7,
+      "en": "Wellness & SPA",
+      "de": "Wellness & SPA",
+      "backendImageUrl": "images/triptypes/046094cf-84c9-4466-8b06-a6b9f1b4b68c.webp"
+    },
+    "photo-shooting": {
+      "id": 8,
+      "en": "Photo-Shooting",
+      "de": "Fotoshooting",
+      "backendImageUrl": "images/triptypes/1981daef-3938-443f-816e-9daeea7e4008.webp"
+    }
+  }
+}

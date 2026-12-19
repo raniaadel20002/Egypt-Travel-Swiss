@@ -207,7 +207,7 @@ export default function BlogFormDrawer({
             <div className="flex-1 flex flex-col items-center justify-center gap-2 text-gray-400">
               <FiLoader className="w-6 h-6 animate-spin text-[#013E51]" />
               <span className="text-xs font-medium">
-                Loading article translations across 5 languages...
+                Loading article translations (EN / DE)...
               </span>
             </div>
           ) : (

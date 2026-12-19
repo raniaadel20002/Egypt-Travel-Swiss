@@ -13,10 +13,7 @@ export const BLOG_LANGUAGES: Array<{
   label: string;
 }> = [
   { key: "en", code: "EN", label: "English" },
-  { key: "fr", code: "FR", label: "French" },
-  { key: "ru", code: "RU", label: "Russian" },
-  { key: "ro", code: "RO", label: "Romanian" },
-  { key: "it", code: "IT", label: "Italian" },
+  { key: "ro", code: "DE", label: "German" },
 ];
 
 export function emptyBlogLocalizedText(initialEn = ""): BlogLocalizedText {

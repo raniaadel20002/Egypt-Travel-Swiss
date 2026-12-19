@@ -18,15 +18,13 @@ import FaqLanguageSection from "./FaqLanguageSection";
 
 export const FAQ_LANG_CONFIG: {
   key: keyof QuestionLocalizedField;
+  displayCode: string;
   label: string;
   nativeLabel: string;
   isRequired?: boolean;
 }[] = [
-  { key: "en", label: "English", nativeLabel: "English", isRequired: true },
-  { key: "fr", label: "French", nativeLabel: "Français" },
-  { key: "ru", label: "Russian", nativeLabel: "Русский" },
-  { key: "ro", label: "Romanian", nativeLabel: "Română" },
-  { key: "it", label: "Italian", nativeLabel: "Italiano" },
+  { key: "en", displayCode: "EN", label: "English", nativeLabel: "English", isRequired: true },
+  { key: "ro", displayCode: "DE", label: "German", nativeLabel: "Deutsch" },
 ];
 
 interface FaqSidebarFormProps {
@@ -233,6 +231,7 @@ export default function FaqSidebarForm({
               <FaqLanguageSection
                 key={lang.key}
                 langKey={lang.key}
+                displayCode={lang.displayCode}
                 label={lang.label}
                 nativeLabel={lang.nativeLabel}
                 isRequired={lang.isRequired}

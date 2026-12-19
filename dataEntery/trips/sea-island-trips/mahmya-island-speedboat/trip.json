@@ -1,0 +1,119 @@
+{
+  "slug": "mahmya-island-speedboat",
+  "destinationId": 2,
+  "tripTypeId": 2,
+  "category": 0,
+  "durationValue": 6,
+  "durationType": 0,
+  "timeFrom": "08:30:00",
+  "adultPrice": 70,
+  "childPrice": 0,
+  "infPrice": 0,
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "name": {
+    "en": "Mahmya Island Speedboat",
+    "ro": "Mahmya Insel mit dem Schnellboot",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "description": {
+    "en": "Skip the long boat crossing and reach Mahmya Island on the southern shore of Giftun National Park in minutes by speedboat from Hurghada. Enjoy extra hours on Mahmya's quiet eco-protected white sandy beach with reserved loungers and thatched parasols, plus swimming in the calm turquoise lagoon.",
+    "ro": "Sparen Sie sich die lange Überfahrt und erreichen Sie die Trauminsel Mahmya im Süden des Giftun-Nationalparks in wenigen Minuten per Schnellboot ab Hurghada. Genießen Sie besonders viel Zeit am ruhigen, geschützten Sandstrand mit reservierten Liegen und Strohschirmen sowie Schwimmen in der türkisfarbenen Lagune.",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "highlights": [
+    {
+      "en": "Fast speedboat transfer straight from Hurghada to Mahmya Island",
+      "ro": "Schnelle Schnellboot-Überfahrt direkt von Hurghada nach Mahmya",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Maximized beach time on the tranquil eco-protected shore",
+      "ro": "Maximale Strandzeit am ruhigen, geschützten Naturstrand",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Reserved thatched parasol and cushioned beach lounger",
+      "ro": "Reservierter Strohschirm und gepolsterte Strandliege",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "includes": [
+    {
+      "en": "Central Hurghada hotel pickup & drop-off",
+      "ro": "Abholung & Rücktransfer ab Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Round-trip speedboat crossing to Mahmya Island",
+      "ro": "Hin- und Rückfahrt per Schnellboot zur Insel Mahmya",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Mahmya Island conservation entry & beach seating",
+      "ro": "Inseleintritt & Strandliege auf Mahmya",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Lunch & extra drinks at the island restaurant (choose Lunch package if desired)",
+      "ro": "Mittagessen & Getränke im Inselrestaurant",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Transfer surcharge outside central Hurghada",
+      "ro": "Transferzuschlag außerhalb von Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear, towel & sunscreen",
+      "ro": "Badebekleidung, Handtuch & Sonnencreme",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Sunglasses & cash/card for optional island dining",
+      "ro": "Sonnenbrille & Bargeld/Karte für Verpflegung vor Ort",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "imageFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+  ]
+}

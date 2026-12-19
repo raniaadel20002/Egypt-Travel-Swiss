@@ -8,16 +8,14 @@ export interface LocalizedLocationName {
 
 export interface FlightLocationLanguageOption {
   code: keyof LocalizedLocationName;
+  displayCode: string;
   label: string;
   flagCode: string;
 }
 
 export const FLIGHT_LOCATION_LANGUAGES: FlightLocationLanguageOption[] = [
-  { code: "en", label: "English (EN)", flagCode: "gb" },
-  { code: "fr", label: "French (FR)", flagCode: "fr" },
-  { code: "ru", label: "Russian (RU)", flagCode: "ru" },
-  { code: "ro", label: "Romanian (RO)", flagCode: "ro" },
-  { code: "it", label: "Italian (IT)", flagCode: "it" },
+  { code: "en", displayCode: "EN", label: "English (EN)", flagCode: "gb" },
+  { code: "ro", displayCode: "DE", label: "German (DE)", flagCode: "de" },
 ];
 
 export interface CountryApiItem {

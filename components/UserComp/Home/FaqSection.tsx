@@ -7,18 +7,14 @@ import { FiPlus, FiMinus } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useFaqList } from "@/features/faq/useFaq";
 import { QuestionItem } from "@/models/question";
+import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 
-const VALID_API_LANGS = ["en", "fr", "ru", "ro", "it"] as const;
-type ApiLang = (typeof VALID_API_LANGS)[number];
+type ApiLang = "en" | "fr" | "ru" | "ro" | "it";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function getValidApiLang(locale: string): ApiLang {
-  const code = locale.toLowerCase().slice(0, 2);
-  if (VALID_API_LANGS.includes(code as ApiLang)) {
-    return code as ApiLang;
-  }
-  return "en";
+  return localeToBackendLanguage(locale).toLowerCase() as ApiLang;
 }
 
 export default function FaqSection() {

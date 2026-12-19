@@ -1,0 +1,91 @@
+{
+  "schemaNote": "Admin UI uses EN and DE only. German (DE) maps to the backend RO/Ro slot. Hidden backend slots (Fr, Ru, It) must be sent as empty strings.",
+  "imageScope": "Hurghada / Egypt (Wikimedia Commons verified high-resolution CC photos)",
+  "destinations": [
+    {
+      "slug": "hurghada",
+      "names": {
+        "En": "Hurghada",
+        "Ro": "Hurghada",
+        "Fr": "",
+        "Ru": "",
+        "It": ""
+      },
+      "covers": "Hurghada, El Gouna, Makadi Bay, Sahl Hasheesh & Soma Bay",
+      "note": "Departures outside central Hurghada may cost extra.",
+      "imageSourceTitle": "File:Beach Red Sea - panoramio.jpg",
+      "imageLicense": "CC BY 3.0",
+      "width": 5184,
+      "height": 2920,
+      "imageFile": "dataEntery/images/destinations/hurghada.jpg"
+    },
+    {
+      "slug": "marsa-alam",
+      "names": {
+        "En": "Marsa Alam",
+        "Ro": "Marsa Alam",
+        "Fr": "",
+        "Ru": "",
+        "It": ""
+      },
+      "covers": "Marsa Alam & Port Ghalib",
+      "note": "",
+      "imageSourceTitle": "File:Qesm Marsa Alam, Red Sea Governorate, Egypt - panoramio (17).jpg",
+      "imageLicense": "CC BY 3.0",
+      "width": 4912,
+      "height": 3264,
+      "imageFile": "dataEntery/images/destinations/marsa-alam.jpg"
+    },
+    {
+      "slug": "cairo",
+      "names": {
+        "En": "Cairo",
+        "Ro": "Kairo",
+        "Fr": "",
+        "Ru": "",
+        "It": ""
+      },
+      "covers": "Cairo & Giza departures",
+      "note": "Prices generally require at least 2 travellers.",
+      "imageSourceTitle": "File:Great Sphinx of Giza (أبو الهول).jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "width": 5472,
+      "height": 3648,
+      "imageFile": "dataEntery/images/destinations/cairo.jpg"
+    },
+    {
+      "slug": "luxor",
+      "names": {
+        "En": "Luxor",
+        "Ro": "Luxor",
+        "Fr": "",
+        "Ru": "",
+        "It": ""
+      },
+      "covers": "Luxor departures",
+      "note": "Prices generally require at least 2 travellers.",
+      "imageSourceTitle": "File:1550 bis 1070 v. Chr. ca. wurde der Tempel von Luxor erbaut. 08.jpg",
+      "imageLicense": "CC BY-SA",
+      "width": 5906,
+      "height": 4033,
+      "imageFile": "dataEntery/images/destinations/luxor.jpg"
+    },
+    {
+      "slug": "aswan",
+      "names": {
+        "En": "Aswan",
+        "Ro": "Assuan",
+        "Fr": "",
+        "Ru": "",
+        "It": ""
+      },
+      "covers": "Aswan & Abu Simbel departures",
+      "note": "Prices generally require at least 2 travellers.",
+      "imageSourceTitle": "File:Aswan Nile R05.jpg",
+      "imageLicense": "CC BY 3.0",
+      "width": 3888,
+      "height": 2582,
+      "imageFile": "dataEntery/images/destinations/aswan.jpg"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { FiPlus, FiTrash2 } from "react-icons/fi";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import { TripTranslationInput } from "@/models/trip";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 
@@ -52,7 +52,7 @@ export default function TripLocalizedListEditor({
             {label} ({items.length})
           </label>
           <span className="text-[11px] text-[#888888]">
-            All 5 languages visible with flags per entry.
+            English and German (EN / DE) per entry.
           </span>
         </div>
         <button
@@ -110,9 +110,9 @@ export default function TripLocalizedListEditor({
                 />
               </div>
 
-              {/* All other 4 languages displayed at once in a 2-column grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {TRIP_TYPE_LANGUAGES.filter((l) => l.code !== "EN").map(
+              {/* German translation */}
+              <div className="grid grid-cols-1 gap-2.5 pt-1">
+                {ADMIN_VISIBLE_LANGUAGES.filter((l) => l.code !== "EN").map(
                   (lang) => {
                     const key =
                       lang.code.toLowerCase() as keyof TripTranslationInput;
@@ -120,7 +120,7 @@ export default function TripLocalizedListEditor({
                     return (
                       <div key={lang.code} className="space-y-1">
                         <div className="flex items-center gap-1.5">
-                          <LanguageFlag code={lang.code} size="xs" />
+                          <LanguageFlag code={lang.flagCode} size="xs" />
                           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
                             {lang.label}
                           </span>
@@ -131,7 +131,7 @@ export default function TripLocalizedListEditor({
                           onChange={(e) =>
                             handleFieldChange(index, key, e.target.value)
                           }
-                          placeholder={`${placeholder} in ${lang.code}`}
+                          placeholder={`${placeholder} in ${lang.displayCode}`}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-[#013E51] placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#013E51]"
                         />
                       </div>

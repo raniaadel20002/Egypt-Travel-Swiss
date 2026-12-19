@@ -6,7 +6,7 @@ import {
   DivingCourseLocalizedText,
   UpdateDivingCourseFacilityInput,
 } from "@/models/divingCourse";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 import IconPickerField from "@/components/adminComp/Common/IconPickerField";
 import DynamicIcon from "@/components/adminComp/Common/DynamicIcon";
@@ -92,10 +92,10 @@ export default function DivingCourseFacilityCard({
 
       <div className="space-y-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#013E51] block">
-          Feature Translations (All 5 Languages)
+          Feature Translations (EN / DE)
         </span>
         <div className="space-y-2">
-          {TRIP_TYPE_LANGUAGES.map((lang) => {
+          {ADMIN_VISIBLE_LANGUAGES.map((lang) => {
             const key = lang.code.toLowerCase() as keyof DivingCourseLocalizedText;
             const isEn = lang.code === "EN";
 
@@ -110,9 +110,9 @@ export default function DivingCourseFacilityCard({
               >
                 <div>
                   <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#013E51] mb-1">
-                    <LanguageFlag code={lang.code} size="xs" />
+                    <LanguageFlag code={lang.flagCode} size="xs" />
                     <span>
-                      Name ({lang.code}) {isEn && <span className="text-red-500">*</span>}
+                      Name ({lang.displayCode}) {isEn && <span className="text-red-500">*</span>}
                     </span>
                   </label>
                   <input
@@ -132,9 +132,9 @@ export default function DivingCourseFacilityCard({
                 </div>
                 <div>
                   <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#013E51] mb-1">
-                    <LanguageFlag code={lang.code} size="xs" />
+                    <LanguageFlag code={lang.flagCode} size="xs" />
                     <span>
-                      Value ({lang.code}) {isEn && <span className="text-red-500">*</span>}
+                      Value ({lang.displayCode}) {isEn && <span className="text-red-500">*</span>}
                     </span>
                   </label>
                   <input

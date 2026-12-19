@@ -21,7 +21,7 @@ export default function TransferLocationNameFields({
       <div className="flex items-center justify-between">
         <div>
           <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
-            Location Name Across All 5 Languages
+            Location Name (EN / DE)
           </label>
           <span className="text-[11px] text-[#888888]">
             English is required; other languages auto-fallback to English if left blank.
@@ -51,7 +51,7 @@ export default function TransferLocationNameFields({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <LanguageFlag code={lang.code} size="sm" />
+                  <LanguageFlag code={lang.flagCode} size="sm" />
                   <span className="text-xs font-bold text-[#013E51]">
                     {lang.label}
                   </span>

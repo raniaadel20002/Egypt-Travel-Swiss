@@ -79,10 +79,10 @@ export default function CountryFormDrawer({
     }
     setNames({
       en: enVal,
-      fr: names.fr.trim() || enVal,
-      ru: names.ru.trim() || enVal,
-      ro: names.ro.trim() || enVal,
-      it: names.it.trim() || enVal,
+      fr: "",
+      ru: "",
+      ro: names.ro.trim(),
+      it: "",
     });
     toast.success("Applied English name to untranslated fields.");
   };
@@ -127,7 +127,7 @@ export default function CountryFormDrawer({
       onClose={onClose}
       eyebrow="Flight Transfers"
       title={mode === "create" ? "Add Flight Country" : "Edit Flight Country"}
-      subtitle="Define country name across all 5 supported languages."
+      subtitle="Define country name in English and German."
       disableClose={isPending}
       footer={
         <div className="flex items-center justify-end gap-3 w-full">

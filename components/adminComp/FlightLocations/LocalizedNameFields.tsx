@@ -25,10 +25,10 @@ export default function LocalizedNameFields({
       <div className="flex items-center justify-between">
         <div>
           <label className="text-xs font-bold text-[#013E51] uppercase tracking-wider block">
-            {labelPrefix} Name Across All 5 Languages
+            {labelPrefix} Name (EN / DE)
           </label>
           <span className="text-[11px] text-[#888888]">
-            English is required; other languages auto-fallback to English if left blank.
+            English is required; German auto-falls back to English if left blank.
           </span>
         </div>
         <button
@@ -55,7 +55,7 @@ export default function LocalizedNameFields({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <LanguageFlag code={lang.code} size="sm" />
+                  <LanguageFlag code={lang.flagCode} size="sm" />
                   <span className="text-xs font-bold text-[#013E51]">
                     {lang.label}
                   </span>

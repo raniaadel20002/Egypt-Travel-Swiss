@@ -19,10 +19,10 @@ export function normalizeBlogLocalizedText(
   const enVal = (text.en || "").trim();
   return {
     en: enVal,
-    fr: (text.fr || "").trim() || enVal,
-    ru: (text.ru || "").trim() || enVal,
-    ro: (text.ro || "").trim() || enVal,
-    it: (text.it || "").trim() || enVal,
+    fr: "",
+    ru: "",
+    ro: (text.ro || "").trim(),
+    it: "",
   };
 }
 

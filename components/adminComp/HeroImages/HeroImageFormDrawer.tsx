@@ -7,7 +7,7 @@ import {
   HeroImageItem,
   HeroLocalizedFields,
 } from "@/models/heroImage";
-import { TRIP_TYPE_LANGUAGES } from "@/models/tripType";
+import { ADMIN_VISIBLE_LANGUAGES } from "@/models/tripType";
 import {
   useCreateHeroImageMutation,
   useHeroImageMultiLangQuery,
@@ -244,15 +244,15 @@ export default function HeroImageFormDrawer({
             )}
           </div>
 
-          {TRIP_TYPE_LANGUAGES.map((lang) => (
+          {ADMIN_VISIBLE_LANGUAGES.map((lang) => (
             <div
               key={lang.formKey}
               className="space-y-3 p-4 rounded-xl border border-[#013E51]/10 bg-[#FAF7F2]/50"
             >
               <div className="flex items-center gap-2">
-                <LanguageFlag code={lang.code} />
+                <LanguageFlag code={lang.flagCode} />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#013E51]">
-                  {lang.code}
+                  {lang.displayCode}
                 </span>
               </div>
               <div>

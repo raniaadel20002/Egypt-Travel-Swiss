@@ -1,0 +1,126 @@
+{
+  "slug": "mahmya-island-transfers-entry",
+  "destinationId": 2,
+  "tripTypeId": 2,
+  "category": 0,
+  "durationValue": 8,
+  "durationType": 0,
+  "timeFrom": "08:00:00",
+  "adultPrice": 60,
+  "childPrice": 30,
+  "infPrice": 0,
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "name": {
+    "en": "Mahmya Island — Transfers & Entry",
+    "ro": "Mahmya Insel — Transfer & Eintritt",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "description": {
+    "en": "A flexible full-day retreat to Mahmya Island including round-trip Hurghada hotel transfer, boat crossing to Giftun National Park, and island entry with reserved beach shade. Swim right off the sandy shore over shallow coral patches and order food or drinks à la carte at the open-air island restaurant.",
+    "ro": "Ein flexibler Tagesausflug zur Insel Mahmya inklusive Hoteltransfer ab Hurghada, Bootsüberfahrt in den Giftun-Nationalpark und Inseleintritt mit reserviertem Schattenplatz. Schwimmen Sie direkt vom Sandstrand über kleine Korallenfelder und bestellen Sie Speisen und Getränke flexibel im Inselrestaurant.",
+    "fr": "",
+    "ru": "",
+    "it": ""
+  },
+  "highlights": [
+    {
+      "en": "Round-trip hotel & boat transfers plus Mahmya Island entry",
+      "ro": "Hotel- & Bootstransfers sowie Inseleintritt inklusive",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Quiet, upscale eco-reserve beach with shaded loungers",
+      "ro": "Ruhiger, gepflegter Naturstrand mit schattigen Liegen",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Freedom to order à la carte at the seafront restaurant",
+      "ro": "Freie Wahl beim Essen à la carte im Strandrestaurant",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfer in central Hurghada",
+      "ro": "Hin- und Rücktransfer ab Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Round-trip boat crossing & shuttle to Mahmya beach",
+      "ro": "Bootsüberfahrt & Shuttle zum Mahmya-Strand",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "National park fee, island entry & beach lounger",
+      "ro": "Nationalparkgebühr, Inseleintritt & Strandliege",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Lunch & beverages on the island",
+      "ro": "Mittagessen & Getränke auf der Insel",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Snorkeling boat excursion (available in Lunch & Snorkeling package)",
+      "ro": "Geführte Schnorcheltour per Boot",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Transfer surcharge outside central Hurghada",
+      "ro": "Transferzuschlag außerhalb von Zentral-Hurghada",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear, towel & sunscreen",
+      "ro": "Badebekleidung, Handtuch & Sonnencreme",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    },
+    {
+      "en": "Snorkeling mask if you wish to swim from shore, sunglasses & sun hat",
+      "ro": "Eigene Schnorchelmaske nach Wunsch, Sonnenbrille & Hut",
+      "fr": "",
+      "ru": "",
+      "it": ""
+    }
+  ],
+  "imageFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+  ]
+}

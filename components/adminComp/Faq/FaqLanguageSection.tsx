@@ -4,6 +4,7 @@ import { FiCopy, FiCheck } from "react-icons/fi";
 
 interface FaqLanguageSectionProps {
   langKey: string;
+  displayCode?: string;
   label: string;
   nativeLabel: string;
   isRequired?: boolean;
@@ -17,6 +18,7 @@ interface FaqLanguageSectionProps {
 
 export default function FaqLanguageSection({
   langKey,
+  displayCode,
   label,
   nativeLabel,
   isRequired = false,
@@ -77,7 +79,7 @@ export default function FaqLanguageSection({
         {/* Question Input */}
         <div>
           <label className="block font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#013E51]/80 mb-1">
-            Question ({langKey.toUpperCase()})
+            Question ({(displayCode || langKey).toUpperCase()})
             {isRequired && <span className="text-red-500 ml-0.5">*</span>}
           </label>
           <input
@@ -95,7 +97,7 @@ export default function FaqLanguageSection({
         {/* Answer Textarea */}
         <div>
           <label className="block font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#013E51]/80 mb-1">
-            Answer ({langKey.toUpperCase()})
+            Answer ({(displayCode || langKey).toUpperCase()})
             {isRequired && <span className="text-red-500 ml-0.5">*</span>}
           </label>
           <textarea
