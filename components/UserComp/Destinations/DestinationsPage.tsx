@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 import DestinationCard from "./DestinationCard";
 import DestinationsHero from "./DestinationsHero";
@@ -8,6 +8,7 @@ import DestinationsInquiryForm from "./DestinationsInquiryForm";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import { useInfiniteScroll } from "@/shared/utils/useInfiniteScroll";
 
 export default function DestinationsPage() {
   const { locale, dictionary: dict } = useLocale();
@@ -19,6 +20,23 @@ export default function DestinationsPage() {
   const { data: destinations = [], isLoading } = useDestinationsQuery({
     PageSize: 100,
     language: backendLanguage,
+  });
+
+  const [visibleCount, setVisibleCount] = useState(6);
+
+  const visibleDestinations = useMemo(
+    () => destinations.slice(0, visibleCount),
+    [destinations, visibleCount]
+  );
+
+  const handleLoadMore = useCallback(() => {
+    setVisibleCount((prev) => prev + 6);
+  }, []);
+
+  const sentinelRef = useInfiniteScroll({
+    hasMore: visibleCount < destinations.length,
+    isLoading,
+    onLoadMore: handleLoadMore,
   });
 
   return (
@@ -49,15 +67,18 @@ export default function DestinationsPage() {
           )}
 
           {!isLoading && destinations.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-              {destinations.map((dest, index) => (
-                <DestinationCard
-                  key={dest.id}
-                  destination={dest}
-                  index={index}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+                {visibleDestinations.map((dest, index) => (
+                  <DestinationCard
+                    key={dest.id}
+                    destination={dest}
+                    index={index}
+                  />
+                ))}
+              </div>
+              <div ref={sentinelRef} className="h-6 w-full" aria-hidden="true" />
+            </>
           )}
         </div>
       </section>

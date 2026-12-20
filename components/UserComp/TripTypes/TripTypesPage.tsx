@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import TripTypeCard from "./TripTypeCard";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import { useInfiniteScroll } from "@/shared/utils/useInfiniteScroll";
 import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -28,6 +29,23 @@ export default function TripTypesPage() {
   } = useTripTypesQuery({
     PageSize: 100,
     language: backendLanguage,
+  });
+
+  const [visibleCount, setVisibleCount] = useState(6);
+
+  const visibleTripTypes = useMemo(
+    () => tripTypes.slice(0, visibleCount),
+    [tripTypes, visibleCount]
+  );
+
+  const handleLoadMore = useCallback(() => {
+    setVisibleCount((prev) => prev + 6);
+  }, []);
+
+  const sentinelRef = useInfiniteScroll({
+    hasMore: visibleCount < tripTypes.length,
+    isLoading,
+    onLoadMore: handleLoadMore,
   });
 
   return (
@@ -127,11 +145,14 @@ export default function TripTypesPage() {
 
         {/* Trip Types 3-Column Grid with Big Cards */}
         {!isLoading && !isError && tripTypes.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 xl:gap-9">
-            {tripTypes.map((type, idx) => (
-              <TripTypeCard key={type.id} tripType={type} index={idx} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 xl:gap-9">
+              {visibleTripTypes.map((type, idx) => (
+                <TripTypeCard key={type.id} tripType={type} index={idx} />
+              ))}
+            </div>
+            <div ref={sentinelRef} className="h-6 w-full" aria-hidden="true" />
+          </>
         )}
       </div>
     </main>

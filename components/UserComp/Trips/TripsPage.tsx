@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { FiAlertCircle, FiRefreshCw } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
-import { usePublicTripsQuery } from "@/features/trips/usePublicTrips";
+import { useInfiniteScroll } from "@/shared/utils/useInfiniteScroll";
+import { useInfinitePublicTripsQuery } from "@/features/trips/usePublicTrips";
 import TripsHeroBanner from "./TripsHeroBanner";
 import TripsFiltersPanel, { TripsFilterValues } from "./TripsFiltersPanel";
 import TripsGrid from "./TripsGrid";
-import TripsPagination from "./TripsPagination";
+import TripCardSkeleton from "./TripCardSkeleton";
 import PageLogoWatermark from "@/components/UserComp/Common/PageLogoWatermark";
 
 const PAGE_SIZE = 6;
@@ -33,9 +35,6 @@ export default function TripsPage() {
     ? Number(searchParams.get("maxPrice"))
     : undefined;
   const initialSearch = searchParams.get("q") || "";
-  const initialPage = searchParams.get("page")
-    ? Math.max(1, Number(searchParams.get("page")))
-    : 1;
 
   const [filters, setFilters] = useState<TripsFilterValues>({
     typeId: initialTypeId,
@@ -47,7 +46,6 @@ export default function TripsPage() {
   });
 
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
-  const [currentPage, setCurrentPage] = useState(initialPage);
 
   useEffect(() => {
     const qSearch = searchParams.get("q") || "";
@@ -74,26 +72,44 @@ export default function TripsPage() {
     [locale]
   );
 
-  const { data: allTrips = [], isLoading } = usePublicTripsQuery({
-    typeId: filters.typeId,
-    destinationId: filters.destinationId,
-    category: filters.category,
-    minPrice: filters.minPrice,
-    maxPrice: filters.maxPrice,
-    search: debouncedSearch,
-    language: backendLanguage,
+  const {
+    data,
+    isLoading,
+    isError,
+    isFetching,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+    refetch,
+  } = useInfinitePublicTripsQuery(
+    {
+      typeId: filters.typeId,
+      destinationId: filters.destinationId,
+      category: filters.category,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      search: debouncedSearch,
+      language: backendLanguage,
+    },
+    PAGE_SIZE
+  );
+
+  const allTrips = useMemo(() => {
+    return data?.pages.flatMap((page) => page) ?? [];
+  }, [data]);
+
+  const handleLoadMore = useCallback(() => {
+    fetchNextPage();
+  }, [fetchNextPage]);
+
+  const sentinelRef = useInfiniteScroll({
+    hasMore: Boolean(hasNextPage),
+    isLoading: isFetchingNextPage,
+    onLoadMore: handleLoadMore,
   });
-
-  const totalPages = Math.max(1, Math.ceil(allTrips.length / PAGE_SIZE));
-
-  const paginatedTrips = useMemo(() => {
-    const startIndex = (currentPage - 1) * PAGE_SIZE;
-    return allTrips.slice(startIndex, startIndex + PAGE_SIZE);
-  }, [allTrips, currentPage]);
 
   const handleFilterChange = (nextFilters: TripsFilterValues) => {
     setFilters(nextFilters);
-    setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
@@ -106,14 +122,6 @@ export default function TripsPage() {
       search: "",
     });
     setDebouncedSearch("");
-    setCurrentPage(1);
-  };
-
-  const handlePageChange = (newPage: number) => {
-    setCurrentPage(newPage);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 380, behavior: "smooth" });
-    }
   };
 
   return (
@@ -132,21 +140,47 @@ export default function TripsPage() {
             onReset={handleResetFilters}
           />
 
-          {/* Trips Grid */}
-          <TripsGrid
-            trips={paginatedTrips}
-            isLoading={isLoading}
-            onClearFilters={handleResetFilters}
-          />
-
-          {/* Pagination Controls */}
-          {!isLoading && totalPages > 1 && (
-            <TripsPagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
+          {/* Error State */}
+          {isError && !isLoading ? (
+            <div className="bg-white rounded-[28px] p-8 sm:p-12 text-center shadow-[0px_12px_32px_0px_#013E511A] border border-red-200 max-w-xl mx-auto space-y-4 font-[family-name:var(--font-lato)]">
+              <div className="w-12 h-12 rounded-full bg-red-50 text-red-500 mx-auto flex items-center justify-center">
+                <FiAlertCircle className="w-6 h-6" />
+              </div>
+              <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51]">
+                Failed to load trips
+              </h3>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                <FiRefreshCw
+                  className={`w-4 h-4 ${isFetching ? "animate-spin" : ""}`}
+                />
+                <span>Retry</span>
+              </button>
+            </div>
+          ) : (
+            /* Trips Grid */
+            <TripsGrid
+              trips={allTrips}
+              isLoading={isLoading}
+              onClearFilters={handleResetFilters}
             />
           )}
+
+          {/* Next Page Skeletons */}
+          {isFetchingNextPage && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <TripCardSkeleton key={`next-${idx}`} />
+              ))}
+            </div>
+          )}
+
+          {/* Endless Scroll Sentinel */}
+          <div ref={sentinelRef} className="h-6 w-full" aria-hidden="true" />
         </main>
       </div>
     </div>

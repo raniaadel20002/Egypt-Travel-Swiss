@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiAlertCircle, FiRefreshCw } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
-import { useDivingCoursesQuery } from "@/features/divingCourses/useDivingCourses";
+import { useInfiniteScroll } from "@/shared/utils/useInfiniteScroll";
+import { useInfiniteDivingCoursesQuery } from "@/features/divingCourses/useDivingCourses";
 import DivingHeroBanner from "./DivingHeroBanner";
 import CourseCard from "./CourseCard";
 import CourseCardSkeleton from "./CourseCardSkeleton";
@@ -22,17 +23,36 @@ export default function DivingCoursesPage() {
 
   const backendLanguage = localeToBackendLanguage(locale);
 
-  const { data, isLoading, isError, refetch, isFetching } =
-    useDivingCoursesQuery({
-      pageNumber: 1,
-      pageSize: 50,
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    isFetching,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+  } = useInfiniteDivingCoursesQuery(
+    {
       isActive: true,
       language: backendLanguage,
-    });
+    },
+    6
+  );
 
   const coursesList = useMemo(() => {
-    return data?.data || [];
+    return data?.pages.flatMap((page) => page?.data || []) ?? [];
   }, [data]);
+
+  const handleLoadMore = useCallback(() => {
+    fetchNextPage();
+  }, [fetchNextPage]);
+
+  const sentinelRef = useInfiniteScroll({
+    hasMore: Boolean(hasNextPage),
+    isLoading: isFetchingNextPage,
+    onLoadMore: handleLoadMore,
+  });
 
   return (
     <div className="w-full min-h-screen bg-[#F7EDE1] text-[#013E51] font-[family-name:var(--font-lato)]">
@@ -107,11 +127,25 @@ export default function DivingCoursesPage() {
             </motion.div>
           ) : coursesList.length > 0 ? (
             /* Success Grid */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {coursesList.map((course, idx) => (
-                <CourseCard key={course.id} course={course} index={idx} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {coursesList.map((course, idx) => (
+                  <CourseCard key={course.id} course={course} index={idx} />
+                ))}
+              </div>
+              {isFetchingNextPage && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-6 sm:mt-8">
+                  {Array.from({ length: 3 }).map((_, idx) => (
+                    <CourseCardSkeleton key={`next-${idx}`} />
+                  ))}
+                </div>
+              )}
+              <div
+                ref={sentinelRef}
+                className="h-6 w-full"
+                aria-hidden="true"
+              />
+            </>
           ) : (
             /* Empty State */
             <motion.div

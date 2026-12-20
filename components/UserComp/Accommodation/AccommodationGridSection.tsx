@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { FiX } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useHotelsQuery } from "@/features/hotels/useHotels";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
+import { useInfiniteScroll } from "@/shared/utils/useInfiniteScroll";
 import AccommodationCard from "./AccommodationCard";
 import AccommodationCardSkeleton from "./AccommodationCardSkeleton";
 import AccommodationFilters, {
@@ -32,6 +33,7 @@ export default function AccommodationGridSection() {
     selectedFacilities: [],
   });
   const [sortBy, setSortBy] = useState("recommended");
+  const [visibleCount, setVisibleCount] = useState(6);
 
   const backendLanguage = localeToBackendLanguage(locale);
   const filterLabels = dict.accommodation.filters;
@@ -128,6 +130,27 @@ export default function AccommodationGridSection() {
   const hasHotels = Boolean(hotels && hotels.length > 0);
   const showFilters = !isLoading && !isError && hasHotels;
 
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [filters, sortBy]);
+
+  const visibleHotels = useMemo(
+    () => filteredHotels.slice(0, visibleCount),
+    [filteredHotels, visibleCount]
+  );
+
+  const hasMoreHotels = visibleCount < filteredHotels.length;
+
+  const handleLoadMore = useCallback(() => {
+    setVisibleCount((prev) => prev + 6);
+  }, []);
+
+  const sentinelRef = useInfiniteScroll({
+    hasMore: hasMoreHotels,
+    isLoading,
+    onLoadMore: handleLoadMore,
+  });
+
   return (
     <section id="inquiry" className="w-full py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1720px] px-4 sm:px-6 lg:px-8 2xl:px-12">
@@ -190,17 +213,24 @@ export default function AccommodationGridSection() {
 
             {showFilters &&
               (filteredHotels.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3 sm:gap-8">
-                  <AnimatePresence mode="sync">
-                    {filteredHotels.map((hotel, index) => (
-                      <AccommodationCard
-                        key={hotel.id}
-                        hotel={hotel}
-                        index={index}
-                      />
-                    ))}
-                  </AnimatePresence>
-                </div>
+                <>
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3 sm:gap-8">
+                    <AnimatePresence mode="sync">
+                      {visibleHotels.map((hotel, index) => (
+                        <AccommodationCard
+                          key={hotel.id}
+                          hotel={hotel}
+                          index={index}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                  <div
+                    ref={sentinelRef}
+                    className="h-6 w-full"
+                    aria-hidden="true"
+                  />
+                </>
               ) : (
                 <div className="rounded-2xl border border-[#013E51]/10 bg-white px-6 py-12 text-center shadow-sm">
                   <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51]">

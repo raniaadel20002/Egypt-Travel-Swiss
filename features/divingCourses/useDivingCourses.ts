@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   activateDivingCourse,
@@ -14,6 +19,7 @@ import {
 import {
   CreateDivingCoursePayload,
   DivingCoursesQueryParams,
+  PaginatedDivingCoursesData,
   ReorderCourseItemPayload,
   UpdateDivingCoursePayload,
 } from "@/models/divingCourse";
@@ -24,6 +30,35 @@ export function useDivingCoursesQuery(params?: DivingCoursesQueryParams) {
   return useQuery({
     queryKey: [DIVING_COURSES_QUERY_KEY, params],
     queryFn: () => getDivingCourses(params),
+  });
+}
+
+export function useInfiniteDivingCoursesQuery(
+  params?: Omit<DivingCoursesQueryParams, "pageNumber" | "pageSize">,
+  pageSize = 6
+) {
+  return useInfiniteQuery<PaginatedDivingCoursesData>({
+    queryKey: [DIVING_COURSES_QUERY_KEY, "infinite", pageSize, params],
+    queryFn: ({ pageParam = 1 }) =>
+      getDivingCourses({
+        ...params,
+        pageNumber: pageParam as number,
+        pageSize,
+      }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => {
+      if (!lastPage?.data?.length) return undefined;
+      const loadedCount = allPages.reduce(
+        (sum, page) => sum + (page?.data?.length || 0),
+        0
+      );
+      if (lastPage.totalCount > 0) {
+        return loadedCount < lastPage.totalCount
+          ? allPages.length + 1
+          : undefined;
+      }
+      return lastPage.data.length < pageSize ? undefined : allPages.length + 1;
+    },
   });
 }
 

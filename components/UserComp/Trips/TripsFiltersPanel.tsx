@@ -12,6 +12,7 @@ import {
 } from "react-icons/fi";
 import { useTripTypesQuery } from "@/features/tripTypes/useTripTypes";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
+import { TripCategoryEnum } from "@/models/trip";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import TripsPriceFilterFields from "./TripsPriceFilterFields";
@@ -176,8 +177,12 @@ export default function TripsFiltersPanel({
             className="w-full pl-9 pr-7 py-2.5 text-xs sm:text-[13px] xl:text-sm rounded-xl border border-gray-200 bg-[#F8F9FA] text-[#013E51] focus:border-[#013E51] focus:ring-1 focus:ring-[#013E51] outline-hidden appearance-none cursor-pointer truncate"
           >
             <option value="">{t.allCategories}</option>
-            <option value="1">{t.categoryPrivate}</option>
-            <option value="2">{t.categoryGroup}</option>
+            <option value={String(TripCategoryEnum.Private)}>
+              {t.categoryPrivate}
+            </option>
+            <option value={String(TripCategoryEnum.Normal)}>
+              {t.categoryGroup}
+            </option>
           </select>
           <FiChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
         </div>
