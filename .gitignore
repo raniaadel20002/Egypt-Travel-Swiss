@@ -49,3 +49,6 @@ Thumbs.db
 ehthumbs.db
 [Dd]esktop.ini
 $RECYCLE.BIN/
+
+# Data Entry Files
+/dataEntery/
